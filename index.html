@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GTA VI — Platinum & 100% Interactive Checklist</title>
+<style>
+  :root {
+    --bg: #0b0a14;
+    --bg-elev: #131124;
+    --bg-card: #191630;
+    --bg-card-hover: #211d3f;
+    --border: #2c2752;
+    --text: #f3f1ff;
+    --text-muted: #a6a0c8;
+    --pink: #ff3e9d;
+    --cyan: #00e5ff;
+    --amber: #ffb84d;
+    --green: #3ddc97;
+    --red: #ff5c6c;
+    --plat: #9be7ff;
+    --gold: #ffd15c;
+    --silver: #d4dce8;
+    --bronze: #df8e5b;
+    --radius: 12px;
+    --shadow: 0 8px 28px rgba(0, 0, 0, 0.4);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: radial-gradient(circle at 12% 0%, #26123b 0%, #0b0a14 48%, #071320 100%);
+    background-attachment: fixed;
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    line-height: 1.45;
+  }
+  a { color: var(--cyan); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .container { max-width: 1180px; margin: 0 auto; padding: 20px 18px 60px; }
+
+  /* Header */
+  .hero {
+    background: linear-gradient(135deg, rgba(255,62,157,0.16), rgba(0,229,255,0.12));
+    border: 1px solid rgba(255,62,157,0.35);
+    border-radius: 16px;
+    padding: 20px 22px;
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+  }
+  .hero-top {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 14px;
+  }
+  .title-wrap h1 {
+    margin: 0 0 4px; font-size: 1.55rem; letter-spacing: -0.02em;
+    background: linear-gradient(90deg, #ff69b4, #ffb84d, #00e5ff);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .subtitle { color: var(--text-muted); font-size: 0.9rem; margin: 0; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+  .btn {
+    background: var(--bg-card); color: var(--text); border: 1px solid var(--border);
+    padding: 7px 12px; border-radius: 8px; font-size: 0.82rem; font-weight: 600;
+    cursor: pointer; transition: all 0.15s ease; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn:hover { background: var(--bg-card-hover); border-color: var(--cyan); }
+  .btn.active { background: rgba(255,62,157,0.2); border-color: var(--pink); color: #fff; }
+  .btn.danger:hover { border-color: var(--red); color: var(--red); }
+
+  /* Stats Strip */
+  .stats-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 12px; margin-top: 16px;
+  }
+  @media (max-width: 980px) {
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 520px) {
+    .stats-grid { grid-template-columns: 1fr; }
+  }
+  .stat-box {
+    background: rgba(13, 11, 26, 0.72); border: 1px solid var(--border);
+    border-radius: 11px; padding: 12px 14px;
+  }
+  .stat-label { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  .stat-value { font-size: 1.35rem; font-weight: 700; margin: 3px 0 6px; display: flex; align-items: baseline; gap: 8px; }
+  .stat-sub { font-size: 0.78rem; color: var(--text-muted); font-weight: 500; }
+  .bar-track { height: 7px; background: #262246; border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; background: linear-gradient(90deg, var(--pink), var(--cyan)); border-radius: 999px; transition: width 0.25s ease; }
+  .bar-fill.gold { background: linear-gradient(90deg, var(--amber), var(--green)); }
+
+  .grade-pills { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; font-size: 0.78rem; }
+  .grade-pill { padding: 2px 7px; border-radius: 999px; background: #1d1a38; border: 1px solid var(--border); }
+
+  /* Tabs */
+  .tabs {
+    display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px;
+    border-bottom: 1px solid var(--border); padding-bottom: 12px;
+  }
+  .tab-btn {
+    background: var(--bg-elev); color: var(--text-muted); border: 1px solid var(--border);
+    padding: 9px 15px; border-radius: 10px; font-size: 0.9rem; font-weight: 600; cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .tab-btn:hover { color: var(--text); border-color: var(--cyan); }
+  .tab-btn.active {
+    background: linear-gradient(135deg, rgba(255,62,157,0.28), rgba(0,229,255,0.18));
+    color: #fff; border-color: var(--pink);
+  }
+  .view { display: none; }
+  .view.active { display: block; }
+
+  /* Controls */
+  .controls {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+    background: var(--bg-elev); border: 1px solid var(--border);
+    padding: 12px; border-radius: var(--radius); margin-bottom: 16px;
+  }
+  .controls input[type="search"], .controls select {
+    background: var(--bg); color: var(--text); border: 1px solid var(--border);
+    border-radius: 8px; padding: 8px 11px; font-size: 0.86rem; outline: none;
+  }
+  .controls input[type="search"] { flex: 1 1 220px; }
+  .controls input[type="search"]:focus, .controls select:focus { border-color: var(--cyan); }
+
+  /* Stage Headers */
+  .stage-group { margin-bottom: 22px; }
+  .stage-header {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    padding: 10px 14px; background: rgba(25, 22, 48, 0.9);
+    border-left: 4px solid var(--pink); border-radius: 8px; margin-bottom: 10px;
+  }
+  .stage-header h2 { margin: 0; font-size: 1.05rem; }
+  .stage-meta { font-size: 0.82rem; color: var(--text-muted); }
+
+  /* Trophy Card */
+  .trophy-list { display: grid; gap: 9px; }
+  .trophy-card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 12px 14px;
+    transition: border-color 0.15s ease, background 0.15s ease, opacity 0.15s ease;
+  }
+  .trophy-card:hover { border-color: #463f7d; background: var(--bg-card-hover); }
+  .trophy-card.done {
+    border-color: rgba(61, 220, 151, 0.45);
+    background: rgba(23, 38, 42, 0.65);
+  }
+  .trophy-card.done .trophy-title { text-decoration: line-through; color: var(--text-muted); }
+  .trophy-row { display: flex; align-items: flex-start; gap: 12px; }
+  .chk {
+    width: 22px; height: 22px; min-width: 22px; margin-top: 2px;
+    accent-color: var(--green); cursor: pointer;
+  }
+  .trophy-main { flex: 1; min-width: 0; }
+  .trophy-top { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-bottom: 4px; }
+  .trophy-title { font-weight: 700; font-size: 0.98rem; }
+  .badge {
+    font-size: 0.71rem; font-weight: 700; padding: 2px 7px; border-radius: 6px;
+    text-transform: uppercase; letter-spacing: 0.04em; border: 1px solid transparent;
+  }
+  .b-Platinum { color: var(--plat); background: rgba(155,231,255,0.12); border-color: rgba(155,231,255,0.35); }
+  .b-Gold { color: var(--gold); background: rgba(255,209,92,0.12); border-color: rgba(255,209,92,0.35); }
+  .b-Silver { color: var(--silver); background: rgba(212,220,232,0.12); border-color: rgba(212,220,232,0.35); }
+  .b-Bronze { color: var(--bronze); background: rgba(223,142,91,0.12); border-color: rgba(223,142,91,0.35); }
+  .b-tag { color: var(--text-muted); background: rgba(255,255,255,0.05); border-color: var(--border); }
+  .b-buggy { color: var(--red); background: rgba(255,92,108,0.12); border-color: rgba(255,92,108,0.35); }
+  .b-hidden { color: var(--amber); background: rgba(255,184,77,0.12); border-color: rgba(255,184,77,0.35); }
+  .rarity { font-size: 0.76rem; color: var(--text-muted); margin-left: auto; }
+  .trophy-desc { font-size: 0.87rem; color: #d7d3f2; margin: 2px 0 6px; }
+  .spoiler-blur { filter: blur(5px); transition: filter 0.15s ease; cursor: pointer; user-select: none; }
+  .spoiler-blur.revealed { filter: none; user-select: text; }
+
+  .tip-toggle {
+    background: none; border: none; color: var(--cyan); font-size: 0.8rem; font-weight: 600;
+    cursor: pointer; padding: 0; display: inline-flex; align-items: center; gap: 4px;
+  }
+  .tip-toggle:hover { text-decoration: underline; }
+  .tip-body {
+    display: none; margin-top: 8px; padding: 10px 12px;
+    background: rgba(10, 9, 20, 0.75); border: 1px solid var(--border);
+    border-radius: 8px; font-size: 0.84rem; color: #dcd8f5;
+  }
+  .tip-body.open { display: block; }
+  .tip-body ul { margin: 6px 0 0 18px; padding: 0; }
+  .tip-body li { margin-bottom: 4px; }
+
+  /* 100% Completion Table/Cards */
+  .pct-grid { display: grid; gap: 10px; }
+  .pct-card {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 12px 14px; display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center;
+  }
+  .pct-card.met-100 { border-color: rgba(61,220,151,0.5); background: rgba(20, 38, 38, 0.55); }
+  .pct-card.met-trophy:not(.met-100) { border-color: rgba(0,229,255,0.45); }
+  .pct-name { font-weight: 700; font-size: 0.94rem; }
+  .pct-notes { font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; }
+  .pct-targets { font-size: 0.76rem; color: var(--cyan); margin-top: 4px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .pct-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+  .pct-input {
+    width: 92px; text-align: right; background: var(--bg); color: var(--text);
+    border: 1px solid var(--border); border-radius: 7px; padding: 6px 8px; font-size: 0.88rem; font-weight: 600;
+  }
+  .mini-btn {
+    background: #231f42; color: var(--text); border: 1px solid var(--border);
+    border-radius: 7px; padding: 5px 9px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+  }
+  .mini-btn:hover { border-color: var(--cyan); background: #2d2854; }
+  .mini-btn.done-btn { color: var(--green); }
+
+  /* Sub-checklists */
+  .accordion {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: var(--radius); margin-bottom: 12px; overflow: hidden;
+  }
+  .acc-head {
+    width: 100%; background: rgba(28, 24, 54, 0.85); border: none; color: var(--text);
+    padding: 13px 16px; text-align: left; cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    font-size: 0.96rem; font-weight: 700;
+  }
+  .acc-head:hover { background: var(--bg-card-hover); }
+  .acc-count { font-size: 0.82rem; color: var(--cyan); font-weight: 600; }
+  .acc-body { display: none; padding: 12px 16px 16px; border-top: 1px solid var(--border); }
+  .acc-body.open { display: block; }
+  .sub-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 8px; }
+  .sub-item {
+    display: flex; align-items: flex-start; gap: 9px; padding: 9px 10px;
+    background: rgba(11,10,20,0.6); border: 1px solid var(--border); border-radius: 8px;
+    font-size: 0.84rem;
+  }
+  .sub-item.checked { border-color: rgba(61,220,151,0.45); opacity: 0.82; }
+  .sub-item.checked .sub-title { text-decoration: line-through; color: var(--text-muted); }
+  .sub-item input { margin-top: 2px; accent-color: var(--green); width: 17px; height: 17px; cursor: pointer; }
+  .sub-title { font-weight: 600; }
+  .sub-meta { font-size: 0.77rem; color: var(--text-muted); margin-top: 2px; }
+  .gang-title { margin: 14px 0 8px; font-size: 0.9rem; color: var(--amber); border-bottom: 1px solid var(--border); padding-bottom: 4px; }
+  .gang-title:first-child { margin-top: 2px; }
+
+  /* Tips tab */
+  .tips-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+  .info-card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 14px 16px;
+  }
+  .info-card h3 { margin: 0 0 8px; font-size: 0.98rem; color: var(--cyan); }
+  .info-card ul { margin: 0 0 0 18px; padding: 0; font-size: 0.86rem; color: #ddd9f7; }
+  .info-card li { margin-bottom: 6px; }
+
+  .banner {
+    background: rgba(61, 220, 151, 0.1); border: 1px solid rgba(61, 220, 151, 0.35);
+    border-radius: 10px; padding: 10px 14px; font-size: 0.85rem; margin-bottom: 14px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: center;
+  }
+  .banner.warn { background: rgba(255, 184, 77, 0.1); border-color: rgba(255, 184, 77, 0.35); }
+
+  /* Cloud Sync Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(5, 4, 12, 0.78); backdrop-filter: blur(4px);
+    display: none; align-items: center; justify-content: center; padding: 16px; z-index: 1000;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    width: 100%; max-width: 480px; background: var(--bg-elev);
+    border: 1px solid var(--pink); border-radius: 14px; padding: 18px 20px;
+    box-shadow: var(--shadow);
+  }
+  .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .modal-head h3 { margin: 0; font-size: 1.05rem; color: var(--cyan); }
+  .field { margin-bottom: 11px; }
+  .field label { display: block; font-size: 0.78rem; color: var(--text-muted); margin-bottom: 4px; font-weight: 600; }
+  .field input[type="text"], .field input[type="password"] {
+    width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border);
+    border-radius: 8px; padding: 8px 10px; font-size: 0.85rem; outline: none;
+  }
+  .field input:focus { border-color: var(--cyan); }
+  .check-line { display: flex; align-items: center; gap: 8px; font-size: 0.84rem; margin-bottom: 8px; cursor: pointer; }
+  .modal-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .sync-status { margin-top: 10px; font-size: 0.8rem; color: var(--text-muted); min-height: 1.2em; }
+  .sync-status.ok { color: var(--green); }
+  .sync-status.err { color: var(--red); }
+
+  @media (max-width: 640px) {
+    .pct-card { grid-template-columns: 1fr; }
+    .pct-controls { justify-content: flex-start; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="hero">
+    <div class="hero-top">
+      <div class="title-wrap">
+        <h1>Grand Theft Auto VI — Platinum &amp; 100% Checklist</h1>
+        <p class="subtitle">All 55 Trophies / Achievements + 35 In-Game 100% Stats • Zero Missable Trophies • ~150–200h Est.</p>
+      </div>
+      <div class="hero-actions">
+        <button id="spoilerBtn" class="btn active" title="Blur hidden trophy descriptions and story details until clicked">🙈 Hide Spoilers: ON</button>
+        <a class="btn" href="https://www.gtabase.com/gta-6/map/" target="_blank" rel="noopener">🗺️ GTA Base Map</a>
+        <a class="btn" href="https://psnprofiles.com/guide/26440-grand-theft-auto-vi-trophy-guide" target="_blank" rel="noopener">📘 PSNProfiles</a>
+        <a class="btn" href="https://www.ign.com/wikis/gta-6/Platinum_Trophy_and_Achievement_Guide" target="_blank" rel="noopener">📙 IGN Guide</a>
+        <button id="syncBtn" class="btn" title="Sync progress across devices using a private GitHub Gist">☁️ Cloud Sync</button>
+        <button id="exportBtn" class="btn">⬇️ Export</button>
+        <button id="importBtn" class="btn">⬆️ Import</button>
+        <input id="importFile" type="file" accept="application/json" style="display:none" />
+        <button id="resetBtn" class="btn danger">↺ Reset</button>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-label">Trophies Unlocked</div>
+        <div class="stat-value"><span id="trophyCount">0 / 55</span> <span class="stat-sub" id="trophyPct">(0%)</span></div>
+        <div class="bar-track"><div id="trophyBar" class="bar-fill" style="width:0%"></div></div>
+        <div class="grade-pills" id="gradePills"></div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Roadmap Stages</div>
+        <div class="stat-value"><span id="stageDoneCount">0 / 5</span> <span class="stat-sub" id="stageDonePct">(0%)</span></div>
+        <div class="bar-track"><div id="stageDoneBar" class="bar-fill gold" style="width:0%"></div></div>
+        <div class="grade-pills" id="stagePills"></div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">100% In-Game Checklist</div>
+        <div class="stat-value"><span id="pct100Count">0 / 35</span> <span class="stat-sub" id="pct100Pct">(0%)</span></div>
+        <div class="bar-track"><div id="pct100Bar" class="bar-fill gold" style="width:0%"></div></div>
+        <div class="stat-sub" style="margin-top:6px;">Unlocks after Ch. 5 "The End of the Road"</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Sub-Checklist Items</div>
+        <div class="stat-value"><span id="subCount">0 / 0</span> <span class="stat-sub" id="subPct">(0%)</span></div>
+        <div class="bar-track"><div id="subBar" class="bar-fill" style="width:0%"></div></div>
+        <div class="stat-sub" style="margin-top:6px;">Strangers, Gangs, Cards, Drones, Ranges, Garages</div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="trophies">🏆 Trophy Roadmap (55)</button>
+    <button class="tab-btn" data-tab="pct100">📊 100% Completion Stats (35)</button>
+    <button class="tab-btn" data-tab="sublists">✅ Detailed Sub-Checklists</button>
+    <button class="tab-btn" data-tab="tips">⚡ Pro Tips &amp; Route</button>
+  </nav>
+
+  <!-- VIEW 1: TROPHIES -->
+  <section id="view-trophies" class="view active">
+    <div class="banner">
+      <span><strong>Zero Missables:</strong> Finish the main story (Stage 1) first — it covers &gt;50% of 100% Completion and unlocks the in-game 100% tracker &amp; cheats.</span>
+      <span style="color:var(--text-muted)">Progress auto-saves locally in your browser.</span>
+    </div>
+    <div class="controls">
+      <input type="search" id="searchBox" placeholder="Search trophy, mission, character, or tip..." />
+      <select id="stageFilter">
+        <option value="all">All Stages</option>
+        <option value="1">Stage 1: Main Story (12)</option>
+        <option value="2">Stage 2: Strangers &amp; Freaks (6)</option>
+        <option value="3">Stage 3: Clean-up &amp; Misc (19)</option>
+        <option value="4">Stage 4: 100% Grind (17)</option>
+        <option value="5">Stage 5: Platinum (1)</option>
+      </select>
+      <select id="gradeFilter">
+        <option value="all">All Grades</option>
+        <option value="Platinum">Platinum</option>
+        <option value="Gold">Gold</option>
+        <option value="Silver">Silver</option>
+        <option value="Bronze">Bronze</option>
+      </select>
+      <select id="statusFilter">
+        <option value="all">All Status</option>
+        <option value="todo">Remaining</option>
+        <option value="done">Completed</option>
+      </select>
+      <button id="expandAllTips" class="btn">Expand Tips</button>
+    </div>
+    <div id="trophyContainer"></div>
+  </section>
+
+  <!-- VIEW 2: 100% COMPLETION -->
+  <section id="view-pct100" class="view">
+    <div class="banner warn">
+      <span><strong>Dual-Target Math:</strong> Cyan border = Trophy requirement met. Green border = Full 100% Completion requirement met. Track your in-game <em>Pause → Progress → Stats → 100% Completion</em> numbers below.</span>
+      <button id="markStory100Btn" class="mini-btn">Set Story = 100%</button>
+    </div>
+    <div id="pctContainer"></div>
+  </section>
+
+  <!-- VIEW 3: SUB-CHECKLISTS -->
+  <section id="view-sublists" class="view">
+    <div class="banner">
+      <span><strong>Granular Trackers:</strong> Check off individual Stranger strands, all 39 Gang Illegal Operations, 18 Collectible Card Sets, 14 Top Fun Drone locations, 42 Shooting Range challenges, 8 Garages, and 10 Meditation spots.</span>
+    </div>
+    <div id="sublistsContainer"></div>
+  </section>
+
+  <!-- VIEW 4: TIPS -->
+  <section id="view-tips" class="view">
+    <div class="tips-grid">
+      <div class="info-card">
+        <h3>Recommended Order of Operations</h3>
+        <ul>
+          <li><strong>1. Beat Chapters 1–5 first:</strong> Unlocks the in-game 100% checklist and covers &gt;50% of it. No trophies are missable.</li>
+          <li><strong>2. Complete Strangers &amp; Freaks (Stage 2):</strong> Finish Andy, Kenton, Billy, Randy, Tyrone, plus 8/9 stranger strands. Watch out for Kyle's questline (don't kill him early or crash his plane), though 8 other non-missable strands exist.</li>
+          <li><strong>3. Get <em>Positive Mental Attitude</em> early in clean-up:</strong> Completing all meditation spots permanently increases your Focus bar, making <em>The Shootist</em> and <em>Gunslinger</em> far easier.</li>
+          <li><strong>4. Buy Garages after BuckMe Gold:</strong> Wait for BuckMe Gold's 20% discount to save $40,000 across all 8 garages ($160k vs $200k).</li>
+          <li><strong>5. Save Challenges for last:</strong> You'll passively finish most of the 70/80 required challenges while doing everything else.</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3>Hardest Activities Cheat Sheet</h3>
+        <ul>
+          <li><strong>Shooting Ranges (42 Golds):</strong> Learn fixed target layouts, reload during transitions, shoot bears/zombies/aliens in the body first then finish with headshot/bullseye. Swap <strong>R1 &amp; R2</strong> in PS5 Accessibility settings to tap single shots with SMGs &amp; Assault Rifles!</li>
+          <li><strong>Top Fun Drone Races (42 races):</strong> Hold Left Stick straight forward at all times; steer horizontally <em>only</em> with Right Stick (camera), and switch to <strong>First-Person View</strong> via Touchpad.</li>
+          <li><strong>Vehicle Races (30/40 Golds):</strong> Heavy AI rubber-banding! Stay behind 1st place for ~70% of the race, then pop nitrous near the finish.</li>
+          <li><strong>Stunts (300/397):</strong> <strong>Always manual-save before every stunt</strong>, especially air stunts. Use Sanchez/Alvino dirt bikes for land stunts and a Bottcher Buzzard from Mile Zero Air Station for Under the Bridge.</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3>Fastest 100% Optimization Shortcuts</h3>
+        <ul>
+          <li><strong>Collectible Cards (15/18 sets):</strong> Skip 3 of the 36-card sets to collect 372/480 cards instead. For the 3-set trophy alone: <em>Backyard Wrestling (12) + Delights Dancers (18) + any 24-card set = 54 cards</em>.</li>
+          <li><strong>Master of None (Buggy):</strong> Hunting sometimes fails to increment the counter. Do the other 9 of 10 activity types so it pops reliably.</li>
+          <li><strong>Bank Vaults + Hot Together + Blitz Play:</strong> Buy $10k armored truck tips from Yasmani in Ch. 4+, bring your partner to carry extra bags, and grab all 3 trophies together.</li>
+          <li><strong>10 Challenges Recommended to Skip (70/80):</strong> Helipad Flyovers, Train Jump, Double Hole In One, 8-Ball Break, Train Landing, Cop Tow, Rally Winner, Triple Bank, Stick Up Spree, Pro Angler / Legendary Hunter / Pro Marksman.</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3>Key Safe Codes &amp; Specific Locations</h3>
+        <ul>
+          <li><strong>Kingpin Bowling Safe (Let's Go Bowling):</strong> Code is <code>0300</code> (or sticky bomb it). Must loot Watch, Shotgun, and Safe.</li>
+          <li><strong>Sneakthief (Undetected Jewelry):</strong> <em>Richardson Jewelry &amp; Diamonds</em> in Vice City — use Snap Gun on rear door, disable wall security panel, destroy DVR in office, grab safe code on sticky note, loot safe &amp; leave quietly.</li>
+          <li><strong>Gunslinger (5 kills in 1 Focus):</strong> <em>Nova Auto Junkyard (M7)</em> — 5 enemies sit around a table right as you climb in. Save first!</li>
+          <li><strong>Challenging Tank:</strong> <em>Mile Zero Air Station</em> (island west of the Keys), south end of base.</li>
+          <li><strong>Bad Luck, I Guess:</strong> Payday Loans in Little Cuba, Vice City — <strong>Lucia solo</strong>, escape <strong>on foot</strong>.</li>
+          <li><strong>The Truth Is Out There:</strong> Dirt roads NW of Starlet Motel after <strong>2:00 AM</strong>, solo without partner.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- CLOUD SYNC MODAL -->
+<div id="syncModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="syncModalTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="syncModalTitle">☁️ Private GitHub Gist Sync</h3>
+      <button id="closeSyncModal" class="mini-btn" aria-label="Close">✕</button>
+    </div>
+    <p style="margin:0 0 12px;font-size:0.82rem;color:var(--text-muted);">
+      Sync your checklist across desktop &amp; phone via a <strong>private</strong> GitHub Gist. Your token is stored only in this browser's <code>localStorage</code> and sent only to <code>api.github.com</code>.
+    </p>
+    <div class="field">
+      <label for="gistToken">GitHub Personal Access Token (<code>gist</code> scope)</label>
+      <input id="gistToken" type="password" placeholder="ghp_... or github_pat_..." autocomplete="off" />
+    </div>
+    <div class="field">
+      <label for="gistId">Gist ID (leave blank on first push to create a new private Gist)</label>
+      <input id="gistId" type="text" placeholder="e.g. a1b2c3d4e5f6..." autocomplete="off" />
+    </div>
+    <label class="check-line"><input id="gistAutoSync" type="checkbox" /> Auto-push changes (1.5s debounce)</label>
+    <label class="check-line"><input id="gistAutoPull" type="checkbox" /> Auto-pull newer progress on page load</label>
+    <div class="modal-actions">
+      <button id="saveSyncCfgBtn" class="btn">💾 Save</button>
+      <button id="pushGistBtn" class="btn active">⬆️ Push to Gist</button>
+      <button id="pullGistBtn" class="btn">⬇️ Pull from Gist</button>
+      <button id="clearSyncCfgBtn" class="btn danger">Clear</button>
+    </div>
+    <div id="syncStatus" class="sync-status"></div>
+  </div>
+</div>
+
+<script>
+const STAGES = {
+  1: { name: "Stage 1: Welcome to Leonida! Main Story", desc: "Play through Chapters 1–5 at your own pace. Zero missables." },
+  2: { name: "Stage 2: Strangers & Freaks", desc: "Complete character questlines & 8 of 9 Stranger strands." },
+  3: { name: "Stage 3: Clean-up & Miscellaneous Trophies", desc: "One-off tasks, combat feats, robberies, properties & Easter eggs." },
+  4: { name: "Stage 4: Grind Towards 100% Completion", desc: "Unlock the 100% checklist after the story and clear all collectibles & challenges." },
+  5: { name: "Stage 5: Platinum! Leonida Legend", desc: "Unlock all 54 other trophies." }
+};
+
+const TROPHIES = [
+  // STAGE 1: STORY (12)
+  { id:"just-like-paradise", stage:1, title:"Just Like Paradise", grade:"Bronze", gs:15, rarity:"98.98%", hidden:true, tags:["Story"],
+    desc:"Complete Gone Fishing.",
+    tips:"Automatic story trophy after completing the 2nd main mission in Chapter 1 ('Gone Fishing'), where Jason and Cal rescue Donnie from the Kingfishers using Brian's seaplane." },
+  { id:"paradise-lost", stage:1, title:"Paradise Lost", grade:"Bronze", gs:15, rarity:"82.95%", hidden:true, tags:["Story"],
+    desc:"Complete Chapter 1.",
+    tips:"Automatic story trophy after completing the final Chapter 1 mission, 'Discharge Time' (escaping the Vice City hospital toward Kelly County)." },
+  { id:"ts-ass-drug-money", stage:1, title:"T**s Ass Drug Money", grade:"Bronze", gs:15, rarity:"70.49%", hidden:true, tags:["Story"],
+    desc:"Complete Chapter 2.",
+    tips:"Automatic story trophy after completing the final Chapter 2 mission, 'Checking Out' (escaping the Starlet Motel ambush)." },
+  { id:"trust", stage:1, title:"Trust", grade:"Bronze", gs:15, rarity:"78.03%", hidden:true, tags:["Story"],
+    desc:"Complete Breakfast Run.",
+    tips:"Automatic story trophy after completing the 8th main mission in Chapter 2, 'Breakfast Run' (introduces the Heist / Robbery system)." },
+  { id:"vice-city-baby", stage:1, title:"Vice City, Baby!", grade:"Bronze", gs:15, rarity:"36.20%", hidden:true, tags:["Story"],
+    desc:"Complete Chapter 3.",
+    tips:"Automatic story trophy after completing 'The Cartel Heist' and waking up at Y Hotel on Ocean Beach." },
+  { id:"break-the-bank", stage:1, title:"Break the Bank", grade:"Bronze", gs:15, rarity:"36.34%", hidden:true, tags:["Story"],
+    desc:"Complete The Cartel Heist.",
+    tips:"Automatic story trophy after robbing the Sinfrontera National Bank with Raul's squad at the end of Chapter 3." },
+  { id:"family-matters", stage:1, title:"Family Matters", grade:"Bronze", gs:15, rarity:"26.54%", hidden:true, tags:["Story"],
+    desc:"Complete Child's Play.",
+    tips:"Automatic story trophy after completing Chapter 4's 17th mission, 'Child's Play' (rescuing Rafa and chasing down Gustavo)." },
+  { id:"dwnfall", stage:1, title:"DWNFALL", grade:"Bronze", gs:15, rarity:"24.32%", hidden:true, tags:["Story"],
+    desc:"Complete Headliners.",
+    tips:"Automatic story trophy after completing Chapter 4's 18th mission, 'Headliners' (Real Dimez show security at VYB)." },
+  { id:"hi-jacked", stage:1, title:"Hi-Jacked", grade:"Bronze", gs:15, rarity:"24.05%", hidden:true, tags:["Story"],
+    desc:"Complete VCIA Takedown.",
+    tips:"Automatic story trophy after completing Chapter 4's 23rd mission, 'VCIA Takedown' (airport plane & van hijackings)." },
+  { id:"top-of-the-world-ma", stage:1, title:"Top Of The World, Ma", grade:"Bronze", gs:15, rarity:"22.06%", hidden:true, tags:["Story"],
+    desc:"Complete Chapter 4.",
+    tips:"Automatic story trophy after completing 'Starting from Zero'. Note: 'Sunset' is the point of no return for Chapter 4." },
+  { id:"snow-storm", stage:1, title:"Snow Storm", grade:"Bronze", gs:15, rarity:"21.58%", hidden:true, tags:["Story"],
+    desc:"Complete Operation Savage Glory.",
+    tips:"Automatic story trophy after Chapter 5's 5th mission, 'Operation Savage Glory' (the Coast Guard Cargobob cocaine heist)." },
+  { id:"you-gotta-know-when-to-get-off", stage:1, title:"You Gotta Know When to Get Off", grade:"Gold", gs:50, rarity:"20.18%", hidden:true, tags:["Story"],
+    desc:"Complete the final mission.",
+    tips:"Complete Chapter 5 finale 'The End of the Road'. Unlocks the 100% Checklist (Pause → Progress → Stats → 100% Completion) and Cheats. Returns you pre-finale afterward; endings don't block any trophies." },
+
+  // STAGE 2: STRANGERS & FREAKS (6)
+  { id:"road-to-rehabilitation", stage:2, title:"Road to Rehabilitation", grade:"Bronze", gs:15, rarity:"36.33%", hidden:true, tags:["Side Quest"],
+    desc:"Complete the final mission for Andy.",
+    tips:"Unlocks after Ch. 3 'Mami Knows Best' & 'Car Service' when Andy texts Lucia. Missions: Climbing The Cellerichain (1-3) → Pay the Cellerica fee ($5,000) → Peach! → Read the label → Puff Puff Pass (defend Andy & kill Cecilia)." },
+  { id:"this-was-no-boat-accident", stage:2, title:"This Was No Boat Accident", grade:"Bronze", gs:15, rarity:"31.33%", hidden:true, tags:["Side Quest"],
+    desc:"Complete the final mission for Kenton.",
+    tips:"Unlocks after Ch. 1 'Island Dreams' (Kenton pauses after Ch. 1 and returns late Ch. 2). Find the first 3 marked Kenton Sets with scuba + metal detector → Check in with Kenton → complete 'Maritime Dispute' in Gambit Bay." },
+  { id:"the-lone-rider", stage:2, title:"The Lone Rider", grade:"Bronze", gs:15, rarity:"30.51%", hidden:true, tags:["Side Quest"],
+    desc:"Complete the final mission for Billy.",
+    tips:"Unlocks after Ch. 2 'Coffee Break' at Thrillbilly Mud Club. Missions: Thrillbillies → Twist Wrist, Smash, Grab → Mall Rats (late Ch. 3+) → The Impaler (reply to Wyman) → Hometown Heroes (both Jason & Lucia)." },
+  { id:"supply-and-demand", stage:2, title:"Supply & Demand", grade:"Bronze", gs:15, rarity:"17.00%", hidden:true, tags:["Side Quest"],
+    desc:"Complete the final mission for Randy.",
+    tips:"Unlocks after Ch. 3 'Clonin' Keys, Makin' G's' (Key Cloner). Use WAiNK to scan high-end cars for Randy's Wish List (deliver pristine for bigger payouts toward $200k Vehicles Fenced), then finish Coquette D10 → Dale Mamba → Mansion Thrax → 'Delivery Day'." },
+  { id:"spin-on-this", stage:2, title:"Spin On This!", grade:"Bronze", gs:15, rarity:"25.52%", hidden:true, tags:["Side Quest"],
+    desc:"Complete the final mission for Tyrone.",
+    tips:"Jason-only questline after Ch. 3 'Here, Kitty Kitty'. Destroy 10–15 of the 20 Synthetic Kitty Litter Labs (shoot purple beakers), then finish 'Spin On This!' (shoot to lure clerk out, loot key, go down stairs behind counter, plant explosives, chase Rocky)." },
+  { id:"strangers-and-freaks", stage:2, title:"Strangers & Freaks", grade:"Silver", gs:30, rarity:"10.01%", hidden:false, tags:["Side Quest"],
+    desc:"Complete 8 mission strands for strangers across the state of Leonida.",
+    tips:"9 strands exist: Freddie, Kirk, Dodo, Alvan, Dr Merle, Papa AudaCity, Pilot Pete (Jason), Kyle [BUGGY/MISSABLE if killed early or plane crashed], and Yago. Complete any 8 (recommended: skip Kyle if needed). Track all 9 in the Sub-Checklists tab!" },
+
+  // STAGE 3: CLEAN-UP & MISC (19)
+  { id:"baited-my-tackle", stage:3, title:"Baited My Tackle", grade:"Bronze", gs:10, rarity:"57.25%", hidden:false, tags:["Side Quest"],
+    desc:"Beat Cal in a fishing challenge.",
+    tips:"After picking up Lucia from prison, Cal texts Jason to catch a stoplight parrotfish > 0.9kg (2lbs). Grab rod & boat from Kenton's Docks, use Focus to spot fish hotspots, catch it, and text Cal the photo." },
+  { id:"stick-fiddler", stage:3, title:"Stick Fiddler", grade:"Bronze", gs:10, rarity:"18.71%", hidden:false, tags:["Misc"],
+    desc:"Complete an arcade game.",
+    tips:"Play 'Bang! For Your Buck' at The Rusty Anchor (15 bars have it). Shoot bucks, avoid does, reload during empty screens, aim for headshots & combos to hit $250,000+ across stages 1–2 to unlock and clear stage 3." },
+  { id:"hot-together", stage:3, title:"Hot Together", grade:"Bronze", gs:20, rarity:"41.41%", hidden:false, tags:["Misc"],
+    desc:"Lose a 4 star Wanted Level with your partner and escape the heat.",
+    tips:"After Ch. 2 'Coffee Break', hold Right D-Pad + Triangle to meet up with your partner. Combine with Retail Therapy or Maximum Withdrawal, OR steal a plane from VCIA / fly over restricted airspace and fly low/far." },
+  { id:"retail-therapy", stage:3, title:"Retail Therapy", grade:"Bronze", gs:20, rarity:"17.99%", hidden:false, tags:["Misc"],
+    desc:"Rob 3 shops back-to-back with your partner without losing your Wanted Level.",
+    tips:"Call your partner, pick 3 Stick-Ups or Smash 'N' Grabs close together, and rob just the cash drawer or safe at each before your Wanted Level clears. Escape after the 3rd store." },
+  { id:"gunslinger", stage:3, title:"Gunslinger", grade:"Bronze", gs:10, rarity:"13.29%", hidden:false, tags:["Misc"],
+    desc:"Take down 5 enemies in a single use of Combat Focus.",
+    tips:"Cannot deactivate & reactivate Focus. Get Positive Mental Attitude first for longer Focus, fill bar, pop Adrenaline, manual save, and go to Nova Auto Junkyard (M7 Illegal Operation) where 5 enemies sit around one table." },
+  { id:"catch-me-if-you-can", stage:3, title:"Catch Me If You Can", grade:"Bronze", gs:15, rarity:"13.82%", hidden:true, tags:["Misc"],
+    desc:"Make an unscheduled departure at VCIA.",
+    tips:"At Vice City International Airport, find a commercial passenger plane connected to a boarding bridge at a departure gate. Climb the stairs next to the bridge, break into the door, enter cockpit, reverse, taxi, take off, and fly away." },
+  { id:"challenging-tank", stage:3, title:"Challenging Tank", grade:"Bronze", gs:15, rarity:"11.24%", hidden:true, tags:["Misc"],
+    desc:"Kinda hot in these Rhinos.",
+    tips:"Save first! Go to Mile Zero Air Station (island west of the Keys), head to the southern end of the military base, jump in a Rhino tank, and shoot enemies while inside it." },
+  { id:"sneakthief", stage:3, title:"Sneakthief", grade:"Bronze", gs:10, rarity:"23.55%", hidden:false, tags:["Misc"],
+    desc:"Rob a jewelry store without being detected.",
+    tips:"Unlocks after Ch. 3 'Yasmani's Jewelry Jobs' (Snap Gun). Best spot: Richardson Jewelry & Diamonds (Vice City). Snap Gun the rear door → crouch & disable wall security panel → destroy office DVR → grab sticky-note safe code → loot safe only & exit rear." },
+  { id:"a-classic-blitz-play", stage:3, title:"A Classic Blitz Play", grade:"Bronze", gs:10, rarity:"16.00%", hidden:false, tags:["Misc"],
+    desc:"Rob an Armored Truck and escape.",
+    tips:"Either sticky-bomb an armored truck's rear doors in Vice City and escape, OR follow an armored truck (buy $10k tip from Yasmani in Ch. 4+) into a Bank Vault robbery and escape — both count!" },
+  { id:"the-goodtime-state", stage:3, title:"The Goodtime State", grade:"Bronze", gs:20, rarity:"9.38%", hidden:false, tags:["Misc"],
+    desc:"Explore all of Leonida.",
+    tips:"Grab a plane and fly over remaining blacked-out areas around the outskirts of the map (great to pair with air stunts). Pops slightly before 100.0% pixel reveal." },
+  { id:"in-the-beginning", stage:3, title:"In The Beginning…", grade:"Bronze", gs:10, rarity:"15.92%", hidden:true, tags:["Misc"],
+    desc:"Enjoy a cocktail with a view on Ocean Beach.",
+    tips:"GTA: Vice City homage. Go to the Ocean View Rooftop Bar on Ocean Beach, buy an Apple Martini, and drink it while standing by the bar." },
+  { id:"capital-offense", stage:3, title:"Capital Offense", grade:"Bronze", gs:15, rarity:"25.99%", hidden:true, tags:["Misc"],
+    desc:"Smash your way out of a vehicle showroom in classic style.",
+    tips:"GTA III homage. After Ch. 3 'Clonin' Keys, Makin' G's', go to the vehicle showroom in southern Vice City, use Key Cloner on the specific BLUE Banshee inside, and drive straight through the glass window." },
+  { id:"lets-go-bowling", stage:3, title:"Let’s Go Bowling", grade:"Bronze", gs:15, rarity:"53.37%", hidden:true, tags:["Misc"],
+    desc:"Follow-through at the Kolt & Associates' bowling alley.",
+    tips:"At Kingpin Bowling (Port Gellhorn, unlocks Ch. 2 'Hit Kingpin Bowling'), loot ALL 3 key valuables: 1) Crowex Octane 'Orca' Watch, 2) Gutterball Moreland 850 Shotgun, 3) Locked Safe (code: 0300 or sticky bomb), then escape." },
+  { id:"personal-best", stage:3, title:"Personal Best", grade:"Bronze", gs:15, rarity:"32.52%", hidden:true, tags:["Misc"],
+    desc:"A partnership with mass appeal.",
+    tips:"Get BOTH Jason and Lucia to Strength Level 4. Call your partner, go to a gym, buy & eat protein bars from the vending machine (give one to partner), lift weights (pink heart), sleep next day, repeat ~12 times." },
+  { id:"bad-luck-i-guess", stage:3, title:"Bad Luck, I Guess", grade:"Bronze", gs:15, rarity:"15.11%", hidden:true, tags:["Misc"],
+    desc:"Second time's the charm.",
+    tips:"After Ch. 3 'Credit Check', go as LUCIA SOLO (no Jason) to the Payday Loans store in Little Cuba, Vice City. Loot all 3 cash drawers behind the counter and escape the cops ON FOOT without entering any vehicle." },
+  { id:"the-truth-is-out-there", stage:3, title:"The Truth Is Out There", grade:"Bronze", gs:15, rarity:"38.22%", hidden:true, tags:["Side Quest"],
+    desc:"What the hell just happened?",
+    tips:"Go SOLO (no partner) to the dirt roads NW of Starlet Motel (Kelly County) after 2:00 AM. Find an abandoned car with flashing lights (random spawn, leave & return if missing), follow trail to UFO, help abducted woman, walk back to her car." },
+  { id:"ten-pin", stage:3, title:"Ten Pin", grade:"Bronze", gs:15, rarity:"12.56%", hidden:true, tags:["Misc"],
+    desc:"Bowl 'em over with a melee drive-by.",
+    tips:"Kick 10 different pedestrians within 60 seconds while riding a motorcycle (press Square). Head to crowded Ocean Beach on a medium-speed bike and don't spam Square so you don't drain stamina." },
+  { id:"little-boxes", stage:3, title:"Little Boxes", grade:"Bronze", gs:15, rarity:"29.52%", hidden:false, tags:["Misc"],
+    desc:"Purchase all garage properties.",
+    tips:"Wait until you unlock BuckMe Gold for a 20% discount ($160,000 total instead of $200,000). Buy all 8 garages via the Vice City Real Estate app. Store 'n' Bolt unlocks after Ch. 3 'Dubious Provenance'." },
+  { id:"on-the-spot", stage:3, title:"On the Spot", grade:"Bronze", gs:15, rarity:"24.99%", hidden:false, tags:["Misc"],
+    desc:"Register 10 vehicles to the Scooter Bros app.",
+    tips:"Do this after Little Boxes so you have garage slots. WAiNK scan 10 DIFFERENT cheap vehicles and register them with Moses (early game) or at any Pay 'N' Spray (Ch. 3+)." },
+
+  // STAGE 4: 100% GRIND (17)
+  { id:"positive-mental-attitude", stage:4, title:"Positive Mental Attitude", grade:"Bronze", gs:10, rarity:"11.52%", hidden:false, tags:["Collectable"],
+    desc:"Meditate at every spot across Leonida.",
+    tips:"NOT missable! Do Ch. 1 Key Lento meditation OR Ch. 2 'Learn to meditate together' with 1 character (1/18). Then meditate at the next 8 spots with BOTH Jason & Lucia (17/18). Finally, Ascent Mountain on Mt. Kalaga unlocks for both together (18/18). Permanently boosts Focus!" },
+  { id:"fair-game", stage:4, title:"Fair Game", grade:"Bronze", gs:15, rarity:"12.00%", hidden:true, tags:["Collectable"],
+    desc:"Hunt a unique animal for Bret.",
+    tips:"Jason-only, unlocked after Ch. 2 'Coffee Break' ('Veteran Hunted'). Fastest: after Bret's 2nd Target Deck, he texts about a Unique Buck on Snapmatic. Use Wortham W-22 or Killtelligence SM-69, Focus for hotspot, kill & photo-text Bret. Also Target Decks 13–15 are unique animals." },
+  { id:"pest-control", stage:4, title:"Pest Control", grade:"Bronze", gs:20, rarity:"19.26%", hidden:false, tags:["Collectable"],
+    desc:"Rob an Illegal Operation belonging to each gang.",
+    tips:"9 gangs total (39 ops, or 40 w/ Ultimate Edition). Loot ALL key valuables (not just killing enemies) at 1 op from each of the 9 gangs: Kingfishers, Kolt & Associates, M7, La Polilla Negra, Final Chapter, San4San, PTT Youngin$, The Guardia Brothers, Criminals." },
+  { id:"maximum-withdrawal", stage:4, title:"Maximum Withdrawal", grade:"Silver", gs:40, rarity:"10.27%", hidden:false, tags:["Collectable"],
+    desc:"Rob 5 Bank Vaults and escape.",
+    tips:"8 Big Banks have vaults (need all 8 for 100%). Unlocks Ch. 4 'That's Where the Money Is...'. Buy $10k armored truck tips from Yasmani, follow truck until guard opens vault, bring partner to carry extra bags, escape 4-star heat." },
+  { id:"dime-on-the-dollar", stage:4, title:"Dime on the Dollar", grade:"Bronze", gs:20, rarity:"27.17%", hidden:false, tags:["Collectable"],
+    desc:"Earn $250,000 laundering Marked Bills through your contacts.",
+    tips:"Wait for Ch. 4 Bank Vaults — each vault yields $50k–$100k+ in Marked Bills. Fence them through your contacts (Yasmani tips speed this up)." },
+  { id:"treat-yo-self", stage:4, title:"Treat Yo Self", grade:"Bronze", gs:15, rarity:"48.77%", hidden:false, tags:["Misc"],
+    desc:"Spend $100,000 across all shops.",
+    tips:"Real estate does NOT count. Spend $100k across weapon, clothing, tattoo, mod shops, and barbers after beating the story (or manual-save, buy stuff, pop trophy, reload save)." },
+  { id:"master-of-none", stage:4, title:"Master of None", grade:"Bronze", gs:20, rarity:"9.33%", hidden:false, tags:["Collectable","Buggy"],
+    desc:"Try each type of activity once.",
+    tips:"BUGGY NOTE: Hunting sometimes fails to count, so do the other 9 of 10 types! Types: Fishing, Hunting, Mini-Golf (9-hole works), Basketball (1 hoop), Pool (vs opponent, pot 8-ball), Vehicle Race (win 1), Drone Time Trial, Shooting Range, Video Game, Base Jump." },
+  { id:"top-fun", stage:4, title:"Top Fun", grade:"Bronze", gs:15, rarity:"6.78%", hidden:false, tags:["Collectable","Grind"],
+    desc:"Win a Top Fun Drone Race at every location.",
+    tips:"14 locations × 3 stages = 42 races (beat par on Stages 1 & 2 to unlock 3; for 100% finish all 42; for this trophy beat 1 par at all 14). PRO TRICK: Hold Left Stick strictly forward, steer only with Right Stick, and use First-Person View (Touchpad)." },
+  { id:"earn-cash-not-kudos", stage:4, title:"Earn Cash, Not Kudos", grade:"Bronze", gs:20, rarity:"10.66%", hidden:false, tags:["Collectable"],
+    desc:"Win 20 different races.",
+    tips:"Must say 'Races' (not challenges/trials). 40 exist (30 needed for 100%). Beat heavy AI rubber-banding by staying behind 1st place for ~70% of the race, then using nitrous at the end. Easiest tarmac set: Hit 'N' Run VC (9) + Gellhorn Motorsports Park (11)." },
+  { id:"the-shootist", stage:4, title:"The Shootist", grade:"Silver", gs:40, rarity:"10.24%", hidden:false, tags:["Collectable","Grind"],
+    desc:"Earn a gold medal in all Shooting Range challenges.",
+    tips:"42 challenges across Rodgers Ranch (24) & Griffin Shooting Range (18). Get Positive Mental Attitude first! Learn fixed target spawns, reload while running between stages, shoot bears/zombies/aliens in body first then headshot. Swap R1/R2 on PS5 for single-tap SMG/AR shots!" },
+  { id:"dont-touch-my-deck", stage:4, title:"Don't Touch My Deck", grade:"Silver", gs:30, rarity:"4.68%", hidden:false, tags:["Collectable"],
+    desc:"Complete 3 Collectible Card sets.",
+    tips:"18 sets (480 cards total). Fastest 3-set combo = Backyard Wrestling (12) + Delights Dancers (18) + any 24-card set = 54 cards. For 100% (15 sets), skip 3 of the 36-card sets = 372 cards." },
+  { id:"you-wainker", stage:4, title:"You WAiNKer!", grade:"Silver", gs:30, rarity:"4.58%", hidden:false, tags:["Collectable","Grind"],
+    desc:"WAiNK It at 100 locations.",
+    tips:"108 locations across 5 types: Landmarks (31), Curiosities (35), Sculptures (23), Peewees Billboards (4), No Flusher Tags (15, 10 scannable). Hold D-Pad Up → hold R1 to scan. Need 100/108 for both trophy and 100%." },
+  { id:"whip-it-good", stage:4, title:"Whip It Good", grade:"Bronze", gs:30, rarity:"70.23%", hidden:false, tags:["Collectable"],
+    desc:"Discover 100 vehicles.",
+    tips:"No need to drive/own — just scan different vehicles with the WAiNK app (D-Pad Up + R1)! Boats, helicopters, planes & motorcycles count. 100 for trophy, 200 (of 557) for 100%." },
+  { id:"cunning-stunts", stage:4, title:"Cunning Stunts", grade:"Silver", gs:40, rarity:"3.03%", hidden:false, tags:["Collectable","Grind"],
+    desc:"Complete 250 Stunts.",
+    tips:"397 total: Stunt Jumps (130), Under the Bridge (202), Knife Flights (40), Base Jumps (25). Par time NOT needed. Need 250 for trophy, 300 for 100%. SAVE BEFORE EVERY STUNT! Use Sanchez/Alvino dirt bikes on land & Bottcher Buzzard heli for bridges." },
+  { id:"one-last-thing", stage:4, title:"One Last Thing", grade:"Bronze", gs:5, rarity:"3.05%", hidden:false, tags:["Collectable"],
+    desc:"Complete 50 Challenges.",
+    tips:"80 challenges (8 categories × 10). Need 50 for trophy, 70 for 100%. Leave until the very end of your 100% grind — most finish passively. Skip the 10 hardest RNG/precision ones (Helipad Flyovers, Train Jump/Landing, Double Hole in One, 8-Ball Break, etc.)." },
+  { id:"actions-speak-louder", stage:4, title:"Actions Speak Louder", grade:"Bronze", gs:15, rarity:"11.48%", hidden:true, tags:["Misc"],
+    desc:"Choices made (for better or worse).",
+    tips:"Perform 500 cumulative Criminal Profile actions (undetected robberies, destroying evidence, incapacitating/killing, escaping robberies). Check HUD Notifications → Criminal Profile. Wait until after 100% checklist; if still short, save & rampage, then reload." },
+  { id:"a-long-road", stage:4, title:"A Long Road", grade:"Gold", gs:100, rarity:"2.17%", hidden:false, tags:["Collectable","Grind"],
+    desc:"Attain 100% Completion.",
+    tips:"Complete all 35 requirements in Pause → Progress → Stats → 100% Completion (12 Story & Tasks, 20 Exploration & Activities, 3 Discovery). Use the '100% Completion Stats' tab in this checklist to track every counter!" },
+
+  // STAGE 5: PLATINUM (1)
+  { id:"vice-got-a-price", stage:5, title:"Vice Got a Price!", grade:"Platinum", gs:0, rarity:"2.12%", hidden:false, tags:["Platinum"],
+    desc:"Congratulations! You're a Leonida Legend.",
+    tips:"Automatically unlocks once all 54 other trophies in Grand Theft Auto VI are earned." }
+];
+
+const PCT_STATS = [
+  // Story & Tasks (12)
+  { id:"story", cat:"Story & Tasks", name:"Story Completion (%)", trophyReq:"100%", req100:100, total:100, unit:"%", step:5, note:"Unlocks 100% Checklist after Ch. 5 'The End of the Road'. ~50% of total 100% weight." },
+  { id:"optional-tasks", cat:"Story & Tasks", name:"Optional Tasks Completed", trophyReq:"—", req100:100, total:150, step:5, note:"Strangers, Randy Wish List, Tyrone Kitty Litter Labs & side tasks all count." },
+  { id:"gang-ops", cat:"Story & Tasks", name:"Gang Operations Cleared", trophyReq:"9 (1/gang)", req100:39, total:40, step:1, note:"Loot ALL key valuables at 39 of 39 ops (40 if Ultimate Edition). Linked: Pest Control." },
+  { id:"bank-jobs", cat:"Story & Tasks", name:"Bank Jobs Fully Completed", trophyReq:"—", req100:22, total:22, step:1, note:"14 regular banks + 8 big banks. Loot cash drawers & safes (can split runs)." },
+  { id:"payday-loans", cat:"Story & Tasks", name:"Payday Loan Jobs Completed", trophyReq:"—", req100:7, total:7, step:1, note:"Unlocks Ch. 3 'Credit Check'. Loot cash drawer & safe." },
+  { id:"smash-n-grabs", cat:"Story & Tasks", name:"Smash 'N' Grabs Fully Completed", trophyReq:"—", req100:34, total:35, step:1, note:"All but 1! Break & pick up every glass-case jewel (use Focus); bringing partner buys time." },
+  { id:"stick-ups", cat:"Story & Tasks", name:"Stick Ups Fully Completed", trophyReq:"—", req100:50, total:91, step:5, note:"PSNProfiles in-game stat: 50/91 (IGN table lists 100). Safes + cash drawers." },
+  { id:"narcotics-fenced", cat:"Story & Tasks", name:"Narcotics Fenced ($)", trophyReq:"—", req100:100000, total:100000, unit:"$", step:10000, note:"Sell drugs from Illegal Operations (ideally to Tyrone for best payout)." },
+  { id:"jewelry-fenced", cat:"Story & Tasks", name:"Jewelry Fenced ($)", trophyReq:"—", req100:100000, total:100000, unit:"$", step:10000, note:"Naturally met by selling Smash 'N' Grab loot." },
+  { id:"marked-bills", cat:"Story & Tasks", name:"Marked Bills Fenced ($)", trophyReq:"$250,000", req100:250000, total:250000, unit:"$", step:25000, note:"Linked: Dime on the Dollar. Bank Vaults give $50k–$100k+ each." },
+  { id:"vaults-hit", cat:"Story & Tasks", name:"Vaults Hit", trophyReq:"5", req100:8, total:8, step:1, note:"Linked: Maximum Withdrawal (5). Buy $10k armored truck tips from Yasmani." },
+  { id:"vehicles-fenced", cat:"Story & Tasks", name:"Vehicles Fenced ($)", trophyReq:"—", req100:200000, total:200000, unit:"$", step:20000, note:"Naturally met by completing Randy's Wish List (Supply & Demand)." },
+
+  // Exploration & Activities (20)
+  { id:"kenton-sets", cat:"Exploration & Activities", name:"Kenton Treasure Sets Complete", trophyReq:"3 (quest)", req100:5, total:7, step:1, note:"7 sets (+1 tutorial doesn't count). First 3 start Kenton's questline; do 2 more." },
+  { id:"card-sets", cat:"Exploration & Activities", name:"Collectible Card Sets Found", trophyReq:"3 sets", req100:15, total:18, step:1, note:"Linked: Don't Touch My Deck (3). Skip 3×36-card sets = 372 cards total." },
+  { id:"waink-scans", cat:"Exploration & Activities", name:"WAiNK Locations Scanned", trophyReq:"100", req100:100, total:108, step:5, note:"Linked: You WAiNKer!. 31 Landmarks, 35 Curiosities, 23 Sculptures, 4 Billboards, 15 Tags." },
+  { id:"underwater", cat:"Exploration & Activities", name:"Underwater Discoveries Found", trophyReq:"—", req100:33, total:33, step:1, note:"Bring scuba gear! Must find all 33." },
+  { id:"magazines", cat:"Exploration & Activities", name:"Magazines, Books & Comics Found", trophyReq:"—", req100:30, total:34, step:1, note:"27 Magazines/Comics + 7 Book Swaps = 34 total; any 30 count." },
+  { id:"meditations", cat:"Exploration & Activities", name:"Meditation Spots Completed", trophyReq:"18", req100:15, total:18, step:1, note:"Linked: Positive Mental Attitude requires all 18 (10 spots, 8 w/ both chars)." },
+  { id:"flamingos", cat:"Exploration & Activities", name:"Cocaine Flamingos Destroyed", trophyReq:"—", req100:100, total:125, step:5, note:"Use Focus in clusters; cocaine-filled flamingo shows a hit marker when shot." },
+  { id:"playlists", cat:"Exploration & Activities", name:"Unique Playlists Completed", trophyReq:"—", req100:2, total:2, step:1, note:"1) Sniper of La Perle (4 WAiNK posters), 2) The Vault nightclub poster." },
+  { id:"styles", cat:"Exploration & Activities", name:"Discovered Styles", trophyReq:"—", req100:70, total:79, step:5, note:"13 Jason Mags + 15 Lucia Mags + 17 Tattoo Mags (WAiNK) + 34 Luxury Watches." },
+  { id:"races-won", cat:"Exploration & Activities", name:"Unique Races Won (Gold)", trophyReq:"20", req100:30, total:40, step:1, note:"Linked: Earn Cash, Not Kudos (20). Stay behind 70% of race then nitrous!" },
+  { id:"race-challenges", cat:"Exploration & Activities", name:"Race Challenge Gold Medals", trophyReq:"—", req100:10, total:13, step:1, note:"Separate from vehicle races; skip any 3." },
+  { id:"shooting-ranges", cat:"Exploration & Activities", name:"Shooting Range Gold Medals", trophyReq:"42", req100:42, total:42, step:1, note:"Linked: The Shootist. 24 at Rodgers Ranch + 18 at Griffin Shooting Range." },
+  { id:"video-games", cat:"Exploration & Activities", name:"Video Games Played", trophyReq:"1 beaten", req100:4, total:4, step:1, note:"3 on JoyStation TV (Tenebrae Lux, Street Trash III, Time Jackers) + Bang! For Your Buck." },
+  { id:"pool", cat:"Exploration & Activities", name:"Pool Opponents Defeated", trophyReq:"—", req100:5, total:7, step:1, note:"Requires cash on hand (BuckMe won't work)." },
+  { id:"minigolf", cat:"Exploration & Activities", name:"Mini Golf Locations Played", trophyReq:"—", req100:2, total:3, step:1, note:"Play & finish 9-hole games at any 2 of the 3 courses; score doesn't matter." },
+  { id:"basketball", cat:"Exploration & Activities", name:"Basketball Hoops", trophyReq:"1", req100:90, total:100, step:5, note:"Make a shot at 90 of 100 hoops. Use Focus to nail timing!" },
+  { id:"drone-trials", cat:"Exploration & Activities", name:"Top Fun Drone Time Trials", trophyReq:"14", req100:42, total:42, step:1, note:"Linked: Top Fun. 14 locations × 3 races. Need par on 28 (stages 1 & 2)." },
+  { id:"stunts", cat:"Exploration & Activities", name:"Stunts Completed", trophyReq:"250", req100:300, total:397, step:10, note:"Linked: Cunning Stunts (250). 130 Jumps, 202 Bridges, 40 Knife Flights, 25 Base Jumps." },
+  { id:"challenges", cat:"Exploration & Activities", name:"Challenges Completed", trophyReq:"50", req100:70, total:80, step:5, note:"Linked: One Last Thing (50). 8 categories × 10; skip 10 hardest." },
+  { id:"bret-decks", cat:"Exploration & Activities", name:"Bret's Target Decks", trophyReq:"1 unique", req100:15, total:15, step:1, note:"Jason-only. 12 animal sets + 3 unique animals. Use Focus for purple animal trails." },
+
+  // Discovery (3)
+  { id:"vehicles-discovered", cat:"Discovery", name:"Base Model Vehicles Discovered", trophyReq:"100", req100:200, total:557, step:10, note:"Linked: Whip It Good (100). WAiNK scan cars, bikes, boats, planes & helis." },
+  { id:"weapons", cat:"Discovery", name:"Standard Issue Weapons Owned", trophyReq:"—", req100:50, total:66, step:5, note:"Buy at Ammu-Nations: 53 Firearms, 9 Melee, 4 Explosives (any 50)." },
+  { id:"animals", cat:"Discovery", name:"Animals Studied", trophyReq:"—", req100:100, total:255, step:5, note:"Equip Field Glasses/Scope + hold R1 to study (no hunting needed; breeds count!)." }
+];
+
+const SUBLISTS = [
+  {
+    id:"strangers",
+    title:"Strangers & Freaks — 9 Mission Strands (Need 8 for Trophy)",
+    items:[
+      { id:"sf-freddie", name:"Freddie's Questline", meta:"2 missions: Check out Freddie's Compound → Retest Freddie's Defences (unlocks hurricane weather)" },
+      { id:"sf-kirk", name:"Kirk's Questline", meta:"Inspect flyer (e.g. Rusty Anchor) & call → Search for Skunk Ape → Tree Effigies (3) → Help Kirk find Mr. Mangrove" },
+      { id:"sf-dodo", name:"Dodo Questline", meta:"5 missions: Check out protests → Bring Out the Chimp → Sisters of the Sea → Twin Flames (Lucia) → Dodo, Rise! (Lucia)" },
+      { id:"sf-alvan", name:"Alvan's Questline", meta:"Inspect missing persons posters in Port Gellhorn → Gellhorn's Missing Tourists → Missing Person (bring partner to avoid kidnap)" },
+      { id:"sf-merle", name:"Dr Merle's Questline", meta:"WAiNK scan No Flusher Poster (e.g. Nine1Nine toilets) → reply TRUTH → The Final Flush (grants permanent stamina buff)" },
+      { id:"sf-papa", name:"Papa AudaCity", meta:"6 missions: Unknown Stuntman → Trial by Tire → Quit Your Job, Sell Your House → AudaCity Stunts → Catching a Whale → The Audacity" },
+      { id:"sf-pete", name:"Pilot Pete's Questline (Jason Only)", meta:"Unlocks Ch. 4 after 'Pool Day': 5 plane package-drop missions" },
+      { id:"sf-kyle", name:"Kyle's Questline ⚠️ MISSABLE / BUGGY", meta:"Flyer at Starlet Motel → McKittrick Farm → Collect Chemicals → Buddy?. Don't kill Kyle early or crash his plane! (Skip this one if bugged)" },
+      { id:"sf-yago", name:"Yago's Questline", meta:"Unlocks Ch. 3 after 'Dealer's Choice': Join a Street Race → Bumper to Bumper → Race Against Yago → Brother to Brother" }
+    ]
+  },
+  {
+    id:"gangs",
+    title:"39 Gang Illegal Operations (9 Gangs — Need 1/Gang for Pest Control, 39 for 100%)",
+    groups:[
+      { gang:"Kingfishers (3)", items:[
+        { id:"op-kf-1", name:"Sunrise RV Park", meta:"Pelican Valley • High Security • 2x Safe, Kingfishers Akulus Revolver" },
+        { id:"op-kf-2", name:"Manatee Hotel", meta:"Grassrivers • High Security • Kingfishers Laird 350 Sniper, Safe" },
+        { id:"op-kf-3", name:"Fishing Shacks", meta:"Grassrivers • High Security • Kingfishers W-22 Small Game Rifle" }
+      ]},
+      { gang:"Kolt & Associates (5)", items:[
+        { id:"op-ka-1", name:"Brooks Boatworks", meta:"Port Gellhorn • High • 2x Safe, Vapid Smuggler Caracara, Clunker 556 AR" },
+        { id:"op-ka-2", name:"Kingpin Bowling (Let's Go Bowling)", meta:"Port Gellhorn • High • Safe (0300), Gutterball Moreland 850 Shotgun, Crowex Octane 'Orca' Watch" },
+        { id:"op-ka-3", name:"La Cascara Motel", meta:"Port Gellhorn • High • Vapid Firebug Dominator, Scrapper VF5C SMG, Safe" },
+        { id:"op-ka-4", name:"Stash House", meta:"Port Gellhorn • Medium • Kolt & Associates 556 AR, Safe" },
+        { id:"op-ka-5", name:"June Warehouse", meta:"Port Gellhorn • High • Kolt & Associates Vatra SMG, Safe, Vapid Truth & Justice Caracara" }
+      ]},
+      { gang:"M7 (2)", items:[
+        { id:"op-m7-1", name:"Nova Auto Junkyard (Best for Gunslinger)", meta:"Hamlet • High • Marabunta Grande KZ-59 AR, Safe, Albany Teniente Manana" },
+        { id:"op-m7-2", name:"Weed Grow", meta:"East Lummox County • High • 2x Safe, Marabunta Grande Type 9 SMG, Albany Verdant Buccaneer" }
+      ]},
+      { gang:"La Polilla Negra (2)", items:[
+        { id:"op-lp-1", name:"Palmer Fishing Warehouse", meta:"Bobcat Key • High • La Polilla Negra KZ-59 AR, Crowex Octaine 'Elite' Watch, Safe" },
+        { id:"op-lp-2", name:"Watson Bay Safehouse", meta:"Watson Bay • High • La Polilla Negra VF-G1 AR, Safe, B&G Ark Royal Quantum Watch, Canis Black Moth Kamacho" }
+      ]},
+      { gang:"Final Chapter (4)", items:[
+        { id:"op-fc-1", name:"Hog Stars Garage", meta:"Ambrosia • High • Final Chapter Shortstraw Shotgun, Safe, Bravado Devil's Rope" },
+        { id:"op-fc-2", name:"Irons Building Supply", meta:"Ambrosia • High • Safe, Final Chapter KVGA-12 Shotgun" },
+        { id:"op-fc-3", name:"Farm Fix Meth Lab", meta:"Belville • High • Safe, Throttler Vero Shotgun, Western Searing Zombie Bobber" },
+        { id:"op-fc-4", name:"Biker Hideout", meta:"Belville • High • LCC Monarch Avarus, Ride Free H&L .38 Revolver, Safe" }
+      ]},
+      { gang:"San4San (5)", items:[
+        { id:"op-s4-1", name:"La Perle Trap House", meta:"La Perle • High • Pegassi Charred Toros, Chromium W-10 SMG" },
+        { id:"op-s4-2", name:"Janjak's Garage", meta:"La Perle • High • Declasse Pink Gin Tulip, Safe, San4San KZ-59 AR" },
+        { id:"op-s4-3", name:"Sound4Sound Studio", meta:"Stockyard • High • Safe, San4San K17 Pistol, Buckingham Bourbon Windsor" },
+        { id:"op-s4-4", name:"Parlor Apartments", meta:"Rockridge • High • Safe, San4San Gorse 425 Shotgun" },
+        { id:"op-s4-5", name:"Illegal Sneaker Trade", meta:"La Perle • Low • Safe" }
+      ]},
+      { gang:"PTT Youngin$ (3 — 1 Ultimate Edition Optional)", items:[
+        { id:"op-pt-1", name:"Kamar Devon Community Center", meta:"Southside • High • Novak Laurent Argonaut Watch, PTT Youngin$ K17 Pistol" },
+        { id:"op-pt-2", name:"Southside Trap House", meta:"Southside • Medium • B&G Ark Royal Ashore Watch" },
+        { id:"op-pt-3", name:"Illegal Goods Store* (Ultimate Edition)", meta:"Southside • High • Maibatsu Tropical Manchez, Eris Fresh DSG9 SMG, Safe (can replace 1 other op)" }
+      ]},
+      { gang:"The Guardia Brothers (3)", items:[
+        { id:"op-gb-1", name:"Saber Shipping Yard", meta:"Little Cuba • High • Dundreary Cherry Bomb Chino, Safe, The Guardian ES9 Pistol" },
+        { id:"op-gb-2", name:"Saber Shipping Facility", meta:"Balsero • High • Safe, B&G Ark Royal Ashore Watch, Guardia Brothers VF5 SMG" },
+        { id:"op-gb-3", name:"Casa Guardia", meta:"Little Cuba • High • Guardia Brothers FRA AR, Safe, Crowex Ambassador Watch, Benefactor Nightlight Schafter" }
+      ]},
+      { gang:"Criminals (13)", items:[
+        { id:"op-cr-1", name:"Slator Towing Inc", meta:"Salton • High • Imponte Bloodbath Phoenix, Safe" },
+        { id:"op-cr-2", name:"Vespucci Mansion", meta:"Vespucci Island • High • 2x Safe, Kingpin Heathen AR, Royal Ruby Emerus" },
+        { id:"op-cr-3", name:"Industrial Weed Grow", meta:"North Mariana County • High • Vapid Cultivator Sandking, Safe, Chronic Vatra SMG" },
+        { id:"op-cr-4", name:"Leonida Carrier Warehouse", meta:"Balsero • High • Canis Gunrunner Kamacho, Crowex Octane 'Midas' Watch, Safe, GRX 556 AR" },
+        { id:"op-cr-5", name:"Backroom Weed Front", meta:"Port Gellhorn • Low • Safe" },
+        { id:"op-cr-6", name:"Gas Station Meth Front", meta:"Emerald Springs • Low • Safe" },
+        { id:"op-cr-7", name:"Chatfield Storage & Logistics", meta:"Waxman Island • High • Progen Purple Drank Emerus, Quarter Mile ES9 Pistol, Safe" },
+        { id:"op-cr-8", name:"Mill Station Radar Base", meta:"Grassrivers • High • Safe, Hostile Super400 Shotgun" },
+        { id:"op-cr-9", name:"Exotic Animals Front", meta:"Key Lento • Medium • Safe" },
+        { id:"op-cr-10", name:"Carter Mining Boathouse", meta:"Bonanza • High • Safe" },
+        { id:"op-cr-11", name:"Walker Farm", meta:"Frogswater • High • Safe" },
+        { id:"op-cr-12", name:"Cigar Import Front", meta:"La Perle • Low • Safe" },
+        { id:"op-cr-13", name:"Ocean Beach Lab", meta:"Ocean Beach • Medium • Zodiac Nipper .38 Pistol, Safe" }
+      ]}
+    ]
+  },
+  {
+    id:"cards",
+    title:"18 Collectible Card Sets (Need 3 for Trophy, 15 for 100%)",
+    items:[
+      { id:"cs-1", name:"Backyard Wrestling (12 cards)", meta:"Smallest set — fastest for 3-set trophy & 15-set 100%" },
+      { id:"cs-2", name:"Delights Dancers (18 cards)", meta:"2nd smallest set — fastest for 3-set trophy & 15-set 100%" },
+      { id:"cs-3", name:"America's Next Top Hooker (24 cards)", meta:"24-card tier" },
+      { id:"cs-4", name:"Vice City Flamingos (24 cards)", meta:"24-card tier" },
+      { id:"cs-5", name:"Vice City Narcos (24 cards)", meta:"24-card tier" },
+      { id:"cs-6", name:"Vice City Manatees (24 cards)", meta:"24-card tier" },
+      { id:"cs-7", name:"Liberty City Swingers (24 cards)", meta:"24-card tier" },
+      { id:"cs-8", name:"Liberty City Penetrators (24 cards)", meta:"24-card tier" },
+      { id:"cs-9", name:"Liberty City Wrath (24 cards)", meta:"24-card tier" },
+      { id:"cs-10", name:"Los Santos Corkers (24 cards)", meta:"24-card tier" },
+      { id:"cs-11", name:"Los Santos Panic (24 cards)", meta:"24-card tier" },
+      { id:"cs-12", name:"Los Santos Pounders (24 cards)", meta:"24-card tier" },
+      { id:"cs-13", name:"Vice City Club De Fútbol (30 cards)", meta:"30-card tier" },
+      { id:"cs-14", name:"Jack of Hearts Dancers (36 cards)", meta:"36-card tier — consider skipping up to 3 from this tier" },
+      { id:"cs-15", name:"Nine1Nine Dancers (36 cards)", meta:"36-card tier" },
+      { id:"cs-16", name:"The Legends of Ratface (36 cards)", meta:"36-card tier" },
+      { id:"cs-17", name:"Right Wing: America's Hero (36 cards)", meta:"36-card tier" },
+      { id:"cs-18", name:"Ed Comics Universe (36 cards)", meta:"36-card tier" }
+    ]
+  },
+  {
+    id:"drones",
+    title:"14 Top Fun Drone Locations (42 Races for 100%, 14 Par Times for Trophy)",
+    items:[
+      { id:"dr-1", name:"Vice Beach — Leaf Links", meta:"Beat Stage 1 & 2 par times, finish Stage 3" },
+      { id:"dr-2", name:"Downtown — Future Leonida Art Museum", meta:"Beat Stage 1 & 2 par times, finish Stage 3" },
+      { id:"dr-3", name:"Dalton Island — Avarice Petroleum", meta:"Beat Stage 1 & 2 par times, finish Stage 3" },
+      { id:"dr-4", name:"Waning Sands — Hot Skidz", meta:"Beat Stage 1 & 2 par times, finish Stage 3" },
+      { id:"dr-5", name:"Balsero — Navitrak", meta:"Beat Stage 1 & 2 par times, finish Stage 3" },
+      { id:"dr-6", name:"Ambrosia — Captain O'Malley Marina", meta:"Beat Stage 1 & 2 par times, finish Stage 3" },
+      { id:"dr-7", name:"Millport — Millport", meta:"Beat Stage 1 & 2 par times, finish Stage 3" },
+      { id:"dr-8", name:"Buckskin Swamp — Kowaachobee Village", meta:"Beat Stage 1 & 2 par times, finish Stage 3" },
+      { id:"dr-9", name:"Hamlet — Deep Roots", meta:"Beat Stage 1 & 2 par times, finish Stage 3" },
+      { id:"dr-10", name:"Watson Bay — Leonida RC Raceway", meta:"Beat Stage 1 & 2 par times, finish Stage 3" },
+      { id:"dr-11", name:"Capri — Capri Train Station", meta:"Beat Stage 1 & 2 par times, finish Stage 3" },
+      { id:"dr-12", name:"Port Gellhorn — Manifest Canyon", meta:"Beat Stage 1 & 2 par times, finish Stage 3" },
+      { id:"dr-13", name:"Moreau Sawmill — Abandoned Mining Pit", meta:"Beat Stage 1 & 2 par times, finish Stage 3" },
+      { id:"dr-14", name:"Draper Island — Draper Island Terminal", meta:"Beat Stage 1 & 2 par times, finish Stage 3" }
+    ]
+  },
+  {
+    id:"ranges",
+    title:"42 Shooting Range Gold Medals (Rodgers Ranch & Griffin Shooting Range)",
+    groups:[
+      { gang:"Rodgers Ranch & Shooting Range — Port Gellhorn (24 Golds)", items:[
+        { id:"sr-r1b", name:"Hunting Range — Beginner (Pistol)", meta:"Headshots = bullseye; shoot bear body multiple times first" },
+        { id:"sr-r1i", name:"Hunting Range — Intermediate (Shotgun)", meta:"Always go straight for bullseye (1-shot)" },
+        { id:"sr-r1a", name:"Hunting Range — Advanced (Tactical Rifle)", meta:"Keep multiplier alive, body shots on bear then bullseye" },
+        { id:"sr-r1m", name:"Hunting Range — Master (Pistol)", meta:"Don't miss; body shots on bear then bullseye" },
+        { id:"sr-r2b", name:"Zombie Range — Beginner (SMG)", meta:"Swap R1/R2 to fire single shots; body shots then headshot!" },
+        { id:"sr-r2i", name:"Zombie Range — Intermediate (Shotgun)", meta:"Easier than Beginner/Advanced" },
+        { id:"sr-r2a", name:"Zombie Range — Advanced (Assault Rifle)", meta:"Swap R1/R2 to fire single shots; body shots then headshot!" },
+        { id:"sr-r2m", name:"Zombie Range — Master (Shotgun)", meta:"Aim for quick bullseyes/headshots" },
+        { id:"sr-r3b", name:"Market Range — Beginner (Pistol)", meta:"Forgiving; use Focus for accuracy" },
+        { id:"sr-r3i", name:"Market Range — Intermediate (Pistol)", meta:"Hit bullseyes & maintain multiplier" },
+        { id:"sr-r3a", name:"Market Range — Advanced (Pistol)", meta:"Hit bullseyes & use Focus" },
+        { id:"sr-r3m", name:"Market Range — Master (Pistol)", meta:"Hit bullseyes & use Focus" },
+        { id:"sr-r4b", name:"Cops & Robbers — Beginner (Sniper)", meta:"Shoot robbers only; fixed layout" },
+        { id:"sr-r4i", name:"Cops & Robbers — Intermediate (Sniper)", meta:"Reload during pauses between waves" },
+        { id:"sr-r4a", name:"Cops & Robbers — Advanced (Sniper)", meta:"Use Focus for consecutive headshots" },
+        { id:"sr-r4m", name:"Cops & Robbers — Master (Sniper)", meta:"Memorize spawn order & manage reloads" },
+        { id:"sr-r5b", name:"Saloon Range — Beginner (Revolver)", meta:"1 body shot + headshot on tough/fast targets" },
+        { id:"sr-r5i", name:"Saloon Range — Intermediate (Tactical Rifle)", meta:"Fixed layout; save Focus for dense waves" },
+        { id:"sr-r5a", name:"Saloon Range — Advanced (Revolver)", meta:"1 body shot + headshot; watch quick despawns" },
+        { id:"sr-r5m", name:"Saloon Range — Master (Tactical Rifle)", meta:"Save Focus for clusters appearing in quick succession" },
+        { id:"sr-r6b", name:"Alien Range — Beginner (Pistol / Revolver)", meta:"2 body shots + bullseye" },
+        { id:"sr-r6i", name:"Alien Range — Intermediate (Pistol / Revolver)", meta:"2 body shots + bullseye" },
+        { id:"sr-r6a", name:"Alien Range — Advanced (SMG / Assault Rifle)", meta:"Swap R1/R2 for single shots!" },
+        { id:"sr-r6m", name:"Alien Range — Master (Pistol / Revolver)", meta:"2 body shots + bullseye on every target" }
+      ]},
+      { gang:"Griffin Shooting Range — Balsero (18 Golds)", items:[
+        { id:"sr-g1b", name:"3-Point Range — Beginner", meta:"Reload while running between stages" },
+        { id:"sr-g1i", name:"3-Point Range — Intermediate", meta:"Use Focus on tricky targets" },
+        { id:"sr-g1a", name:"3-Point Range — Advanced", meta:"Reload while running between stages" },
+        { id:"sr-g2i", name:"Maze Range — Intermediate", meta:"Bullseyes grant crucial bonus time" },
+        { id:"sr-g2a", name:"Maze Range — Advanced", meta:"Save Focus for high-quantity target rooms" },
+        { id:"sr-g2m", name:"Maze Range — Master", meta:"Memorize layout + chain bullseyes & Focus" },
+        { id:"sr-g3i", name:"Compound Range — Intermediate", meta:"Reload while moving between stages" },
+        { id:"sr-g3a", name:"Compound Range — Advanced", meta:"Never run dry mid-Focus" },
+        { id:"sr-g3m", name:"Compound Range — Master", meta:"Memorize layout + hit bullseyes" },
+        { id:"sr-g4i", name:"Villa Range — Intermediate", meta:"Targets spawn in identical spots on all difficulties" },
+        { id:"sr-g4a", name:"Villa Range — Advanced", meta:"Save Focus for big courtyard cluster" },
+        { id:"sr-g4m", name:"Villa Range — Master", meta:"Route efficiently & Focus courtyard" },
+        { id:"sr-g5b", name:"Loop Range — Beginner", meta:"Save Focus for spinning windmill targets" },
+        { id:"sr-g5i", name:"Loop Range — Intermediate", meta:"Windmills are priority; normal targets forgiving" },
+        { id:"sr-g5a", name:"Loop Range — Advanced", meta:"Manage reloads & Focus windmills" },
+        { id:"sr-g6b", name:"Hook Range — Beginner", meta:"Lead shots slightly earlier on windmill targets" },
+        { id:"sr-g6i", name:"Hook Range — Intermediate", meta:"Save Focus for windmills" },
+        { id:"sr-g6a", name:"Hook Range — Advanced", meta:"Shoot windmills earlier than expected + bullseyes" }
+      ]}
+    ]
+  },
+  {
+    id:"garages",
+    title:"8 Garage Properties — Little Boxes ($200k Standard / $160k w/ BuckMe Gold)",
+    items:[
+      { id:"ga-1", name:"Mitchel Auto Center", meta:"$5,000 standard • $4,000 w/ BuckMe Gold" },
+      { id:"ga-2", name:"Persistence Road Garage", meta:"$9,500 standard • $7,600 w/ BuckMe Gold" },
+      { id:"ga-3", name:"7th Avenue Garage", meta:"$15,000 standard • $12,000 w/ BuckMe Gold" },
+      { id:"ga-4", name:"Store 'n' Bolt", meta:"$21,000 standard • $16,800 w/ BuckMe Gold (Unlocks after Ch. 3 'Dubious Provenance')" },
+      { id:"ga-5", name:"Wyatt Motors", meta:"$27,000 standard • $21,600 w/ BuckMe Gold" },
+      { id:"ga-6", name:"Vela Rota Drive Garage", meta:"$30,000 standard • $24,000 w/ BuckMe Gold" },
+      { id:"ga-7", name:"Bonita Court Garage", meta:"$42,500 standard • $34,000 w/ BuckMe Gold" },
+      { id:"ga-8", name:"Atlantic Court Garage", meta:"$50,000 standard • $40,000 w/ BuckMe Gold" }
+    ]
+  },
+  {
+    id:"activities",
+    title:"10 Activity Types — Master of None (Need 9/10; Hunting can bug)",
+    items:[
+      { id:"ac-1", name:"Fishing", meta:"Use Focus to see hotspots, cast line & reel in a catch" },
+      { id:"ac-2", name:"Hunting (⚠️ Buggy)", meta:"Ch. 2 Bret tutorial deer; if it doesn't count, complete the other 9" },
+      { id:"ac-3", name:"Mini-Golf", meta:"Finish a 9-hole game (Dino Golf has no receptionist; just grab a club)" },
+      { id:"ac-4", name:"Basketball", meta:"Shoot 1 hoop (likely done at Jason's Key Lento home in Ch. 1)" },
+      { id:"ac-5", name:"Pool (vs Opponent)", meta:"Must play an opponent (e.g. The Rusty Anchor), not solo" },
+      { id:"ac-6", name:"Vehicle Race", meta:"Win 1 race (must say 'Race', not challenge/trial)" },
+      { id:"ac-7", name:"Drone Time Trial", meta:"Finish 1 Top Fun Drone Race" },
+      { id:"ac-8", name:"Shooting Range", meta:"Complete 1 challenge at Rodgers Ranch or Griffin Shooting Range" },
+      { id:"ac-9", name:"Video Game", meta:"Ch. 1 w/ Cal or play 1 round of 'Bang! For Your Buck' at Rusty Anchor" },
+      { id:"ac-10", name:"Base Jumping", meta:"Parachute through checkpoints and land (par time not required)" }
+    ]
+  },
+  {
+    id:"meditations",
+    title:"Meditation Spots — Positive Mental Attitude (18 Total Entries)",
+    items:[
+      { id:"md-1", name:"Spot 1: Key Lento Home (Ch. 1) OR 'Learn to meditate together' (Ch. 2)", meta:"Counts 1/18 — only one character needed" },
+      { id:"md-2", name:"Spot 2: Jason + Lucia", meta:"Bring partner, meditate with both (counts 2 toward 18)" },
+      { id:"md-3", name:"Spot 3: Jason + Lucia", meta:"Meditate with both characters" },
+      { id:"md-4", name:"Spot 4: Jason + Lucia", meta:"Meditate with both characters" },
+      { id:"md-5", name:"Spot 5: Jason + Lucia", meta:"Meditate with both characters" },
+      { id:"md-6", name:"Spot 6: Jason + Lucia", meta:"Meditate with both characters" },
+      { id:"md-7", name:"Spot 7: Jason + Lucia", meta:"Meditate with both characters" },
+      { id:"md-8", name:"Spot 8: Jason + Lucia", meta:"Meditate with both characters" },
+      { id:"md-9", name:"Spot 9: Jason + Lucia", meta:"Meditate with both characters (reaches 17/18)" },
+      { id:"md-10", name:"Spot 10: Ascent Mountain (Top of Mount Kalaga)", meta:"Appears only after all 9 above; both meditate together (18/18)" }
+    ]
+  }
+];
+
+const STORAGE_KEY = "gta6_platinum_checklist_v1";
+const GIST_CFG_KEY = "gta6_gist_cfg_v1";
+const GIST_FILENAME = "gta6-platinum-checklist-state.json";
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return { trophies: {}, pct: {}, sub: {}, hideSpoilers: true, openTips: {}, openAcc: { strangers: true }, updatedAt: 0 };
+}
+let state = loadState();
+let gistCfg = (() => {
+  try {
+    const raw = localStorage.getItem(GIST_CFG_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return { token: "", gistId: "", autoSync: true, autoPull: true };
+})();
+let syncTimer = null;
+
+function saveState(skipCloud) {
+  state.updatedAt = Date.now();
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  if (!skipCloud && gistCfg.token && gistCfg.gistId && gistCfg.autoSync) {
+    clearTimeout(syncTimer);
+    setSyncBadge("☁️ Syncing...");
+    syncTimer = setTimeout(() => pushToGist(true), 1500);
+  }
+}
+
+function saveGistCfg() {
+  try { localStorage.setItem(GIST_CFG_KEY, JSON.stringify(gistCfg)); } catch (e) {}
+}
+
+function setSyncBadge(text) {
+  const btn = document.getElementById("syncBtn");
+  if (btn) btn.textContent = text;
+}
+
+function setSyncStatus(msg, cls) {
+  const el = document.getElementById("syncStatus");
+  if (!el) return;
+  el.textContent = msg;
+  el.className = "sync-status" + (cls ? " " + cls : "");
+}
+
+async function pushToGist(silent) {
+  if (!gistCfg.token) {
+    if (!silent) setSyncStatus("Enter a GitHub token with 'gist' scope first.", "err");
+    return;
+  }
+  setSyncBadge("☁️ Syncing...");
+  if (!silent) setSyncStatus("Pushing progress to private Gist...", "");
+  try {
+    const headers = {
+      "Authorization": "Bearer " + gistCfg.token.trim(),
+      "Accept": "application/vnd.github+json",
+      "Content-Type": "application/json"
+    };
+    const payload = {
+      description: "GTA VI Platinum & 100% Checklist Progress",
+      files: { [GIST_FILENAME]: { content: JSON.stringify(state, null, 2) } }
+    };
+    let url = "https://api.github.com/gists";
+    let method = "POST";
+    if (gistCfg.gistId && gistCfg.gistId.trim()) {
+      url = `https://api.github.com/gists/${encodeURIComponent(gistCfg.gistId.trim())}`;
+      method = "PATCH";
+    } else {
+      payload.public = false;
+    }
+    const res = await fetch(url, { method, headers, body: JSON.stringify(payload) });
+    if (!res.ok) throw new Error(`GitHub API ${res.status}`);
+    const data = await res.json();
+    if (!gistCfg.gistId && data.id) {
+      gistCfg.gistId = data.id;
+      document.getElementById("gistId").value = data.id;
+      saveGistCfg();
+    }
+    const time = new Date().toLocaleTimeString();
+    setSyncBadge("☁️ Synced");
+    setSyncStatus(`Synced to private Gist (${gistCfg.gistId}) at ${time}.`, "ok");
+  } catch (err) {
+    setSyncBadge("☁️ Sync Error");
+    setSyncStatus(`Sync failed: ${err.message}`, "err");
+  }
+}
+
+async function pullFromGist(onlyIfNewer) {
+  if (!gistCfg.token || !gistCfg.gistId) {
+    if (!onlyIfNewer) setSyncStatus("Token and Gist ID are required to pull.", "err");
+    return;
+  }
+  if (!onlyIfNewer) setSyncStatus("Pulling progress from Gist...", "");
+  try {
+    const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(gistCfg.gistId.trim())}`, {
+      headers: {
+        "Authorization": "Bearer " + gistCfg.token.trim(),
+        "Accept": "application/vnd.github+json"
+      }
+    });
+    if (!res.ok) throw new Error(`GitHub API ${res.status}`);
+    const data = await res.json();
+    const file = data.files && data.files[GIST_FILENAME];
+    if (!file || !file.content) throw new Error(`${GIST_FILENAME} not found in Gist`);
+    const remote = JSON.parse(file.content);
+    if (onlyIfNewer && (remote.updatedAt || 0) <= (state.updatedAt || 0)) {
+      setSyncBadge("☁️ Synced");
+      return;
+    }
+    state = { trophies: {}, pct: {}, sub: {}, hideSpoilers: true, openTips: {}, openAcc: { strangers: true }, ...remote };
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    renderAll();
+    setSyncBadge("☁️ Synced");
+    setSyncStatus(`Pulled progress from Gist at ${new Date().toLocaleTimeString()}.`, "ok");
+  } catch (err) {
+    setSyncBadge("☁️ Sync Error");
+    if (!onlyIfNewer) setSyncStatus(`Pull failed: ${err.message}`, "err");
+  }
+}
+
+// Compute sub-checklist total & done
+function getSubItemsFlat() {
+  const arr = [];
+  for (const s of SUBLISTS) {
+    if (s.items) arr.push(...s.items);
+    if (s.groups) for (const g of s.groups) arr.push(...g.items);
+  }
+  return arr;
+}
+
+function updateDashboard() {
+  const doneTrophies = TROPHIES.filter(t => !!state.trophies[t.id]);
+  const totalTrophies = TROPHIES.length;
+  const pctT = Math.round((doneTrophies.length / totalTrophies) * 100);
+  document.getElementById("trophyCount").textContent = `${doneTrophies.length} / ${totalTrophies}`;
+  document.getElementById("trophyPct").textContent = `(${pctT}%)`;
+  document.getElementById("trophyBar").style.width = `${pctT}%`;
+
+  const grades = ["Platinum", "Gold", "Silver", "Bronze"];
+  document.getElementById("gradePills").innerHTML = grades.map(g => {
+    const allG = TROPHIES.filter(t => t.grade === g);
+    const doneG = allG.filter(t => !!state.trophies[t.id]);
+    return `<span class="grade-pill b-${g}">${g[0]}: ${doneG.length}/${allG.length}</span>`;
+  }).join("");
+
+  const stagesDone = [1,2,3,4,5].filter(s => {
+    const allS = TROPHIES.filter(t => t.stage === s);
+    return allS.length && allS.every(t => !!state.trophies[t.id]);
+  }).length;
+  const pctStg = Math.round((stagesDone / 5) * 100);
+  document.getElementById("stageDoneCount").textContent = `${stagesDone} / 5`;
+  document.getElementById("stageDonePct").textContent = `(${pctStg}%)`;
+  document.getElementById("stageDoneBar").style.width = `${pctStg}%`;
+  document.getElementById("stagePills").innerHTML = [1,2,3,4,5].map(s => {
+    const allS = TROPHIES.filter(t => t.stage === s);
+    const doneS = allS.filter(t => !!state.trophies[t.id]);
+    return `<span class="grade-pill">S${s}: ${doneS.length}/${allS.length}</span>`;
+  }).join("");
+
+  const done100 = PCT_STATS.filter(p => (Number(state.pct[p.id]) || 0) >= p.req100).length;
+  const pct100 = Math.round((done100 / PCT_STATS.length) * 100);
+  document.getElementById("pct100Count").textContent = `${done100} / ${PCT_STATS.length}`;
+  document.getElementById("pct100Pct").textContent = `(${pct100}%)`;
+  document.getElementById("pct100Bar").style.width = `${pct100}%`;
+
+  const allSub = getSubItemsFlat();
+  const doneSub = allSub.filter(i => !!state.sub[i.id]).length;
+  const pctSub = allSub.length ? Math.round((doneSub / allSub.length) * 100) : 0;
+  document.getElementById("subCount").textContent = `${doneSub} / ${allSub.length}`;
+  document.getElementById("subPct").textContent = `(${pctSub}%)`;
+  document.getElementById("subBar").style.width = `${pctSub}%`;
+}
+
+function escapeHtml(str) {
+  return String(str).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+function renderTrophies() {
+  const q = document.getElementById("searchBox").value.trim().toLowerCase();
+  const stg = document.getElementById("stageFilter").value;
+  const grd = document.getElementById("gradeFilter").value;
+  const sts = document.getElementById("statusFilter").value;
+
+  const filtered = TROPHIES.filter(t => {
+    if (stg !== "all" && String(t.stage) !== stg) return false;
+    if (grd !== "all" && t.grade !== grd) return false;
+    const isDone = !!state.trophies[t.id];
+    if (sts === "done" && !isDone) return false;
+    if (sts === "todo" && isDone) return false;
+    if (q) {
+      const hay = `${t.title} ${t.desc} ${t.tips} ${t.tags.join(" ")}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  const container = document.getElementById("trophyContainer");
+  if (!filtered.length) {
+    container.innerHTML = `<div class="info-card"><p style="margin:0;color:var(--text-muted)">No trophies match your current filters.</p></div>`;
+    return;
+  }
+
+  let html = "";
+  for (const sNum of [1, 2, 3, 4, 5]) {
+    const group = filtered.filter(t => t.stage === sNum);
+    if (!group.length) continue;
+    const allStage = TROPHIES.filter(t => t.stage === sNum);
+    const doneStage = allStage.filter(t => !!state.trophies[t.id]).length;
+    html += `
+      <div class="stage-group">
+        <div class="stage-header">
+          <div>
+            <h2>${STAGES[sNum].name}</h2>
+            <div class="stage-meta">${STAGES[sNum].desc}</div>
+          </div>
+          <div class="stage-meta"><strong>${doneStage} / ${allStage.length}</strong> unlocked</div>
+        </div>
+        <div class="trophy-list">
+          ${group.map(t => {
+            const done = !!state.trophies[t.id];
+            const blurClass = (state.hideSpoilers && t.hidden && !done) ? "spoiler-blur" : "";
+            const tipOpen = !!state.openTips[t.id];
+            const tagBadges = t.tags.map(tag => {
+              const cls = tag === "Buggy" ? "b-buggy" : "b-tag";
+              return `<span class="badge ${cls}">${escapeHtml(tag)}</span>`;
+            }).join("");
+            return `
+              <div class="trophy-card ${done ? "done" : ""}" data-id="${t.id}">
+                <div class="trophy-row">
+                  <input class="chk trophy-chk" type="checkbox" data-id="${t.id}" ${done ? "checked" : ""} />
+                  <div class="trophy-main">
+                    <div class="trophy-top">
+                      <span class="trophy-title">${escapeHtml(t.title)}</span>
+                      <span class="badge b-${t.grade}">${t.grade}${(!t.hidden && t.gs) ? ` • ${t.gs}G` : ""}</span>
+                      ${t.hidden ? `<span class="badge b-hidden">Hidden</span>` : ""}
+                      ${tagBadges}
+                      <span class="rarity">${t.rarity}</span>
+                    </div>
+                    <div class="trophy-desc ${blurClass}" title="${blurClass ? "Click to reveal spoiler" : ""}">${escapeHtml(t.desc)}</div>
+                    <button class="tip-toggle" data-tip="${t.id}">${tipOpen ? "▾ Hide Walkthrough & Tips" : "▸ Show Walkthrough & Tips"}</button>
+                    <div class="tip-body ${tipOpen ? "open" : ""} ${blurClass}" title="${blurClass ? "Click to reveal spoiler" : ""}">
+                      ${escapeHtml(t.tips)}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      </div>
+    `;
+  }
+  container.innerHTML = html;
+}
+
+function formatVal(val, unit) {
+  if (unit === "$") return "$" + Number(val).toLocaleString();
+  if (unit === "%") return val + "%";
+  return Number(val).toLocaleString();
+}
+
+function renderPct100() {
+  const cats = ["Story & Tasks", "Exploration & Activities", "Discovery"];
+  const container = document.getElementById("pctContainer");
+  let html = "";
+  for (const cat of cats) {
+    const items = PCT_STATS.filter(p => p.cat === cat);
+    const metCount = items.filter(p => (Number(state.pct[p.id]) || 0) >= p.req100).length;
+    html += `
+      <div class="stage-group">
+        <div class="stage-header">
+          <h2>${cat}</h2>
+          <div class="stage-meta"><strong>${metCount} / ${items.length}</strong> at 100% target</div>
+        </div>
+        <div class="pct-grid">
+          ${items.map(p => {
+            const val = Number(state.pct[p.id]) || 0;
+            const met100 = val >= p.req100;
+            const pctFill = Math.min(100, Math.round((val / p.req100) * 100));
+            return `
+              <div class="pct-card ${met100 ? "met-100" : ""}">
+                <div>
+                  <div class="pct-name">${escapeHtml(p.name)}</div>
+                  <div class="pct-notes">${escapeHtml(p.note)}</div>
+                  <div class="pct-targets">
+                    <span>Trophy Target: <strong>${escapeHtml(p.trophyReq)}</strong></span>
+                    <span>100% Target: <strong>${formatVal(p.req100, p.unit)}</strong></span>
+                    <span>In-Game Total: <strong>${formatVal(p.total, p.unit)}</strong></span>
+                  </div>
+                  <div class="bar-track" style="margin-top:7px;max-width:420px;">
+                    <div class="bar-fill ${met100 ? "gold" : ""}" style="width:${pctFill}%"></div>
+                  </div>
+                </div>
+                <div class="pct-controls">
+                  <button class="mini-btn pct-step" data-id="${p.id}" data-delta="${-p.step}">-${p.step >= 1000 ? (p.step/1000)+'k' : p.step}</button>
+                  <input class="pct-input" type="number" min="0" max="${p.total}" value="${val}" data-id="${p.id}" />
+                  <button class="mini-btn pct-step" data-id="${p.id}" data-delta="${p.step}">+${p.step >= 1000 ? (p.step/1000)+'k' : p.step}</button>
+                  <button class="mini-btn done-btn pct-max" data-id="${p.id}" data-val="${p.req100}">${met100 ? "✓ 100%" : "Set Target"}</button>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      </div>
+    `;
+  }
+  container.innerHTML = html;
+}
+
+function renderSublists() {
+  const container = document.getElementById("sublistsContainer");
+  container.innerHTML = SUBLISTS.map(sec => {
+    const items = sec.items ? sec.items : sec.groups.flatMap(g => g.items);
+    const done = items.filter(i => !!state.sub[i.id]).length;
+    const isOpen = !!state.openAcc[sec.id];
+    let bodyHtml = "";
+    if (sec.items) {
+      bodyHtml = `<div class="sub-grid">${sec.items.map(renderSubItem).join("")}</div>`;
+    } else {
+      bodyHtml = sec.groups.map(g => {
+        const gDone = g.items.filter(i => !!state.sub[i.id]).length;
+        return `<div class="gang-title">${escapeHtml(g.gang)} — ${gDone}/${g.items.length}</div>
+                <div class="sub-grid">${g.items.map(renderSubItem).join("")}</div>`;
+      }).join("");
+    }
+    return `
+      <div class="accordion">
+        <button class="acc-head" data-acc="${sec.id}">
+          <span>${escapeHtml(sec.title)}</span>
+          <span class="acc-count">${done} / ${items.length} ${isOpen ? "▾" : "▸"}</span>
+        </button>
+        <div class="acc-body ${isOpen ? "open" : ""}">${bodyHtml}</div>
+      </div>
+    `;
+  }).join("");
+}
+
+function renderSubItem(i) {
+  const checked = !!state.sub[i.id];
+  return `
+    <label class="sub-item ${checked ? "checked" : ""}">
+      <input type="checkbox" class="sub-chk" data-id="${i.id}" ${checked ? "checked" : ""} />
+      <div>
+        <div class="sub-title">${escapeHtml(i.name)}</div>
+        <div class="sub-meta">${escapeHtml(i.meta)}</div>
+      </div>
+    </label>
+  `;
+}
+
+function renderAll() {
+  updateDashboard();
+  renderTrophies();
+  renderPct100();
+  renderSublists();
+  const sBtn = document.getElementById("spoilerBtn");
+  sBtn.classList.toggle("active", !!state.hideSpoilers);
+  sBtn.textContent = state.hideSpoilers ? "🙈 Hide Spoilers: ON" : "👁️ Hide Spoilers: OFF";
+}
+
+// Event Delegation
+document.addEventListener("click", e => {
+  const tabBtn = e.target.closest(".tab-btn");
+  if (tabBtn) {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+    tabBtn.classList.add("active");
+    document.getElementById("view-" + tabBtn.dataset.tab).classList.add("active");
+    return;
+  }
+  const tipBtn = e.target.closest(".tip-toggle");
+  if (tipBtn) {
+    const id = tipBtn.dataset.tip;
+    state.openTips[id] = !state.openTips[id];
+    saveState();
+    renderTrophies();
+    return;
+  }
+  if (e.target.classList.contains("spoiler-blur")) {
+    e.target.classList.toggle("revealed");
+    return;
+  }
+  const accHead = e.target.closest(".acc-head");
+  if (accHead) {
+    const id = accHead.dataset.acc;
+    state.openAcc[id] = !state.openAcc[id];
+    saveState();
+    renderSublists();
+    return;
+  }
+  const stepBtn = e.target.closest(".pct-step");
+  if (stepBtn) {
+    const id = stepBtn.dataset.id;
+    const delta = Number(stepBtn.dataset.delta);
+    const stat = PCT_STATS.find(p => p.id === id);
+    const cur = Number(state.pct[id]) || 0;
+    state.pct[id] = Math.max(0, Math.min(stat.total, cur + delta));
+    saveState();
+    updateDashboard();
+    renderPct100();
+    return;
+  }
+  const maxBtn = e.target.closest(".pct-max");
+  if (maxBtn) {
+    const id = maxBtn.dataset.id;
+    const target = Number(maxBtn.dataset.val);
+    state.pct[id] = (Number(state.pct[id]) || 0) >= target ? 0 : target;
+    saveState();
+    updateDashboard();
+    renderPct100();
+    return;
+  }
+});
+
+document.addEventListener("change", e => {
+  if (e.target.classList.contains("trophy-chk")) {
+    state.trophies[e.target.dataset.id] = e.target.checked;
+    // Auto-check Platinum if all 54 others are checked
+    const nonPlat = TROPHIES.filter(t => t.id !== "vice-got-a-price");
+    if (nonPlat.every(t => !!state.trophies[t.id])) {
+      state.trophies["vice-got-a-price"] = true;
+    }
+    saveState();
+    updateDashboard();
+    renderTrophies();
+  } else if (e.target.classList.contains("pct-input")) {
+    const id = e.target.dataset.id;
+    const stat = PCT_STATS.find(p => p.id === id);
+    let v = Number(e.target.value) || 0;
+    v = Math.max(0, Math.min(stat.total, v));
+    state.pct[id] = v;
+    saveState();
+    updateDashboard();
+    renderPct100();
+  } else if (e.target.classList.contains("sub-chk")) {
+    state.sub[e.target.dataset.id] = e.target.checked;
+    saveState();
+    updateDashboard();
+    renderSublists();
+  }
+});
+
+["searchBox", "stageFilter", "gradeFilter", "statusFilter"].forEach(id => {
+  document.getElementById(id).addEventListener("input", renderTrophies);
+  document.getElementById(id).addEventListener("change", renderTrophies);
+});
+
+document.getElementById("spoilerBtn").addEventListener("click", () => {
+  state.hideSpoilers = !state.hideSpoilers;
+  saveState();
+  renderAll();
+});
+
+document.getElementById("expandAllTips").addEventListener("click", () => {
+  const anyClosed = TROPHIES.some(t => !state.openTips[t.id]);
+  for (const t of TROPHIES) state.openTips[t.id] = anyClosed;
+  document.getElementById("expandAllTips").textContent = anyClosed ? "Collapse Tips" : "Expand Tips";
+  saveState();
+  renderTrophies();
+});
+
+document.getElementById("markStory100Btn").addEventListener("click", () => {
+  state.pct["story"] = 100;
+  saveState();
+  updateDashboard();
+  renderPct100();
+});
+
+document.getElementById("exportBtn").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "gta6-checklist-backup.json";
+  a.click();
+});
+
+document.getElementById("importBtn").addEventListener("click", () => {
+  document.getElementById("importFile").click();
+});
+
+document.getElementById("importFile").addEventListener("change", e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(reader.result);
+      state = { trophies: {}, pct: {}, sub: {}, hideSpoilers: true, openTips: {}, openAcc: { strangers: true }, ...parsed };
+      saveState();
+      renderAll();
+    } catch { alert("Invalid JSON backup file."); }
+  };
+  reader.readAsText(file);
+});
+
+document.getElementById("resetBtn").addEventListener("click", () => {
+  if (confirm("Reset all GTA 6 checklist progress?")) {
+    state = { trophies: {}, pct: {}, sub: {}, hideSpoilers: true, openTips: {}, openAcc: { strangers: true } };
+    saveState();
+    renderAll();
+  }
+});
+
+renderAll();
+
+// Cloud Sync Modal Wiring
+function openSyncModal() {
+  document.getElementById("gistToken").value = gistCfg.token || "";
+  document.getElementById("gistId").value = gistCfg.gistId || "";
+  document.getElementById("gistAutoSync").checked = gistCfg.autoSync !== false;
+  document.getElementById("gistAutoPull").checked = gistCfg.autoPull !== false;
+  document.getElementById("syncModal").classList.add("open");
+}
+function readSyncInputs() {
+  gistCfg.token = document.getElementById("gistToken").value.trim();
+  gistCfg.gistId = document.getElementById("gistId").value.trim();
+  gistCfg.autoSync = document.getElementById("gistAutoSync").checked;
+  gistCfg.autoPull = document.getElementById("gistAutoPull").checked;
+  saveGistCfg();
+}
+document.getElementById("syncBtn").addEventListener("click", openSyncModal);
+document.getElementById("closeSyncModal").addEventListener("click", () => {
+  document.getElementById("syncModal").classList.remove("open");
+});
+document.getElementById("syncModal").addEventListener("click", e => {
+  if (e.target.id === "syncModal") document.getElementById("syncModal").classList.remove("open");
+});
+document.getElementById("saveSyncCfgBtn").addEventListener("click", () => {
+  readSyncInputs();
+  setSyncBadge(gistCfg.token && gistCfg.gistId ? "☁️ Synced" : "☁️ Cloud Sync");
+  setSyncStatus("Settings saved locally in this browser.", "ok");
+});
+document.getElementById("pushGistBtn").addEventListener("click", () => {
+  readSyncInputs();
+  pushToGist(false);
+});
+document.getElementById("pullGistBtn").addEventListener("click", () => {
+  readSyncInputs();
+  pullFromGist(false);
+});
+document.getElementById("clearSyncCfgBtn").addEventListener("click", () => {
+  gistCfg = { token: "", gistId: "", autoSync: true, autoPull: true };
+  saveGistCfg();
+  openSyncModal();
+  setSyncBadge("☁️ Cloud Sync");
+  setSyncStatus("Cleared token and Gist ID from this browser.", "");
+});
+if (gistCfg.token && gistCfg.gistId) {
+  setSyncBadge("☁️ Synced");
+  if (gistCfg.autoPull !== false) pullFromGist(true);
+}
+</script>
+</body>
+</html>
