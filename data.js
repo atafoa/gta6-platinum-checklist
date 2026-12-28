@@ -547,7 +547,7 @@ const COMBO_STACKS = [
 const MAP_LAYERS = {
   meditation: { label: "Meditation Spots (11)", types: ["Meditation spot"], ign: "29196" },
   gangs: { label: "Gang Illegal Operations (41)", types: ["Gang operation"], ign: "29133,29134,29135,29136,29137,29138,29139,29140,29141" },
-  bigbanks: { label: "Big Banks / Vaults (8)", types: ["Bank"], nameIncludes: "big bank", ign: "29023" },
+  bigbanks: { label: "Large Banks / Vaults (11)", types: ["Bank"], descIncludes: "large bank", ign: "29023" },
   drones: { label: "Top Fun Drone Races (42)", types: ["Drone race"], ign: "29142" },
   ranges: { label: "Shooting Ranges (15)", types: ["Shooting range"], ign: "29017" },
   garages: { label: "Purchasable Garages", types: ["Garage"], nameExcludes: "paradise garage", ign: "29062" },
@@ -594,7 +594,7 @@ const TROPHY_MAP = {
   "a-classic-blitz-play": { layer: "bigbanks", title: "Big Banks (Armored Truck Destinations)" },
   "dime-on-the-dollar": { layer: "bigbanks", title: "Big Bank Vaults ($50k–$100k+ Marked Bills)" },
   "lets-go-bowling": { custom: { names: ["Kingpin Bowling"], ign: "29134" }, title: "Kingpin Bowling (Port Gellhorn — Safe Code 0300)" },
-  "gunslinger": { custom: { names: ["Nova Auto Junkyard"], ign: "29135" }, title: "Nova Auto Junkyard (M7 — 5 Enemies at Table)" },
+  "gunslinger": { custom: { names: ["M7: Nova Auto Junkyard"], ign: "29135" }, title: "Nova Auto Junkyard (M7 — 5 Enemies at Table)" },
   "pest-control": { layer: "gangs", title: "All 41 Gang Illegal Operations (Need 1 from each of 9 Gangs)" },
   "sneakthief": { custom: { names: ["Richardson Jewelry & Diamonds"], types: ["Smash 'n' Grab"], ign: "29025,29026" }, title: "Richardson Jewelry & Diamonds + All Smash 'N' Grabs" },
   "bad-luck-i-guess": { custom: { names: ["Payday Loans Store - Little Cuba"], types: ["Payday loan"], ign: "29024" }, title: "Little Cuba Payday Loans (Lucia Solo, Escape on Foot)" },

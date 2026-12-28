@@ -15,6 +15,7 @@ function getPinsForSpec(spec) {
     if (!matchType && !matchName) return false;
     if (spec.nameIncludes && !p.n.toLowerCase().includes(spec.nameIncludes)) return false;
     if (spec.nameExcludes && p.n.toLowerCase().includes(spec.nameExcludes)) return false;
+    if (spec.descIncludes && !p.d.toLowerCase().includes(spec.descIncludes)) return false;
     return true;
   });
   if (layerKey === "meditation") {
