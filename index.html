@@ -294,7 +294,7 @@
         <p class="subtitle">All 55 Trophies / Achievements + 35 In-Game 100% Stats • Zero Missable Trophies • ~150–200h Est.</p>
       </div>
       <div class="hero-actions">
-        <button id="spoilerBtn" class="btn active" title="Blur hidden trophy descriptions and story details until clicked">🙈 Hide Spoilers: ON</button>
+        <button id="spoilerBtn" class="btn" title="Blur hidden trophy descriptions and story details until clicked">👁️ Hide Spoilers: OFF</button>
         <a class="btn" href="https://www.gtabase.com/gta-6/map/" target="_blank" rel="noopener">🗺️ GTA Base Map</a>
         <a class="btn" href="https://psnprofiles.com/guide/26440-grand-theft-auto-vi-trophy-guide" target="_blank" rel="noopener">📘 PSNProfiles</a>
         <a class="btn" href="https://www.ign.com/wikis/gta-6/Platinum_Trophy_and_Achievement_Guide" target="_blank" rel="noopener">📙 IGN Guide</a>
@@ -927,9 +927,13 @@ const GIST_FILENAME = "gta6-platinum-checklist-state.json";
 function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) return JSON.parse(raw);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (!parsed.spoilerManual) parsed.hideSpoilers = false;
+      return parsed;
+    }
   } catch (e) {}
-  return { trophies: {}, pct: {}, sub: {}, hideSpoilers: true, openTips: {}, openAcc: { strangers: true }, updatedAt: 0 };
+  return { trophies: {}, pct: {}, sub: {}, hideSpoilers: false, spoilerManual: false, openTips: {}, openAcc: { strangers: true }, updatedAt: 0 };
 }
 let state = loadState();
 let gistCfg = (() => {
@@ -1031,7 +1035,7 @@ async function pullFromGist(onlyIfNewer) {
       setSyncBadge("☁️ Synced");
       return;
     }
-    state = { trophies: {}, pct: {}, sub: {}, hideSpoilers: true, openTips: {}, openAcc: { strangers: true }, ...remote };
+    state = { trophies: {}, pct: {}, sub: {}, hideSpoilers: false, spoilerManual: false, openTips: {}, openAcc: { strangers: true }, ...remote };
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
     renderAll();
     setSyncBadge("☁️ Synced");
@@ -1371,6 +1375,7 @@ document.addEventListener("change", e => {
 
 document.getElementById("spoilerBtn").addEventListener("click", () => {
   state.hideSpoilers = !state.hideSpoilers;
+  state.spoilerManual = true;
   saveState();
   renderAll();
 });
@@ -1409,7 +1414,7 @@ document.getElementById("importFile").addEventListener("change", e => {
   reader.onload = () => {
     try {
       const parsed = JSON.parse(reader.result);
-      state = { trophies: {}, pct: {}, sub: {}, hideSpoilers: true, openTips: {}, openAcc: { strangers: true }, ...parsed };
+      state = { trophies: {}, pct: {}, sub: {}, hideSpoilers: false, spoilerManual: false, openTips: {}, openAcc: { strangers: true }, ...parsed };
       saveState();
       renderAll();
     } catch { alert("Invalid JSON backup file."); }
@@ -1419,7 +1424,7 @@ document.getElementById("importFile").addEventListener("change", e => {
 
 document.getElementById("resetBtn").addEventListener("click", () => {
   if (confirm("Reset all GTA 6 checklist progress?")) {
-    state = { trophies: {}, pct: {}, sub: {}, hideSpoilers: true, openTips: {}, openAcc: { strangers: true } };
+    state = { trophies: {}, pct: {}, sub: {}, hideSpoilers: false, spoilerManual: false, openTips: {}, openAcc: { strangers: true } };
     saveState();
     renderAll();
   }
