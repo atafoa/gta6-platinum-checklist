@@ -394,6 +394,12 @@
   .map-spot:hover, .map-spot.selected { border-color: var(--cyan); background: var(--bg-card-hover); }
   .map-spot.visited { opacity: 0.65; border-color: rgba(61,220,151,0.4); }
   .map-spot.visited .spot-name { text-decoration: line-through; }
+  .spot-chk { width: 15px; height: 15px; margin-top: 2px; accent-color: var(--green); cursor: pointer; flex-shrink: 0; }
+  .pin-jump-btn {
+    background: rgba(0,229,255,0.12); border: 1px solid rgba(0,229,255,0.35); color: var(--cyan);
+    border-radius: 6px; padding: 2px 6px; font-size: 0.72rem; font-weight: 700; cursor: pointer; flex-shrink: 0;
+  }
+  .pin-jump-btn:hover { background: rgba(0,229,255,0.25); }
   @media (max-width: 820px) {
     .map-split { grid-template-columns: 1fr; }
     .map-stage { height: 340px; }
@@ -899,64 +905,65 @@ const SUBLISTS = [
   {
     id:"gangs",
     title:"39 Gang Illegal Operations (9 Gangs — Need 1/Gang for Pest Control, 39 for 100%)",
+    mapLayer:"gangs",
     groups:[
       { gang:"Kingfishers (3)", items:[
-        { id:"op-kf-1", name:"Sunrise RV Park", meta:"Pelican Valley • High Security • 2x Safe, Kingfishers Akulus Revolver" },
-        { id:"op-kf-2", name:"Manatee Hotel", meta:"Grassrivers • High Security • Kingfishers Laird 350 Sniper, Safe" },
-        { id:"op-kf-3", name:"Fishing Shacks", meta:"Grassrivers • High Security • Kingfishers W-22 Small Game Rifle" }
+        { id:"op-kf-1", pinIds:["gang-operation-002"], name:"Sunrise RV Park", meta:"Pelican Valley • High Security • 2x Safe, Kingfishers Akulus Revolver" },
+        { id:"op-kf-2", pinIds:["gang-operation-003"], name:"Manatee Hotel", meta:"Grassrivers • High Security • Kingfishers Laird 350 Sniper, Safe" },
+        { id:"op-kf-3", pinIds:["gang-operation-001"], name:"Fishing Shacks", meta:"Grassrivers • High Security • Kingfishers W-22 Small Game Rifle" }
       ]},
       { gang:"Kolt & Associates (5)", items:[
-        { id:"op-ka-1", name:"Brooks Boatworks", meta:"Port Gellhorn • High • 2x Safe, Vapid Smuggler Caracara, Clunker 556 AR" },
-        { id:"op-ka-2", name:"Kingpin Bowling (Let's Go Bowling)", meta:"Port Gellhorn • High • Safe (0300), Gutterball Moreland 850 Shotgun, Crowex Octane 'Orca' Watch" },
-        { id:"op-ka-3", name:"La Cascara Motel", meta:"Port Gellhorn • High • Vapid Firebug Dominator, Scrapper VF5C SMG, Safe" },
-        { id:"op-ka-4", name:"Stash House", meta:"Port Gellhorn • Medium • Kolt & Associates 556 AR, Safe" },
-        { id:"op-ka-5", name:"June Warehouse", meta:"Port Gellhorn • High • Kolt & Associates Vatra SMG, Safe, Vapid Truth & Justice Caracara" }
+        { id:"op-ka-1", pinIds:["gang-operation-007"], name:"Brooks Boatworks", meta:"Port Gellhorn • High • 2x Safe, Vapid Smuggler Caracara, Clunker 556 AR" },
+        { id:"op-ka-2", pinIds:["gang-operation-004"], name:"Kingpin Bowling (Let's Go Bowling)", meta:"Port Gellhorn • High • Safe (0300), Gutterball Moreland 850 Shotgun, Crowex Octane 'Orca' Watch" },
+        { id:"op-ka-3", pinIds:["gang-operation-006"], name:"La Cascara Motel", meta:"Port Gellhorn • High • Vapid Firebug Dominator, Scrapper VF5C SMG, Safe" },
+        { id:"op-ka-4", pinIds:["gang-operation-008"], name:"Stash House", meta:"Port Gellhorn • Medium • Kolt & Associates 556 AR, Safe" },
+        { id:"op-ka-5", pinIds:["gang-operation-005"], name:"June Warehouse", meta:"Port Gellhorn • High • Kolt & Associates Vatra SMG, Safe, Vapid Truth & Justice Caracara" }
       ]},
       { gang:"M7 (2)", items:[
-        { id:"op-m7-1", name:"Nova Auto Junkyard (Best for Gunslinger)", meta:"Hamlet • High • Marabunta Grande KZ-59 AR, Safe, Albany Teniente Manana" },
-        { id:"op-m7-2", name:"Weed Grow", meta:"East Lummox County • High • 2x Safe, Marabunta Grande Type 9 SMG, Albany Verdant Buccaneer" }
+        { id:"op-m7-1", pinIds:["gang-operation-009"], name:"Nova Auto Junkyard (Best for Gunslinger)", meta:"Hamlet • High • Marabunta Grande KZ-59 AR, Safe, Albany Teniente Manana" },
+        { id:"op-m7-2", pinIds:["gang-operation-010"], name:"Weed Grow", meta:"East Lummox County • High • 2x Safe, Marabunta Grande Type 9 SMG, Albany Verdant Buccaneer" }
       ]},
       { gang:"La Polilla Negra (2)", items:[
-        { id:"op-lp-1", name:"Palmer Fishing Warehouse", meta:"Bobcat Key • High • La Polilla Negra KZ-59 AR, Crowex Octaine 'Elite' Watch, Safe" },
-        { id:"op-lp-2", name:"Watson Bay Safehouse", meta:"Watson Bay • High • La Polilla Negra VF-G1 AR, Safe, B&G Ark Royal Quantum Watch, Canis Black Moth Kamacho" }
+        { id:"op-lp-1", pinIds:["gang-operation-011"], name:"Palmer Fishing Warehouse", meta:"Bobcat Key • High • La Polilla Negra KZ-59 AR, Crowex Octaine 'Elite' Watch, Safe" },
+        { id:"op-lp-2", pinIds:["gang-operation-042"], name:"Watson Bay Safehouse", meta:"Watson Bay • High • La Polilla Negra VF-G1 AR, Safe, B&G Ark Royal Quantum Watch, Canis Black Moth Kamacho" }
       ]},
       { gang:"Final Chapter (4)", items:[
-        { id:"op-fc-1", name:"Hog Stars Garage", meta:"Ambrosia • High • Final Chapter Shortstraw Shotgun, Safe, Bravado Devil's Rope" },
-        { id:"op-fc-2", name:"Irons Building Supply", meta:"Ambrosia • High • Safe, Final Chapter KVGA-12 Shotgun" },
-        { id:"op-fc-3", name:"Farm Fix Meth Lab", meta:"Belville • High • Safe, Throttler Vero Shotgun, Western Searing Zombie Bobber" },
-        { id:"op-fc-4", name:"Biker Hideout", meta:"Belville • High • LCC Monarch Avarus, Ride Free H&L .38 Revolver, Safe" }
+        { id:"op-fc-1", pinIds:["gang-operation-034"], name:"Hog Stars Garage", meta:"Ambrosia • High • Final Chapter Shortstraw Shotgun, Safe, Bravado Devil's Rope" },
+        { id:"op-fc-2", pinIds:["gang-operation-014"], name:"Irons Building Supply", meta:"Ambrosia • High • Safe, Final Chapter KVGA-12 Shotgun" },
+        { id:"op-fc-3", pinIds:["gang-operation-012"], name:"Farm Fix Meth Lab", meta:"Belville • High • Safe, Throttler Vero Shotgun, Western Searing Zombie Bobber" },
+        { id:"op-fc-4", pinIds:["gang-operation-013"], name:"Biker Hideout", meta:"Belville • High • LCC Monarch Avarus, Ride Free H&L .38 Revolver, Safe" }
       ]},
       { gang:"San4San (5)", items:[
-        { id:"op-s4-1", name:"La Perle Trap House", meta:"La Perle • High • Pegassi Charred Toros, Chromium W-10 SMG" },
-        { id:"op-s4-2", name:"Janjak's Garage", meta:"La Perle • High • Declasse Pink Gin Tulip, Safe, San4San KZ-59 AR" },
-        { id:"op-s4-3", name:"Sound4Sound Studio", meta:"Stockyard • High • Safe, San4San K17 Pistol, Buckingham Bourbon Windsor" },
-        { id:"op-s4-4", name:"Parlor Apartments", meta:"Rockridge • High • Safe, San4San Gorse 425 Shotgun" },
-        { id:"op-s4-5", name:"Illegal Sneaker Trade", meta:"La Perle • Low • Safe" }
+        { id:"op-s4-1", pinIds:["gang-operation-016"], name:"La Perle Trap House", meta:"La Perle • High • Pegassi Charred Toros, Chromium W-10 SMG" },
+        { id:"op-s4-2", pinIds:["gang-operation-018"], name:"Janjak's Garage", meta:"La Perle • High • Declasse Pink Gin Tulip, Safe, San4San KZ-59 AR" },
+        { id:"op-s4-3", pinIds:["gang-operation-015"], name:"Sound4Sound Studio", meta:"Stockyard • High • Safe, San4San K17 Pistol, Buckingham Bourbon Windsor" },
+        { id:"op-s4-4", pinIds:["gang-operation-019"], name:"Parlor Apartments", meta:"Rockridge • High • Safe, San4San Gorse 425 Shotgun" },
+        { id:"op-s4-5", pinIds:["gang-operation-017"], name:"Illegal Sneaker Trade", meta:"La Perle • Low • Safe" }
       ]},
       { gang:"PTT Youngin$ (3 — 1 Ultimate Edition Optional)", items:[
-        { id:"op-pt-1", name:"Kamar Devon Community Center", meta:"Southside • High • Novak Laurent Argonaut Watch, PTT Youngin$ K17 Pistol" },
-        { id:"op-pt-2", name:"Southside Trap House", meta:"Southside • Medium • B&G Ark Royal Ashore Watch" },
-        { id:"op-pt-3", name:"Illegal Goods Store* (Ultimate Edition)", meta:"Southside • High • Maibatsu Tropical Manchez, Eris Fresh DSG9 SMG, Safe (can replace 1 other op)" }
+        { id:"op-pt-1", pinIds:["gang-operation-020"], name:"Kamar Devon Community Center", meta:"Southside • High • Novak Laurent Argonaut Watch, PTT Youngin$ K17 Pistol" },
+        { id:"op-pt-2", pinIds:["gang-operation-021"], name:"Southside Trap House", meta:"Southside • Medium • B&G Ark Royal Ashore Watch" },
+        { id:"op-pt-3", pinIds:["gang-operation-039"], name:"Illegal Goods Store* (Ultimate Edition)", meta:"Southside • High • Maibatsu Tropical Manchez, Eris Fresh DSG9 SMG, Safe (can replace 1 other op)" }
       ]},
       { gang:"The Guardia Brothers (3)", items:[
-        { id:"op-gb-1", name:"Saber Shipping Yard", meta:"Little Cuba • High • Dundreary Cherry Bomb Chino, Safe, The Guardian ES9 Pistol" },
-        { id:"op-gb-2", name:"Saber Shipping Facility", meta:"Balsero • High • Safe, B&G Ark Royal Ashore Watch, Guardia Brothers VF5 SMG" },
-        { id:"op-gb-3", name:"Casa Guardia", meta:"Little Cuba • High • Guardia Brothers FRA AR, Safe, Crowex Ambassador Watch, Benefactor Nightlight Schafter" }
+        { id:"op-gb-1", pinIds:["gang-operation-022"], name:"Saber Shipping Yard", meta:"Little Cuba • High • Dundreary Cherry Bomb Chino, Safe, The Guardian ES9 Pistol" },
+        { id:"op-gb-2", pinIds:["gang-operation-024"], name:"Saber Shipping Facility", meta:"Balsero • High • Safe, B&G Ark Royal Ashore Watch, Guardia Brothers VF5 SMG" },
+        { id:"op-gb-3", pinIds:["gang-operation-023"], name:"Casa Guardia", meta:"Little Cuba • High • Guardia Brothers FRA AR, Safe, Crowex Ambassador Watch, Benefactor Nightlight Schafter" }
       ]},
       { gang:"Criminals (13)", items:[
-        { id:"op-cr-1", name:"Slator Towing Inc", meta:"Salton • High • Imponte Bloodbath Phoenix, Safe" },
-        { id:"op-cr-2", name:"Vespucci Mansion", meta:"Vespucci Island • High • 2x Safe, Kingpin Heathen AR, Royal Ruby Emerus" },
-        { id:"op-cr-3", name:"Industrial Weed Grow", meta:"North Mariana County • High • Vapid Cultivator Sandking, Safe, Chronic Vatra SMG" },
-        { id:"op-cr-4", name:"Leonida Carrier Warehouse", meta:"Balsero • High • Canis Gunrunner Kamacho, Crowex Octane 'Midas' Watch, Safe, GRX 556 AR" },
-        { id:"op-cr-5", name:"Backroom Weed Front", meta:"Port Gellhorn • Low • Safe" },
-        { id:"op-cr-6", name:"Gas Station Meth Front", meta:"Emerald Springs • Low • Safe" },
-        { id:"op-cr-7", name:"Chatfield Storage & Logistics", meta:"Waxman Island • High • Progen Purple Drank Emerus, Quarter Mile ES9 Pistol, Safe" },
-        { id:"op-cr-8", name:"Mill Station Radar Base", meta:"Grassrivers • High • Safe, Hostile Super400 Shotgun" },
-        { id:"op-cr-9", name:"Exotic Animals Front", meta:"Key Lento • Medium • Safe" },
-        { id:"op-cr-10", name:"Carter Mining Boathouse", meta:"Bonanza • High • Safe" },
-        { id:"op-cr-11", name:"Walker Farm", meta:"Frogswater • High • Safe" },
-        { id:"op-cr-12", name:"Cigar Import Front", meta:"La Perle • Low • Safe" },
-        { id:"op-cr-13", name:"Ocean Beach Lab", meta:"Ocean Beach • Medium • Zodiac Nipper .38 Pistol, Safe" }
+        { id:"op-cr-1", pinIds:["gang-operation-026"], name:"Slator Towing Inc", meta:"Salton • High • Imponte Bloodbath Phoenix, Safe" },
+        { id:"op-cr-2", pinIds:["gang-operation-036"], name:"Vespucci Mansion", meta:"Vespucci Island • High • 2x Safe, Kingpin Heathen AR, Royal Ruby Emerus" },
+        { id:"op-cr-3", pinIds:["gang-operation-038"], name:"Industrial Weed Grow", meta:"North Mariana County • High • Vapid Cultivator Sandking, Safe, Chronic Vatra SMG" },
+        { id:"op-cr-4", pinIds:["gang-operation-028"], name:"Leonida Carrier Warehouse", meta:"Balsero • High • Canis Gunrunner Kamacho, Crowex Octane 'Midas' Watch, Safe, GRX 556 AR" },
+        { id:"op-cr-5", pinIds:["gang-operation-031"], name:"Backroom Weed Front", meta:"Port Gellhorn • Low • Safe" },
+        { id:"op-cr-6", pinIds:["gang-operation-030"], name:"Gas Station Meth Front", meta:"Emerald Springs • Low • Safe" },
+        { id:"op-cr-7", pinIds:["gang-operation-027"], name:"Chatfield Storage & Logistics", meta:"Waxman Island • High • Progen Purple Drank Emerus, Quarter Mile ES9 Pistol, Safe" },
+        { id:"op-cr-8", pinIds:["gang-operation-041"], name:"Mill Station Radar Base", meta:"Grassrivers • High • Safe, Hostile Super400 Shotgun" },
+        { id:"op-cr-9", pinIds:["gang-operation-025"], name:"Exotic Animals Front", meta:"Key Lento • Medium • Safe" },
+        { id:"op-cr-10", pinIds:["gang-operation-032"], name:"Carter Mining Boathouse", meta:"Bonanza • High • Safe" },
+        { id:"op-cr-11", pinIds:["gang-operation-033"], name:"Walker Farm", meta:"Frogswater • High • Safe" },
+        { id:"op-cr-12", pinIds:["gang-operation-029"], name:"Cigar Import Front", meta:"La Perle • Low • Safe" },
+        { id:"op-cr-13", pinIds:["gang-operation-037"], name:"Ocean Beach Lab", meta:"Ocean Beach • Medium • Zodiac Nipper .38 Pistol, Safe" }
       ]}
     ]
   },
@@ -987,21 +994,22 @@ const SUBLISTS = [
   {
     id:"drones",
     title:"14 Top Fun Drone Locations (42 Races for 100%, 14 Par Times for Trophy)",
+    mapLayer:"drones",
     items:[
-      { id:"dr-1", name:"Vice Beach — Leaf Links", meta:"Beat Stage 1 & 2 par times, finish Stage 3" },
-      { id:"dr-2", name:"Downtown — Future Leonida Art Museum", meta:"Beat Stage 1 & 2 par times, finish Stage 3" },
-      { id:"dr-3", name:"Dalton Island — Avarice Petroleum", meta:"Beat Stage 1 & 2 par times, finish Stage 3" },
-      { id:"dr-4", name:"Waning Sands — Hot Skidz", meta:"Beat Stage 1 & 2 par times, finish Stage 3" },
-      { id:"dr-5", name:"Balsero — Navitrak", meta:"Beat Stage 1 & 2 par times, finish Stage 3" },
-      { id:"dr-6", name:"Ambrosia — Captain O'Malley Marina", meta:"Beat Stage 1 & 2 par times, finish Stage 3" },
-      { id:"dr-7", name:"Millport — Millport", meta:"Beat Stage 1 & 2 par times, finish Stage 3" },
-      { id:"dr-8", name:"Buckskin Swamp — Kowaachobee Village", meta:"Beat Stage 1 & 2 par times, finish Stage 3" },
-      { id:"dr-9", name:"Hamlet — Deep Roots", meta:"Beat Stage 1 & 2 par times, finish Stage 3" },
-      { id:"dr-10", name:"Watson Bay — Leonida RC Raceway", meta:"Beat Stage 1 & 2 par times, finish Stage 3" },
-      { id:"dr-11", name:"Capri — Capri Train Station", meta:"Beat Stage 1 & 2 par times, finish Stage 3" },
-      { id:"dr-12", name:"Port Gellhorn — Manifest Canyon", meta:"Beat Stage 1 & 2 par times, finish Stage 3" },
-      { id:"dr-13", name:"Moreau Sawmill — Abandoned Mining Pit", meta:"Beat Stage 1 & 2 par times, finish Stage 3" },
-      { id:"dr-14", name:"Draper Island — Draper Island Terminal", meta:"Beat Stage 1 & 2 par times, finish Stage 3" }
+      { id:"dr-1", pinIds:["drone-race-019","drone-race-020","drone-race-021"], name:"Vice Beach — Leaf Links", meta:"Beat Stage 1 & 2 par times, finish Stage 3 (3 races)" },
+      { id:"dr-2", pinIds:["drone-race-031","drone-race-032","drone-race-033"], name:"Downtown — Future Leonida Art Museum", meta:"Beat Stage 1 & 2 par times, finish Stage 3 (3 races)" },
+      { id:"dr-3", pinIds:["drone-race-034","drone-race-035","drone-race-036"], name:"Dalton Island — Avarice Petroleum", meta:"Beat Stage 1 & 2 par times, finish Stage 3 (3 races)" },
+      { id:"dr-4", pinIds:["drone-race-013","drone-race-014","drone-race-015"], name:"Waning Sands — Hot Skidz", meta:"Beat Stage 1 & 2 par times, finish Stage 3 (3 races)" },
+      { id:"dr-5", pinIds:["drone-race-025","drone-race-026","drone-race-027"], name:"Balsero — Navitrak", meta:"Beat Stage 1 & 2 par times, finish Stage 3 (3 races)" },
+      { id:"dr-6", pinIds:["drone-race-016","drone-race-017","drone-race-018"], name:"Ambrosia — Captain O'Malley Marina", meta:"Beat Stage 1 & 2 par times, finish Stage 3 (3 races)" },
+      { id:"dr-7", pinIds:["drone-race-004","drone-race-005","drone-race-006"], name:"Millport — Millport", meta:"Beat Stage 1 & 2 par times, finish Stage 3 (3 races)" },
+      { id:"dr-8", pinIds:["drone-race-022","drone-race-023","drone-race-024"], name:"Buckskin Swamp — Kowaachobee Village", meta:"Beat Stage 1 & 2 par times, finish Stage 3 (3 races)" },
+      { id:"dr-9", pinIds:["drone-race-040","drone-race-041","drone-race-042"], name:"Hamlet — Deep Roots", meta:"Beat Stage 1 & 2 par times, finish Stage 3 (3 races)" },
+      { id:"dr-10", pinIds:["drone-race-037","drone-race-038","drone-race-039"], name:"Watson Bay — Leonida RC Raceway", meta:"Beat Stage 1 & 2 par times, finish Stage 3 (3 races)" },
+      { id:"dr-11", pinIds:["drone-race-028","drone-race-029","drone-race-030"], name:"Capri — Capri Train Station", meta:"Beat Stage 1 & 2 par times, finish Stage 3 (3 races)" },
+      { id:"dr-12", pinIds:["drone-race-010","drone-race-011","drone-race-012"], name:"Port Gellhorn — Manifest Canyon", meta:"Beat Stage 1 & 2 par times, finish Stage 3 (3 races)" },
+      { id:"dr-13", pinIds:["drone-race-001","drone-race-002","drone-race-003"], name:"Moreau Sawmill — Abandoned Mining Pit", meta:"Beat Stage 1 & 2 par times, finish Stage 3 (3 races)" },
+      { id:"dr-14", pinIds:["drone-race-007","drone-race-008","drone-race-009"], name:"Draper Island — Draper Island Terminal", meta:"Beat Stage 1 & 2 par times, finish Stage 3 (3 races)" }
     ]
   },
   {
@@ -1059,15 +1067,16 @@ const SUBLISTS = [
   {
     id:"garages",
     title:"8 Garage Properties — Little Boxes ($200k Standard / $160k w/ BuckMe Gold)",
+    mapLayer:"garages",
     items:[
-      { id:"ga-1", name:"Mitchel Auto Center", meta:"$5,000 standard • $4,000 w/ BuckMe Gold" },
-      { id:"ga-2", name:"Persistence Road Garage", meta:"$9,500 standard • $7,600 w/ BuckMe Gold" },
-      { id:"ga-3", name:"7th Avenue Garage", meta:"$15,000 standard • $12,000 w/ BuckMe Gold" },
-      { id:"ga-4", name:"Store 'n' Bolt", meta:"$21,000 standard • $16,800 w/ BuckMe Gold (Unlocks after Ch. 3 'Dubious Provenance')" },
-      { id:"ga-5", name:"Wyatt Motors", meta:"$27,000 standard • $21,600 w/ BuckMe Gold" },
-      { id:"ga-6", name:"Vela Rota Drive Garage", meta:"$30,000 standard • $24,000 w/ BuckMe Gold" },
-      { id:"ga-7", name:"Bonita Court Garage", meta:"$42,500 standard • $34,000 w/ BuckMe Gold" },
-      { id:"ga-8", name:"Atlantic Court Garage", meta:"$50,000 standard • $40,000 w/ BuckMe Gold" }
+      { id:"ga-1", pinIds:["garage-002"], name:"Mitchel Auto Center", meta:"Port Gellhorn • $5,000 standard • $4,000 w/ BuckMe Gold" },
+      { id:"ga-2", pinIds:["garage-005"], name:"Persistence Road Garage", meta:"Belville • $9,500 standard • $7,600 w/ BuckMe Gold" },
+      { id:"ga-3", pinIds:["garage-003"], name:"7th Avenue Garage", meta:"Vice City • $15,000 standard • $12,000 w/ BuckMe Gold" },
+      { id:"ga-4", pinIds:["garage-009"], name:"Store 'n' Bolt", meta:"Ambrosia • $21,000 standard • $16,800 w/ BuckMe Gold (Unlocks after Ch. 3 'Dubious Provenance')" },
+      { id:"ga-5", pinIds:["garage-006"], name:"Wyatt Motors", meta:"Ambrosia • $27,000 standard • $21,600 w/ BuckMe Gold" },
+      { id:"ga-6", pinIds:["garage-004"], name:"Vela Rota Drive Garage", meta:"Capri • $30,000 standard • $24,000 w/ BuckMe Gold" },
+      { id:"ga-7", pinIds:["garage-007"], name:"Bonita Court Garage", meta:"Vice Beach • $42,500 standard • $34,000 w/ BuckMe Gold" },
+      { id:"ga-8", pinIds:["garage-008"], name:"Atlantic Court Garage", meta:"Vice Beach • $50,000 standard • $40,000 w/ BuckMe Gold" }
     ]
   },
   {
@@ -1088,18 +1097,19 @@ const SUBLISTS = [
   },
   {
     id:"meditations",
-    title:"Meditation Spots — Positive Mental Attitude (18 Total Entries)",
+    title:"Meditation Spots — Positive Mental Attitude (10 Spots / 18 Total Entries)",
+    mapLayer:"meditation",
     items:[
-      { id:"md-1", name:"Spot 1: Key Lento Home (Ch. 1) OR 'Learn to meditate together' (Ch. 2)", meta:"Counts 1/18 — only one character needed" },
-      { id:"md-2", name:"Spot 2: Jason + Lucia", meta:"Bring partner, meditate with both (counts 2 toward 18)" },
-      { id:"md-3", name:"Spot 3: Jason + Lucia", meta:"Meditate with both characters" },
-      { id:"md-4", name:"Spot 4: Jason + Lucia", meta:"Meditate with both characters" },
-      { id:"md-5", name:"Spot 5: Jason + Lucia", meta:"Meditate with both characters" },
-      { id:"md-6", name:"Spot 6: Jason + Lucia", meta:"Meditate with both characters" },
-      { id:"md-7", name:"Spot 7: Jason + Lucia", meta:"Meditate with both characters" },
-      { id:"md-8", name:"Spot 8: Jason + Lucia", meta:"Meditate with both characters" },
-      { id:"md-9", name:"Spot 9: Jason + Lucia", meta:"Meditate with both characters (reaches 17/18)" },
-      { id:"md-10", name:"Spot 10: Ascent Mountain (Top of Mount Kalaga)", meta:"Appears only after all 9 above; both meditate together (18/18)" }
+      { id:"md-1", pinIds:["meditation-002","meditation-011"], syncAny:true, name:"Jason's House / Learn to Meditate Together", meta:"Key Lento porch (Ch. 1, 7–9 AM) OR Port Gellhorn woods (Ch. 2) — 1 character (1/18)" },
+      { id:"md-2", pinIds:["meditation-003"], name:"Smooth Sand Meditation (Belpoint, W. of Capri)", meta:"Sandbar off north tip of Belpoint — meditate as Jason + Lucia (3/18)" },
+      { id:"md-3", pinIds:["meditation-004"], name:"Worn Stone Meditation (Camp Moonflower, Kelly Co.)", meta:"Emerald River bank below camp, colorful planks — Jason + Lucia (5/18)" },
+      { id:"md-4", pinIds:["meditation-001"], name:"Swamp Meditation (Buckskin Swamp)", meta:"Wooden dock by lookout tower (bring boat/airboat) — Jason + Lucia (7/18)" },
+      { id:"md-5", pinIds:["meditation-009"], name:"Seaside Meditation (Vinewood Beach, E. of Waning Sands)", meta:"Rocky outcrop by lit lantern — Jason + Lucia (9/18)" },
+      { id:"md-6", pinIds:["meditation-005"], name:"Red Rocks Meditation (Manifest Canyon)", meta:"Rocks south of road by railway bridge — Jason + Lucia (11/18)" },
+      { id:"md-7", pinIds:["meditation-008"], name:"Waterfall Meditation (NW of Tallaloko)", meta:"Flat rock facing falls inside double stone circle — Jason + Lucia (13/18)" },
+      { id:"md-8", pinIds:["meditation-007"], name:"Jutting Cliff Meditation (Kalaga Reservoir / Mt. Kalaga)", meta:"Flat slab NW of ridge lookout tower north of Redshaw's — Jason + Lucia (15/18)" },
+      { id:"md-9", pinIds:["meditation-006"], name:"Water Wheel Meditation (Lawton Co. Paper Mill, S. Moreau)", meta:"Low brick wall across water from ruined wheel — Jason + Lucia (17/18)" },
+      { id:"md-10", pinIds:["meditation-010"], name:"Ascent Meditation (Summit of Mount Kalaga)", meta:"Appears only after all 8 world spots done by both; meditate together (18/18)" }
     ]
   }
 ];
@@ -1265,6 +1275,7 @@ function applyDecodedState(decoded, mode) {
   }
   const nonPlat = TROPHIES.filter(t => t.id !== "vice-got-a-price");
   if (nonPlat.every(t => !!state.trophies[t.id])) state.trophies["vice-got-a-price"] = true;
+  reconcilePinSubSync();
 }
 
 function getSyncUrl() {
@@ -1507,8 +1518,15 @@ const TROPHY_MAP = {
   "master-of-none": { custom: { types: ["Shooting range", "Drone race", "Mini golf", "Pool", "Arcade", "Fishing spot", "BASE jump"], ign: "27125" }, title: "Activity Locations (Pick 9 of 10 Types)" }
 };
 
+const MEDITATION_PIN_ORDER = [
+  "meditation-002", "meditation-011", "meditation-003", "meditation-004",
+  "meditation-001", "meditation-009", "meditation-005", "meditation-008",
+  "meditation-007", "meditation-006", "meditation-010"
+];
+
 function getPinsForSpec(spec) {
   if (!ALL_PINS || !spec) return [];
+  const layerKey = spec.layer || "";
   if (spec.layer) spec = MAP_LAYERS[spec.layer];
   if (spec.custom) spec = spec.custom;
   let list = ALL_PINS.filter(p => {
@@ -1519,11 +1537,55 @@ function getPinsForSpec(spec) {
     if (spec.nameExcludes && p.n.toLowerCase().includes(spec.nameExcludes)) return false;
     return true;
   });
-  // Put explicit priority names first if both names and types were specified
-  if (spec.names) {
+  if (layerKey === "meditation") {
+    list.sort((a, b) => MEDITATION_PIN_ORDER.indexOf(a.id) - MEDITATION_PIN_ORDER.indexOf(b.id));
+  } else if (spec.names) {
     list.sort((a, b) => (spec.names.includes(b.n) ? 1 : 0) - (spec.names.includes(a.n) ? 1 : 0));
   }
   return list;
+}
+
+function getSubItemById(id) {
+  return getSubItemsFlat().find(it => it.id === id);
+}
+
+function syncSubToPins(subId, checked) {
+  const item = getSubItemById(subId);
+  if (!item || !item.pinIds) return;
+  if (!state.visitedPins) state.visitedPins = {};
+  for (const pid of item.pinIds) {
+    if (checked) state.visitedPins[pid] = true;
+    else delete state.visitedPins[pid];
+  }
+}
+
+function syncPinToSubs(pinId) {
+  const visitedMap = state.visitedPins || {};
+  for (const item of getSubItemsFlat()) {
+    if (!item.pinIds || !item.pinIds.includes(pinId)) continue;
+    const isDone = item.syncAny
+      ? item.pinIds.some(pid => !!visitedMap[pid])
+      : item.pinIds.every(pid => !!visitedMap[pid]);
+    if (isDone) state.sub[item.id] = true;
+    else delete state.sub[item.id];
+  }
+}
+
+function reconcilePinSubSync() {
+  if (!state.visitedPins) state.visitedPins = {};
+  if (!state.sub) state.sub = {};
+  for (const item of getSubItemsFlat()) {
+    if (!item.pinIds) continue;
+    const subDone = !!state.sub[item.id];
+    const pinDone = item.syncAny
+      ? item.pinIds.some(pid => !!state.visitedPins[pid])
+      : item.pinIds.every(pid => !!state.visitedPins[pid]);
+    if (subDone && !pinDone) {
+      for (const pid of item.pinIds) state.visitedPins[pid] = true;
+    } else if (pinDone && !subDone) {
+      state.sub[item.id] = true;
+    }
+  }
 }
 
 async function ensurePinsLoaded() {
@@ -1581,7 +1643,8 @@ function mountInteractiveMap(hostEl, pins, title, ignFilter, opts = {}) {
           ${visiblePins.length ? visiblePins.slice(0, 120).map((p, i) => {
             const vis = !!visitedMap[p.id];
             return `<div class="map-spot ${vis ? "visited" : ""}" data-pid="${escapeHtml(p.id)}">
-              <span style="color:var(--cyan);font-weight:800;min-width:20px;">${pins.length <= 45 ? (i + 1) : "•"}</span>
+              <input type="checkbox" class="spot-chk" data-pid="${escapeHtml(p.id)}" ${vis ? "checked" : ""} title="Mark spot visited (syncs with Sub-Checklists)" />
+              <span style="color:var(--cyan);font-weight:800;min-width:18px;">${pins.length <= 45 ? (i + 1) : "•"}</span>
               <div style="flex:1;min-width:0;">
                 <div class="spot-name" style="font-weight:600;">${escapeHtml(p.n)}</div>
                 ${p.a ? `<div style="font-size:0.72rem;color:var(--text-muted);">${escapeHtml(p.a)}</div>` : ""}
@@ -1749,13 +1812,26 @@ function mountInteractiveMap(hostEl, pins, title, ignFilter, opts = {}) {
     if (e.target.closest(".map-zout")) { zoomBy(0.7); return; }
     if (e.target.closest(".map-fit-btn")) { fitBounds(); updateTransform(true); return; }
     if (e.target.closest(".map-pop-close")) { selectedId = null; showPopup(null); renderPins(); return; }
+    const togglePinVisit = (pid) => {
+      if (!state.visitedPins) state.visitedPins = {};
+      if (state.visitedPins[pid]) delete state.visitedPins[pid];
+      else state.visitedPins[pid] = true;
+      syncPinToSubs(pid);
+      saveState();
+      updateDashboard();
+      renderSublists();
+      if (hostEl.id === "nextMapHost") mountInteractiveMap(hostEl, pins, title, ignFilter, opts);
+      else renderFullMap();
+    };
+    const spotChk = e.target.closest(".spot-chk");
+    if (spotChk) {
+      e.stopPropagation();
+      togglePinVisit(spotChk.dataset.pid);
+      return;
+    }
     const visBtn = e.target.closest(".map-toggle-visit");
     if (visBtn) {
-      const pid = visBtn.dataset.pid;
-      if (!state.visitedPins) state.visitedPins = {};
-      state.visitedPins[pid] = !state.visitedPins[pid];
-      saveState();
-      mountInteractiveMap(hostEl, pins, title, ignFilter, opts);
+      togglePinVisit(visBtn.dataset.pid);
       return;
     }
     const pinBtn = e.target.closest(".map-pin");
@@ -1779,6 +1855,18 @@ function mountInteractiveMap(hostEl, pins, title, ignFilter, opts = {}) {
   };
 
   fitBounds();
+  if (opts.focusPinId) {
+    const fp = visiblePins.find(p => p.id === opts.focusPinId);
+    if (fp) {
+      const w = stage.clientWidth || 500, h = stage.clientHeight || 420;
+      scale = 2.2;
+      panX = w / 2 - fp.x * scale;
+      panY = h / 2 - fp.y * scale;
+      updateTransform(true);
+      showPopup(fp);
+      return;
+    }
+  }
   updateTransform(true);
 }
 
@@ -1898,7 +1986,8 @@ async function pullFromGist(onlyIfNewer) {
       setSyncBadge("☁️ Synced");
       return;
     }
-    state = { trophies: {}, pct: {}, sub: {}, hideSpoilers: false, spoilerManual: false, openTips: {}, openAcc: { strangers: true }, ...remote };
+    state = { trophies: {}, pct: {}, sub: {}, visitedPins: {}, hideSpoilers: false, spoilerManual: false, openTips: {}, openAcc: { strangers: true }, ...remote };
+    reconcilePinSubSync();
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
     renderAll();
     setSyncBadge("☁️ Synced");
@@ -2083,7 +2172,7 @@ function renderNextUp() {
   }
 }
 
-function renderFullMap() {
+function renderFullMap(opts = {}) {
   const host = document.getElementById("fullMapHost");
   const layerSel = document.getElementById("fullMapLayer");
   if (!host || !layerSel) return;
@@ -2091,9 +2180,9 @@ function renderFullMap() {
   const spec = MAP_LAYERS[key];
   const q = (document.getElementById("fullMapSearch")?.value || "").trim().toLowerCase();
   const hideVisited = !!document.getElementById("fullMapHideVisited")?.checked;
-  let pins = getPinsForSpec(spec);
+  let pins = getPinsForSpec({ layer: key });
   if (q) pins = pins.filter(p => (p.n + " " + p.a + " " + p.d).toLowerCase().includes(q));
-  mountInteractiveMap(host, pins, spec.label, spec.ign, { hideVisited });
+  mountInteractiveMap(host, pins, spec.label, spec.ign, { hideVisited, focusPinId: opts.focusPinId });
 }
 
 function renderTrophies() {
@@ -2248,20 +2337,21 @@ function renderSublists() {
     const items = sec.items ? sec.items : sec.groups.flatMap(g => g.items);
     const done = items.filter(i => !!state.sub[i.id]).length;
     const isOpen = !!state.openAcc[sec.id];
+    const layer = sec.mapLayer || "";
     let bodyHtml = "";
     if (sec.items) {
-      bodyHtml = `<div class="sub-grid">${sec.items.map(renderSubItem).join("")}</div>`;
+      bodyHtml = `<div class="sub-grid">${sec.items.map(i => renderSubItem(i, layer)).join("")}</div>`;
     } else {
       bodyHtml = sec.groups.map(g => {
         const gDone = g.items.filter(i => !!state.sub[i.id]).length;
         return `<div class="gang-title">${escapeHtml(g.gang)} — ${gDone}/${g.items.length}</div>
-                <div class="sub-grid">${g.items.map(renderSubItem).join("")}</div>`;
+                <div class="sub-grid">${g.items.map(i => renderSubItem(i, layer)).join("")}</div>`;
       }).join("");
     }
     return `
       <div class="accordion">
         <button class="acc-head" data-acc="${sec.id}">
-          <span>${escapeHtml(sec.title)}</span>
+          <span>${escapeHtml(sec.title)}${layer ? ` <span class="badge b-tag" style="margin-left:6px;color:var(--cyan);">🗺️ Map Synced</span>` : ""}</span>
           <span class="acc-count">${done} / ${items.length} ${isOpen ? "▾" : "▸"}</span>
         </button>
         <div class="acc-body ${isOpen ? "open" : ""}">${bodyHtml}</div>
@@ -2270,15 +2360,17 @@ function renderSublists() {
   }).join("");
 }
 
-function renderSubItem(i) {
+function renderSubItem(i, layer) {
   const checked = !!state.sub[i.id];
+  const hasPins = i.pinIds && i.pinIds.length;
   return `
     <label class="sub-item ${checked ? "checked" : ""}">
       <input type="checkbox" class="sub-chk" data-id="${i.id}" ${checked ? "checked" : ""} />
-      <div>
+      <div style="flex:1;min-width:0;">
         <div class="sub-title">${escapeHtml(i.name)}</div>
         <div class="sub-meta">${escapeHtml(i.meta)}</div>
       </div>
+      ${hasPins && layer ? `<button type="button" class="pin-jump-btn" data-layer="${escapeHtml(layer)}" data-pid="${escapeHtml(i.pinIds[0])}" title="Show on Interactive Map">📍</button>` : ""}
     </label>
   `;
 }
@@ -2378,6 +2470,19 @@ document.addEventListener("click", e => {
     renderNextUp();
     return;
   }
+  const jumpBtn = e.target.closest(".pin-jump-btn");
+  if (jumpBtn) {
+    e.preventDefault();
+    const layer = jumpBtn.dataset.layer;
+    const pid = jumpBtn.dataset.pid;
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === "map"));
+    document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "view-map"));
+    if (layer) document.getElementById("fullMapLayer").value = layer;
+    document.getElementById("fullMapSearch").value = "";
+    document.getElementById("fullMapHideVisited").checked = false;
+    renderFullMap({ focusPinId: pid });
+    return;
+  }
 });
 
 document.addEventListener("change", e => {
@@ -2402,10 +2507,14 @@ document.addEventListener("change", e => {
     updateDashboard();
     renderPct100();
   } else if (e.target.classList.contains("sub-chk")) {
-    state.sub[e.target.dataset.id] = e.target.checked;
+    const id = e.target.dataset.id;
+    state.sub[id] = e.target.checked;
+    syncSubToPins(id, e.target.checked);
     saveState();
     updateDashboard();
     renderSublists();
+    renderNextUp();
+    renderFullMap();
   }
 });
 
@@ -2459,7 +2568,8 @@ document.getElementById("importFile").addEventListener("change", e => {
   reader.onload = () => {
     try {
       const parsed = JSON.parse(reader.result);
-      state = { trophies: {}, pct: {}, sub: {}, hideSpoilers: false, spoilerManual: false, openTips: {}, openAcc: { strangers: true }, ...parsed };
+      state = { trophies: {}, pct: {}, sub: {}, visitedPins: {}, hideSpoilers: false, spoilerManual: false, openTips: {}, openAcc: { strangers: true }, ...parsed };
+      reconcilePinSubSync();
       saveState();
       renderAll();
     } catch { alert("Invalid JSON backup file."); }
@@ -2469,7 +2579,7 @@ document.getElementById("importFile").addEventListener("change", e => {
 
 document.getElementById("resetBtn").addEventListener("click", () => {
   if (confirm("Reset all GTA 6 checklist progress?")) {
-    state = { trophies: {}, pct: {}, sub: {}, hideSpoilers: false, spoilerManual: false, openTips: {}, openAcc: { strangers: true } };
+    state = { trophies: {}, pct: {}, sub: {}, visitedPins: {}, hideSpoilers: false, spoilerManual: false, openTips: {}, openAcc: { strangers: true } };
     saveState();
     renderAll();
   }
@@ -2485,6 +2595,7 @@ if (location.hash && location.hash.startsWith("#s=")) {
   } catch (e) {}
 }
 
+reconcilePinSubSync();
 renderAll();
 ensurePinsLoaded();
 
