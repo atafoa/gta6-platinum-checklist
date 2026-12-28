@@ -547,7 +547,8 @@ const COMBO_STACKS = [
 const MAP_LAYERS = {
   meditation: { label: "Meditation Spots (11)", types: ["Meditation spot"], ign: "29196" },
   gangs: { label: "Gang Illegal Operations (41)", types: ["Gang operation"], ign: "29133,29134,29135,29136,29137,29138,29139,29140,29141" },
-  bigbanks: { label: "Large Banks / Vaults (11)", types: ["Bank"], descIncludes: "large bank", ign: "29023" },
+  bigbanks: { label: "Big Banks / Vaults (8)", types: ["Bank"], nameIncludes: "big bank", ign: "29023" },
+  allbanks: { label: "All Banks (22)", types: ["Bank"], ign: "29022,29023" },
   drones: { label: "Top Fun Drone Races (42)", types: ["Drone race"], ign: "29142" },
   ranges: { label: "Shooting Ranges (15)", types: ["Shooting range"], ign: "29017" },
   garages: { label: "Purchasable Garages", types: ["Garage"], nameExcludes: "paradise garage", ign: "29062" },
