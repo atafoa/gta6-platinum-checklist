@@ -8,6 +8,7 @@ An interactive, self-contained checklist for **Grand Theft Auto VI** covering al
 - **Detailed Sub-Checklists (151 Items):** Individual checkboxes for every Stranger strand, all 39 Gang Operations (with safe codes & key valuables), 18 Card Sets, 14 Drone locations, 42 Shooting Range golds, and 8 Garages.
 - **Persistence:** Auto-saves to `localStorage`, supports JSON Export/Import, and includes optional **Private GitHub Gist Cloud Sync** (`☁️ Cloud Sync`) so you can share progress between desktop and phone.
 
-## Sources
+## Sources & Attribution
 - [PSNProfiles GTA VI Trophy Guide](https://psnprofiles.com/guide/26440-grand-theft-auto-vi-trophy-guide)
 - [IGN GTA 6 Platinum Trophy & Achievement Guide](https://www.ign.com/wikis/gta-6/Platinum_Trophy_and_Achievement_Guide)
+- Interactive map pins & tiles: [Open GTA 6 Map](https://github.com/fbritoferreira/gta6) (CC BY 4.0)
