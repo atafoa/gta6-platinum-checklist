@@ -1105,72 +1105,76 @@ const SUBLISTS = [
 ];
 
 const ROUTE_META = {
-  "just-like-paradise": { optOrder: 1, est: "Story (Ch. 1)", why: "Main story is 50% of 100% Completion and unlocks the map & checklist. Scan unfamiliar cars/animals with WAiNK as you play!", combo: "Story Progression" },
-  "paradise-lost": { optOrder: 2, est: "Story (Ch. 1)", why: "Automatic Ch. 1 completion.", combo: "Story Progression" },
-  "trust": { optOrder: 3, est: "Story (Ch. 2)", why: "Unlocks Robbery / Heist mechanics.", combo: "Story Progression" },
-  "ts-ass-drug-money": { optOrder: 4, est: "Story (Ch. 2)", why: "Automatic Ch. 2 completion.", combo: "Story Progression" },
-  "break-the-bank": { optOrder: 5, est: "Story (Ch. 3)", why: "Automatic Ch. 3 heist milestone.", combo: "Story Progression" },
-  "vice-city-baby": { optOrder: 6, est: "Story (Ch. 3)", why: "Automatic Ch. 3 completion.", combo: "Story Progression" },
-  "family-matters": { optOrder: 7, est: "Story (Ch. 4)", why: "Automatic Ch. 4 milestone.", combo: "Story Progression" },
-  "dwnfall": { optOrder: 8, est: "Story (Ch. 4)", why: "Automatic Ch. 4 milestone.", combo: "Story Progression" },
-  "hi-jacked": { optOrder: 9, est: "Story (Ch. 4)", why: "Unlocks Yasmani's Bank Vault / Armored Truck tips right after!", combo: "Story Progression" },
-  "top-of-the-world-ma": { optOrder: 10, est: "Story (Ch. 4)", why: "Automatic Ch. 4 completion.", combo: "Story Progression" },
-  "snow-storm": { optOrder: 11, est: "Story (Ch. 5)", why: "Automatic Ch. 5 milestone.", combo: "Story Progression" },
-  "you-gotta-know-when-to-get-off": { optOrder: 12, est: "Story Finale (Ch. 5)", why: "Unlocks the in-game 100% Checklist (Pause → Progress → Stats → 100% Completion) so you can track exact counts!", combo: "Unlocks 100% Tracker" },
+  "just-like-paradise": { optOrder: 1, mins: 1000, est: "Story (Ch. 1)", why: "Main story is 50% of 100% Completion and unlocks the map & checklist. Scan unfamiliar cars/animals with WAiNK as you play!", combo: "Story Progression" },
+  "paradise-lost": { optOrder: 2, mins: 1001, est: "Story (Ch. 1)", why: "Automatic Ch. 1 completion.", combo: "Story Progression" },
+  "trust": { optOrder: 3, mins: 1002, est: "Story (Ch. 2)", why: "Unlocks Robbery / Heist mechanics.", combo: "Story Progression" },
+  "ts-ass-drug-money": { optOrder: 4, mins: 1003, est: "Story (Ch. 2)", why: "Automatic Ch. 2 completion.", combo: "Story Progression" },
+  "break-the-bank": { optOrder: 5, mins: 1004, est: "Story (Ch. 3)", why: "Automatic Ch. 3 heist milestone.", combo: "Story Progression" },
+  "vice-city-baby": { optOrder: 6, mins: 1005, est: "Story (Ch. 3)", why: "Automatic Ch. 3 completion.", combo: "Story Progression" },
+  "family-matters": { optOrder: 7, mins: 1006, est: "Story (Ch. 4)", why: "Automatic Ch. 4 milestone.", combo: "Story Progression" },
+  "dwnfall": { optOrder: 8, mins: 1007, est: "Story (Ch. 4)", why: "Automatic Ch. 4 milestone.", combo: "Story Progression" },
+  "hi-jacked": { optOrder: 9, mins: 1008, est: "Story (Ch. 4)", why: "Unlocks Yasmani's Bank Vault / Armored Truck tips right after!", combo: "Story Progression" },
+  "top-of-the-world-ma": { optOrder: 10, mins: 1009, est: "Story (Ch. 4)", why: "Automatic Ch. 4 completion.", combo: "Story Progression" },
+  "snow-storm": { optOrder: 11, mins: 1010, est: "Story (Ch. 5)", why: "Automatic Ch. 5 milestone.", combo: "Story Progression" },
+  "you-gotta-know-when-to-get-off": { optOrder: 12, mins: 1011, est: "Story Finale (Ch. 5)", why: "Unlocks the in-game 100% Checklist (Pause → Progress → Stats → 100% Completion) so you can track exact counts!", combo: "Unlocks 100% Tracker" },
 
-  "positive-mental-attitude": { optOrder: 13, est: "~35 min", why: "DO THIS FIRST IN CLEANUP: Permanently extends your Focus bar, making Shooting Ranges (42 Golds), Gunslinger, Hunting, and Basketball Hoops way faster.", combo: "Focus Buff + 18/15 Meditations" },
-  "strangers-and-freaks": { optOrder: 14, est: "~4–5 hrs", why: "Do Dr. Merle's strand early for a permanent Stamina buff! Complete 8 of 9 strands (skip Kyle's if buggy/risky) — also knocks out most of 100 Optional Tasks.", combo: "Stamina Buff + Optional Tasks" },
-  "little-boxes": { optOrder: 15, est: "~3 min", why: "Buy all 8 garages WITH BuckMe Gold's 20% discount ($160k vs $200k) BEFORE registering cars for On the Spot.", combo: "Unlocks slots for On the Spot" },
-  "on-the-spot": { optOrder: 16, est: "~8 min", why: "Now that you own all 8 garages, WAiNK-scan 10 cheap unique cars and register them at any Pay 'N' Spray.", combo: "Pair w/ Whip It Good scans" },
+  // QUICK WINS (1–8 MIN EACH)
+  "in-the-beginning": { optOrder: 13, mins: 1, quickWin: true, est: "~1 min", why: "Easiest 1-minute trophy in the game — walk up to Ocean View Rooftop Bar and drink an Apple Martini.", combo: "Quick Win" },
+  "capital-offense": { optOrder: 14, mins: 2, quickWin: true, est: "~2 min", why: "2-minute win — Key Cloner on the blue Banshee in southern Vice City showroom & smash through the glass.", combo: "Quick Win" },
+  "ten-pin": { optOrder: 15, mins: 2, quickWin: true, est: "~2 min", why: "2-minute win — kick 10 pedestrians in 60s on a bike along crowded Ocean Beach.", combo: "Quick Win" },
+  "treat-yo-self": { optOrder: 16, mins: 2, quickWin: true, est: "~2 min", why: "2-minute win — spend $100k across weapon/clothing/mod/tattoo shops (or save, buy, pop trophy, reload!).", combo: "Quick Win" },
+  "little-boxes": { optOrder: 17, mins: 3, quickWin: true, est: "~3 min", why: "3-minute phone buy — get all 8 garages WITH BuckMe Gold's 20% discount ($160k vs $200k) to unlock slots for On the Spot.", combo: "Unlocks On the Spot" },
+  "on-the-spot": { optOrder: 18, mins: 8, quickWin: true, est: "~8 min", why: "Right after buying all 8 garages, WAiNK-scan 10 cheap unique cars and register them at any Pay 'N' Spray.", combo: "Pair w/ Whip It Good scans" },
+  "catch-me-if-you-can": { optOrder: 19, mins: 3, quickWin: true, est: "~3 min", why: "3-minute win — climb boarding-bridge stairs at VCIA into a commercial jet & take off.", combo: "Quick Win" },
+  "challenging-tank": { optOrder: 20, mins: 3, quickWin: true, est: "~3 min", why: "3-minute win — grab Rhino tank at south Mile Zero Air Station (also grab a Buzzard heli nearby for stunts!).", combo: "Near Buzzard Heli Spawn" },
+  "bad-luck-i-guess": { optOrder: 21, mins: 4, quickWin: true, est: "~4 min", why: "4-minute win — go as Lucia solo to Little Cuba Payday Loans, loot 3 drawers & escape on foot.", combo: "Feeds 7/7 Payday Loans" },
+  "baited-my-tackle": { optOrder: 22, mins: 4, quickWin: true, est: "~4 min", why: "4-minute win — Focus for fish hotspot near Kenton's Docks, catch >0.9kg stoplight parrotfish & photo Cal.", combo: "Counts toward Master of None" },
+  "sneakthief": { optOrder: 23, mins: 5, quickWin: true, est: "~5 min", why: "5-minute win — Richardson Jewelry & Diamonds rear-door Snap Gun → wall panel → DVR → sticky-note safe → leave quietly.", combo: "Feeds Jewelry Fenced" },
+  "lets-go-bowling": { optOrder: 24, mins: 5, quickWin: true, est: "~5 min", why: "5-minute win — Port Gellhorn Kingpin Bowling (safe code 0300) also clears Kolt & Associates for Pest Control!", combo: "Pest Control (Kolt) + Watch Style" },
+  "retail-therapy": { optOrder: 25, mins: 5, quickWin: true, est: "~5 min", why: "5-minute win — call your partner and hit 3 close Stick-Up drawers/safes back-to-back without losing your Wanted Level.", combo: "Partner Stack + Stick Ups" },
+  "the-truth-is-out-there": { optOrder: 26, mins: 5, quickWin: true, est: "~5 min", why: "5-minute Easter egg — solo after 2 AM on dirt roads NW of Starlet Motel → UFO encounter.", combo: "Quick Win" },
+  "stick-fiddler": { optOrder: 27, mins: 6, quickWin: true, est: "~6 min", why: "6-minute win — play Bang! For Your Buck at Rusty Anchor; knocks out 1 of 4 Video Games & Master of None!", combo: "Master of None + 4/4 Video Games" },
+  "fair-game": { optOrder: 28, mins: 6, quickWin: true, est: "~6 min", why: "6-minute hunt — Jason-only Unique Buck photo after Bret's 2nd Target Deck (also progresses 15/15 Bret Decks).", combo: "Feeds 15/15 Bret Decks" },
 
-  "this-was-no-boat-accident": { optOrder: 17, est: "~45 min", why: "Completes 3 of 5 required Kenton Treasure Sets toward 100% Completion.", combo: "Feeds 5/7 Kenton Sets" },
-  "the-lone-rider": { optOrder: 18, est: "~1 hr", why: "Billy's questline gives armored truck & smash 'n' grab progress toward Optional Tasks.", combo: "Feeds Optional Tasks" },
-  "road-to-rehabilitation": { optOrder: 19, est: "~1 hr", why: "Lucia's Andy questline toward Optional Tasks.", combo: "Feeds Optional Tasks" },
-  "supply-and-demand": { optOrder: 20, est: "~1.5 hrs", why: "Completing Randy's Wish List naturally clears the $200,000 Vehicles Fenced 100% stat!", combo: "Clears $200k Vehicles Fenced" },
-  "spin-on-this": { optOrder: 21, est: "~1 hr", why: "Jason-only Tyrone questline — labs also feed Optional Tasks & $100k Narcotics Fenced.", combo: "Feeds Narcotics Fenced" },
+  // PERMANENT FOCUS BUFF + FAST COMBO STACKS
+  "positive-mental-attitude": { optOrder: 29, mins: 35, est: "~35 min", why: "GET THIS BUFF BEFORE GUNSLINGER & SHOOTING RANGES: Permanently extends Focus to Level 4, making 5-kill Focus and 42 Golds way easier.", combo: "Focus Buff + 18/15 Meditations" },
+  "gunslinger": { optOrder: 30, mins: 3, quickWin: true, est: "~3 min", why: "Now effortless with Level 4 Focus! Hit Nova Auto Junkyard (M7) where 5 enemies sit around one table (also clears M7 for Pest Control).", combo: "Pest Control (M7)" },
+  "maximum-withdrawal": { optOrder: 31, mins: 35, est: "~35 min", why: "STACK 4 TROPHIES AT ONCE: Call your partner, buy $10k armored truck tips from Yasmani, hit 5+ Bank Vaults, and escape 4-star heat!", combo: "4-in-1: Blitz Play + Hot Together + Dime on Dollar" },
+  "a-classic-blitz-play": { optOrder: 32, mins: 1, quickWin: true, est: "0–5 min", why: "Auto-unlocks when following Yasmani's armored truck into a Bank Vault and escaping.", combo: "Stacked w/ Maximum Withdrawal" },
+  "hot-together": { optOrder: 33, mins: 1, quickWin: true, est: "0–5 min", why: "Auto-unlocks when escaping the 4-star Bank Vault heat alongside your partner.", combo: "Stacked w/ Maximum Withdrawal" },
+  "dime-on-the-dollar": { optOrder: 34, mins: 15, est: "~15 min", why: "Launder the $50k–$100k+ Marked Bills from each Bank Vault to hit $250k fast.", combo: "Stacked w/ Maximum Withdrawal" },
+  "personal-best": { optOrder: 35, mins: 15, est: "~15 min", why: "Fast partner gym loop: buy/eat protein bars + lift pink-heart weights + sleep ×12 to hit Strength 4 on both.", combo: "Quick Gym Grind" },
+  "the-goodtime-state": { optOrder: 36, mins: 15, est: "~15 min", why: "Fly around Leonida's outer fog — combine with Under the Bridge & Knife Flight air stunts!", combo: "Stack w/ Cunning Stunts" },
+  "whip-it-good": { optOrder: 37, mins: 20, est: "~20 min", why: "WAiNK-scan cars, bikes, boats & planes in Ocean Beach / Capri / VCIA (100 trophy, 200 for 100%).", combo: "Discovery 100%" },
 
-  "maximum-withdrawal": { optOrder: 22, est: "~35 min", why: "STACK 4 TROPHIES AT ONCE: Call your partner, buy $10k armored truck tips from Yasmani, hit 5+ Bank Vaults, and escape 4-star heat!", combo: "4-in-1: Blitz Play + Hot Together + Dime on Dollar" },
-  "a-classic-blitz-play": { optOrder: 23, est: "0–5 min", why: "Auto-unlocks when following Yasmani's armored truck into a Bank Vault and escaping.", combo: "Stacked w/ Maximum Withdrawal" },
-  "hot-together": { optOrder: 24, est: "0–5 min", why: "Auto-unlocks when escaping the 4-star Bank Vault heat alongside your partner.", combo: "Stacked w/ Maximum Withdrawal" },
-  "dime-on-the-dollar": { optOrder: 25, est: "~15 min", why: "Launder the $50k–$100k+ Marked Bills from each Bank Vault to hit $250k fast.", combo: "Stacked w/ Maximum Withdrawal" },
-  "retail-therapy": { optOrder: 26, est: "~5 min", why: "While still partnered up, hit 3 close Stick-Up drawers/safes back-to-back without losing your Wanted Level.", combo: "Partner Stack + Stick Ups" },
+  // MEDIUM QUESTLINES & GANG CLEANUP
+  "this-was-no-boat-accident": { optOrder: 38, mins: 45, est: "~45 min", why: "Completes 3 of 5 required Kenton Treasure Sets toward 100% Completion.", combo: "Feeds 5/7 Kenton Sets" },
+  "pest-control": { optOrder: 39, mins: 45, est: "~45 min", why: "Clear 1 op from the remaining 7 gangs (loot ALL key valuables). Nets Luxury Watches for Discovered Styles & Narcotics.", combo: "Feeds 39/39 Gang Ops + Styles" },
+  "the-lone-rider": { optOrder: 40, mins: 60, est: "~1 hr", why: "Billy's questline gives armored truck & smash 'n' grab progress toward Optional Tasks.", combo: "Feeds Optional Tasks" },
+  "road-to-rehabilitation": { optOrder: 41, mins: 60, est: "~1 hr", why: "Lucia's Andy questline toward Optional Tasks.", combo: "Feeds Optional Tasks" },
+  "spin-on-this": { optOrder: 42, mins: 60, est: "~1 hr", why: "Jason-only Tyrone questline — labs also feed Optional Tasks & $100k Narcotics Fenced.", combo: "Feeds Narcotics Fenced" },
+  "supply-and-demand": { optOrder: 43, mins: 90, est: "~1.5 hrs", why: "Completing Randy's Wish List naturally clears the $200,000 Vehicles Fenced 100% stat!", combo: "Clears $200k Vehicles Fenced" },
+  "strangers-and-freaks": { optOrder: 44, mins: 270, est: "~4–5 hrs", why: "Do Dr. Merle's strand first for a permanent Stamina buff! Complete 8 of 9 strands (skip Kyle's if buggy/risky) — knocks out most of 100 Optional Tasks.", combo: "Stamina Buff + Optional Tasks" },
+  "master-of-none": { optOrder: 45, mins: 10, quickWin: true, est: "~10 min", why: "Finish whichever of the 9 non-buggy activity types you haven't touched yet (skip Hunting if bugged).", combo: "Quick Cleanup" },
 
-  "lets-go-bowling": { optOrder: 27, est: "~5 min", why: "Port Gellhorn Kingpin Bowling (safe code 0300) — also clears Kolt & Associates for Pest Control!", combo: "Pest Control (Kolt) + Watch Style" },
-  "gunslinger": { optOrder: 28, est: "~3 min", why: "With max Focus from Positive Mental Attitude, hit Nova Auto Junkyard (M7) where 5 enemies sit around one table!", combo: "Pest Control (M7)" },
-  "pest-control": { optOrder: 29, est: "~45 min", why: "Clear 1 op from the remaining 7 gangs (loot ALL key valuables). Nets Luxury Watches for Discovered Styles & Narcotics.", combo: "Feeds 39/39 Gang Ops + Styles" },
-  "sneakthief": { optOrder: 30, est: "~5 min", why: "Richardson Jewelry & Diamonds rear-door Snap Gun → wall panel → DVR → sticky-note safe → leave quietly.", combo: "Feeds Jewelry Fenced" },
-  "bad-luck-i-guess": { optOrder: 31, est: "~4 min", why: "Lucia solo at Little Cuba Payday Loans; loot 3 drawers & escape on foot.", combo: "Feeds 7/7 Payday Loans" },
-
-  "in-the-beginning": { optOrder: 32, est: "~1 min", why: "Fastest 1-minute misc trophy — Apple Martini at Ocean View Rooftop Bar.", combo: "Quick Win" },
-  "capital-offense": { optOrder: 33, est: "~2 min", why: "Fast 2-minute win — Key Cloner on the blue Banshee in southern Vice City showroom & smash glass.", combo: "Quick Win" },
-  "ten-pin": { optOrder: 34, est: "~2 min", why: "Fast 2-minute win — kick 10 pedestrians in 60s on a bike along crowded Ocean Beach.", combo: "Quick Win" },
-  "catch-me-if-you-can": { optOrder: 35, est: "~3 min", why: "Quick win — climb boarding-bridge stairs at VCIA into commercial jet & take off.", combo: "Quick Win" },
-  "challenging-tank": { optOrder: 36, est: "~3 min", why: "Quick win — grab Rhino at south Mile Zero Air Station (also grab a Buzzard heli nearby for stunts!).", combo: "Near Buzzard Heli Spawn" },
-  "baited-my-tackle": { optOrder: 37, est: "~4 min", why: "Quick win — Focus for fish hotspot near Kenton's Docks, catch >0.9kg stoplight parrotfish & photo Cal.", combo: "Counts toward Master of None" },
-  "stick-fiddler": { optOrder: 38, est: "~6 min", why: "Play Bang! For Your Buck at Rusty Anchor — knocks out 1 of 4 Video Games & Master of None!", combo: "Master of None + 4/4 Video Games" },
-  "the-truth-is-out-there": { optOrder: 39, est: "~5 min", why: "Solo after 2 AM on dirt roads NW of Starlet Motel → UFO encounter.", combo: "Quick Win" },
-  "fair-game": { optOrder: 40, est: "~6 min", why: "Jason-only Unique Buck photo after Bret's 2nd Target Deck — also progresses 15/15 Bret Decks.", combo: "Feeds 15/15 Bret Decks" },
-  "personal-best": { optOrder: 41, est: "~15 min", why: "Partner gym loop: buy/eat protein bars + lift pink-heart weights + sleep ×12 to hit Strength 4 on both.", combo: "Quick Gym Grind" },
-
-  "the-goodtime-state": { optOrder: 42, est: "~15 min", why: "Fly around Leonida's outer fog — combine with Under the Bridge & Knife Flight air stunts!", combo: "Stack w/ Cunning Stunts" },
-  "cunning-stunts": { optOrder: 43, est: "~5 hrs", why: "FASTEST STUNT ROUTE: Do 202 Under the Bridges (Buzzard heli) + 40 Knife Flights + 25 Base Jumps = 267 (trophy!) + 33 easy Stunt Jumps = 300 (100%!). Skip 97 hardest ramp jumps!", combo: "Stack w/ Goodtime State + Master of None" },
-  "whip-it-good": { optOrder: 44, est: "~20 min", why: "WAiNK-scan cars, bikes, boats & planes in Ocean Beach / Capri / VCIA (100 trophy, 200 for 100%).", combo: "Discovery 100%" },
-  "master-of-none": { optOrder: 45, est: "~10 min", why: "Finish whichever of the 9 non-buggy activity types you haven't touched yet (skip Hunting if bugged).", combo: "Quick Cleanup" },
-  "earn-cash-not-kudos": { optOrder: 46, est: "~1.5 hrs", why: "Stay <1st place for ~70% of each race to beat AI rubber-banding, then pop nitrous near the finish (20 trophy / 30 for 100%).", combo: "Feeds 30/40 Races" },
-  "top-fun": { optOrder: 47, est: "~2 hrs", why: "Hold Left Stick strictly forward, steer only with Right Stick, and toggle First-Person (Touchpad). 14 locations × 3 stages = 42 for 100%.", combo: "Feeds 42/42 Drone Trials" },
-  "the-shootist": { optOrder: 48, est: "~2 hrs", why: "With max Focus, swap R1/R2 on PS5 for single-tap SMG/AR shots and reload between waves. Clears 42/42 for 100% too!", combo: "Clears 42/42 Shooting Ranges" },
-  "dont-touch-my-deck": { optOrder: 49, est: "~45m (3) / ~8h (15)", why: "FASTEST SETS: Backyard Wrestling (12) + Delights Dancers (18) + any 24-card set = 54 cards. For 100% (15/18), skip 3×36-card sets (372 cards).", combo: "Feeds 15/18 Card Sets" },
-  "you-wainker": { optOrder: 50, est: "~2.5 hrs", why: "Scan 100 of 108 locations using GTA Base interactive map (skip 8 annoying ones).", combo: "Clears 100/108 WAiNK" },
-  "treat-yo-self": { optOrder: 51, est: "~2 min", why: "Spend $100k across weapon/clothing/mod/tattoo shops (or manual-save, buy, pop trophy, reload!).", combo: "Quick Shop Spend" },
-  "one-last-thing": { optOrder: 52, est: "~1 hr mop-up", why: "WAIT UNTIL LAST: Most of the 50/70 challenges unlock passively during the rest of the grind! Skip the 10 hardest RNG ones.", combo: "Feeds 70/80 Challenges" },
-  "actions-speak-louder": { optOrder: 53, est: "~10 min mop-up", why: "Check after everything else — if under 500 Criminal Profile actions, manual save, go on a rampage, pop trophy, reload.", combo: "Passive Cleanup" },
-  "a-long-road": { optOrder: 54, est: "Remaining 100% items", why: "Open Pause → Progress → Stats → 100% Completion and finish any remaining counters in the '100% Stats' tab.", combo: "Final 100% Push" },
-  "vice-got-a-price": { optOrder: 55, est: "PLATINUM!", why: "All 54 other trophies unlocked — welcome to Leonida Legend!", combo: "Platinum" }
+  // LONG 100% GRINDS & PASSIVE MOP-UP LAST
+  "earn-cash-not-kudos": { optOrder: 46, mins: 90, est: "~1.5 hrs", why: "Stay <1st place for ~70% of each race to beat AI rubber-banding, then pop nitrous near the finish (20 trophy / 30 for 100%).", combo: "Feeds 30/40 Races" },
+  "top-fun": { optOrder: 47, mins: 120, est: "~2 hrs", why: "Hold Left Stick strictly forward, steer only with Right Stick, and toggle First-Person (Touchpad). 14 locations × 3 stages = 42 for 100%.", combo: "Feeds 42/42 Drone Trials" },
+  "the-shootist": { optOrder: 48, mins: 120, est: "~2 hrs", why: "With max Focus, swap R1/R2 on PS5 for single-tap SMG/AR shots and reload between waves. Clears 42/42 for 100% too!", combo: "Clears 42/42 Shooting Ranges" },
+  "you-wainker": { optOrder: 49, mins: 150, est: "~2.5 hrs", why: "Scan 100 of 108 locations using the interactive map (skip 8 annoying ones).", combo: "Clears 100/108 WAiNK" },
+  "cunning-stunts": { optOrder: 50, mins: 300, est: "~5 hrs", why: "FASTEST STUNT ROUTE: Do 202 Under the Bridges (Buzzard heli) + 40 Knife Flights + 25 Base Jumps = 267 (trophy!) + 33 easy Stunt Jumps = 300 (100%!). Skip 97 hardest ramp jumps!", combo: "Stack w/ Goodtime State + Master of None" },
+  "dont-touch-my-deck": { optOrder: 51, mins: 480, est: "~45m (3) / ~8h (15)", why: "FASTEST SETS: Backyard Wrestling (12) + Delights Dancers (18) + any 24-card set = 54 cards. For 100% (15/18), skip 3×36-card sets (372 cards).", combo: "Feeds 15/18 Card Sets" },
+  "one-last-thing": { optOrder: 52, mins: 60, est: "~1 hr mop-up", why: "WAIT UNTIL LAST: Most of the 50/70 challenges unlock passively during the rest of the grind! Skip the 10 hardest RNG ones.", combo: "Feeds 70/80 Challenges" },
+  "actions-speak-louder": { optOrder: 53, mins: 12, est: "~10 min mop-up", why: "WAIT UNTIL LAST: Check after everything else — if under 500 Criminal Profile actions, manual save, go on a rampage, pop trophy, reload.", combo: "Passive Cleanup" },
+  "a-long-road": { optOrder: 54, mins: 2000, est: "Remaining 100% items", why: "Open Pause → Progress → Stats → 100% Completion and finish any remaining counters in the '100% Stats' tab.", combo: "Final 100% Push" },
+  "vice-got-a-price": { optOrder: 55, mins: 9999, est: "PLATINUM!", why: "All 54 other trophies unlocked — welcome to Leonida Legend!", combo: "Platinum" }
 };
 
 for (const t of TROPHIES) {
   const m = ROUTE_META[t.id] || {};
   t.optOrder = m.optOrder || 99;
+  t.mins = m.mins ?? 999;
+  t.quickWin = !!m.quickWin;
   t.est = m.est || "";
   t.why = m.why || "";
   t.combo = m.combo || "";
@@ -1962,12 +1966,20 @@ function escapeHtml(str) {
   return String(str).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 }
 
+function getOrderedRemaining() {
+  const mode = state.routeMode || "smart";
+  const rem = TROPHIES.filter(t => !state.trophies[t.id]);
+  if (mode === "quick_now") {
+    return rem.sort((a, b) => (a.mins - b.mins) || (a.optOrder - b.optOrder));
+  }
+  return rem.sort((a, b) => a.optOrder - b.optOrder);
+}
+
 function renderNextUp() {
   const container = document.getElementById("nextUpContainer");
   if (!container) return;
-  const remaining = TROPHIES
-    .filter(t => !state.trophies[t.id])
-    .sort((a, b) => a.optOrder - b.optOrder);
+  const mode = state.routeMode || "smart";
+  const remaining = getOrderedRemaining();
 
   if (!remaining.length) {
     container.innerHTML = `
@@ -1982,6 +1994,7 @@ function renderNextUp() {
   const idx = skipOffset % remaining.length;
   const cur = remaining[idx];
   const queue = remaining.filter((_, i) => i !== idx).slice(0, 6);
+  const quickLeft = remaining.filter(t => t.quickWin).length;
   const activeCombos = COMBO_STACKS.filter(c => c.ids.some(id => !state.trophies[id]));
 
   const comboSection = activeCombos.length ? `
@@ -2001,9 +2014,18 @@ function renderNextUp() {
     </div>` : "";
 
   container.innerHTML = `
+    <div class="controls" style="margin-bottom:14px;justify-content:space-between;">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <span style="font-size:0.8rem;color:var(--text-muted);font-weight:700;">Route Priority:</span>
+        <button class="btn route-mode-btn ${mode === "smart" ? "active" : ""}" data-mode="smart">⚡ Story → Quick Wins → Grind</button>
+        <button class="btn route-mode-btn ${mode === "quick_now" ? "active" : ""}" data-mode="quick_now">🚀 Shortest Time First (${quickLeft} quick wins left)</button>
+      </div>
+      <span style="font-size:0.78rem;color:var(--text-muted);">${mode === "quick_now" ? "Showing fastest 1–10 min trophies first right now" : "Story first, then 1–8 min Quick Wins before long grinds"}</span>
+    </div>
     <div class="next-hero">
       <div class="next-kicker">
         <span>⚡ NEXT RECOMMENDED TROPHY</span>
+        ${cur.quickWin ? `<span class="badge" style="color:var(--green);background:rgba(61,220,151,0.14);border-color:rgba(61,220,151,0.45);">⚡ Quick Win</span>` : ""}
         <span class="badge b-${cur.grade}">${cur.grade}</span>
         <span class="badge b-tag">Route #${cur.optOrder} of 55</span>
         ${cur.est ? `<span class="badge b-tag">⏱ ${escapeHtml(cur.est)}</span>` : ""}
@@ -2027,7 +2049,7 @@ function renderNextUp() {
     <div>
       <div class="stage-header" style="border-left-color:var(--cyan);">
         <div>
-          <h2>Up Next in Fastest Order</h2>
+          <h2>Up Next in ${mode === "quick_now" ? "Shortest-Time" : "Fastest"} Order</h2>
           <div class="stage-meta">Check off any trophy you finish early and the optimizer skips right past it.</div>
         </div>
         <div class="stage-meta"><strong>${remaining.length}</strong> remaining</div>
@@ -2039,6 +2061,7 @@ function renderNextUp() {
           <div style="flex:1;min-width:0;">
             <div class="trophy-top">
               <span class="trophy-title">${escapeHtml(t.title)}</span>
+              ${t.quickWin ? `<span class="badge" style="color:var(--green);background:rgba(61,220,151,0.14);border-color:rgba(61,220,151,0.45);">Quick Win</span>` : ""}
               <span class="badge b-${t.grade}">${t.grade}</span>
               ${t.est ? `<span class="badge b-tag">⏱ ${escapeHtml(t.est)}</span>` : ""}
               ${t.combo ? `<span class="badge b-hidden">${escapeHtml(t.combo)}</span>` : ""}
@@ -2323,6 +2346,14 @@ document.addEventListener("click", e => {
     saveState();
     updateDashboard();
     renderPct100();
+    return;
+  }
+  const routeBtn = e.target.closest(".route-mode-btn");
+  if (routeBtn) {
+    state.routeMode = routeBtn.dataset.mode;
+    skipOffset = 0;
+    saveState();
+    renderNextUp();
     return;
   }
   if (e.target.id === "nextMarkDoneBtn") {
