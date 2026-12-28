@@ -505,6 +505,7 @@
         <option value="jewelry">💎 Smash 'N' Grabs / Jewelry (35) — Sneakthief</option>
         <option value="waink">📱 WAiNK Locations (131) — You WAiNKer!</option>
         <option value="cards3">🃏 Fastest 3 Card Sets (97) — Don't Touch My Deck</option>
+        <option value="cardsall">🃏 All 18 Card Sets (589 Pins)</option>
         <option value="stunts">✈️ Air &amp; Land Stunts (397) — Cunning Stunts</option>
         <option value="flamingos">🦩 Cocaine Flamingos (132) — 100% Completion</option>
         <option value="underwater">🤿 Underwater Discoveries (33) — 100% Completion</option>
@@ -512,6 +513,26 @@
         <option value="kittylabs">🧪 Kitty Litter Labs (20) — Spin On This!</option>
         <option value="gyms">🏋️ Gyms (25) — Personal Best</option>
         <option value="strangers">❓ Strangers &amp; Freaks Starts (16) — Strangers &amp; Freaks</option>
+        <optgroup label="🃏 Individual Collectible Card Sets (18)">
+          <option value="card-cs-1">Backyard Wrestling (12 cards)</option>
+          <option value="card-cs-2">Delights Dancers (18 cards)</option>
+          <option value="card-cs-3">America's Next Top Hooker (24 cards)</option>
+          <option value="card-cs-4">Vice City Flamingos (24 cards)</option>
+          <option value="card-cs-5">Vice City Narcos (24 cards)</option>
+          <option value="card-cs-6">Vice City Manatees (24 cards)</option>
+          <option value="card-cs-7">Liberty City Swingers (24 cards)</option>
+          <option value="card-cs-8">Liberty City Penetrators (24 cards)</option>
+          <option value="card-cs-9">Liberty City Wrath (24 cards)</option>
+          <option value="card-cs-10">Los Santos Corkers (24 cards)</option>
+          <option value="card-cs-11">Los Santos Panic (24 cards)</option>
+          <option value="card-cs-12">Los Santos Pounders (24 cards)</option>
+          <option value="card-cs-13">Vice City Club De Fútbol (30 cards)</option>
+          <option value="card-cs-14">Jack of Hearts Dancers (36 cards)</option>
+          <option value="card-cs-15">Nine1Nine Dancers (36 cards)</option>
+          <option value="card-cs-16">The Legends of Ratface (36 cards)</option>
+          <option value="card-cs-17">Right Wing: America's Hero (36 cards)</option>
+          <option value="card-cs-18">Ed Comics Universe (36 cards)</option>
+        </optgroup>
       </select>
       <input type="search" id="fullMapSearch" placeholder="Filter pins by name or area..." />
       <label class="check-line" style="margin:0;"><input type="checkbox" id="fullMapHideVisited" /> Hide visited</label>
@@ -986,25 +1007,26 @@ const SUBLISTS = [
   {
     id:"cards",
     title:"18 Collectible Card Sets (Need 3 for Trophy, 15 for 100%)",
+    mapLayer:"cards3",
     items:[
-      { id:"cs-1", name:"Backyard Wrestling (12 cards)", meta:"Smallest set — fastest for 3-set trophy & 15-set 100%" },
-      { id:"cs-2", name:"Delights Dancers (18 cards)", meta:"2nd smallest set — fastest for 3-set trophy & 15-set 100%" },
-      { id:"cs-3", name:"America's Next Top Hooker (24 cards)", meta:"24-card tier" },
-      { id:"cs-4", name:"Vice City Flamingos (24 cards)", meta:"24-card tier" },
-      { id:"cs-5", name:"Vice City Narcos (24 cards)", meta:"24-card tier" },
-      { id:"cs-6", name:"Vice City Manatees (24 cards)", meta:"24-card tier" },
-      { id:"cs-7", name:"Liberty City Swingers (24 cards)", meta:"24-card tier" },
-      { id:"cs-8", name:"Liberty City Penetrators (24 cards)", meta:"24-card tier" },
-      { id:"cs-9", name:"Liberty City Wrath (24 cards)", meta:"24-card tier" },
-      { id:"cs-10", name:"Los Santos Corkers (24 cards)", meta:"24-card tier" },
-      { id:"cs-11", name:"Los Santos Panic (24 cards)", meta:"24-card tier" },
-      { id:"cs-12", name:"Los Santos Pounders (24 cards)", meta:"24-card tier" },
-      { id:"cs-13", name:"Vice City Club De Fútbol (30 cards)", meta:"30-card tier" },
-      { id:"cs-14", name:"Jack of Hearts Dancers (36 cards)", meta:"36-card tier — consider skipping up to 3 from this tier" },
-      { id:"cs-15", name:"Nine1Nine Dancers (36 cards)", meta:"36-card tier" },
-      { id:"cs-16", name:"The Legends of Ratface (36 cards)", meta:"36-card tier" },
-      { id:"cs-17", name:"Right Wing: America's Hero (36 cards)", meta:"36-card tier" },
-      { id:"cs-18", name:"Ed Comics Universe (36 cards)", meta:"36-card tier" }
+      { id:"cs-1", mapLayer:"card-cs-1", pinType:"Backyard Wrestling card", cardGoal:12, name:"Backyard Wrestling (12 cards)", meta:"Smallest set — fastest for 3-set trophy & 15-set 100%" },
+      { id:"cs-2", mapLayer:"card-cs-2", pinType:"Delights card", cardGoal:18, name:"Delights Dancers (18 cards)", meta:"2nd smallest set — fastest for 3-set trophy & 15-set 100%" },
+      { id:"cs-3", mapLayer:"card-cs-3", pinType:"Americas Next Top Hooker card", cardGoal:24, name:"America's Next Top Hooker (24 cards)", meta:"24-card tier" },
+      { id:"cs-4", mapLayer:"card-cs-4", pinType:"Vice City Flamingos card", cardGoal:24, name:"Vice City Flamingos (24 cards)", meta:"24-card tier" },
+      { id:"cs-5", mapLayer:"card-cs-5", pinType:"Vice City Narcos card", cardGoal:24, name:"Vice City Narcos (24 cards)", meta:"24-card tier" },
+      { id:"cs-6", mapLayer:"card-cs-6", pinType:"Vice City Manatees card", cardGoal:24, name:"Vice City Manatees (24 cards)", meta:"24-card tier" },
+      { id:"cs-7", mapLayer:"card-cs-7", pinType:"Liberty City Swingers card", cardGoal:24, name:"Liberty City Swingers (24 cards)", meta:"24-card tier" },
+      { id:"cs-8", mapLayer:"card-cs-8", pinType:"Liberty City Penetrators card", cardGoal:24, name:"Liberty City Penetrators (24 cards)", meta:"24-card tier" },
+      { id:"cs-9", mapLayer:"card-cs-9", pinType:"Liberty City Wrath card", cardGoal:24, name:"Liberty City Wrath (24 cards)", meta:"24-card tier" },
+      { id:"cs-10", mapLayer:"card-cs-10", pinType:"Los Santos Corkers card", cardGoal:24, name:"Los Santos Corkers (24 cards)", meta:"24-card tier" },
+      { id:"cs-11", mapLayer:"card-cs-11", pinType:"Los Santos Panic card", cardGoal:24, name:"Los Santos Panic (24 cards)", meta:"24-card tier" },
+      { id:"cs-12", mapLayer:"card-cs-12", pinType:"Los Santos Pounders card", cardGoal:24, name:"Los Santos Pounders (24 cards)", meta:"24-card tier" },
+      { id:"cs-13", mapLayer:"card-cs-13", pinType:"Vice City Club De Futbol card", cardGoal:30, name:"Vice City Club De Fútbol (30 cards)", meta:"30-card tier" },
+      { id:"cs-14", mapLayer:"card-cs-14", pinType:"Jack Of Hearts card", cardGoal:36, name:"Jack of Hearts Dancers (36 cards)", meta:"36-card tier — consider skipping up to 3 from this tier" },
+      { id:"cs-15", mapLayer:"card-cs-15", pinType:"Nine1nine card", cardGoal:36, name:"Nine1Nine Dancers (36 cards)", meta:"36-card tier" },
+      { id:"cs-16", mapLayer:"card-cs-16", pinType:"Legends Of Ratface card", cardGoal:36, name:"The Legends of Ratface (36 cards)", meta:"36-card tier" },
+      { id:"cs-17", mapLayer:"card-cs-17", pinType:"Right Wing card", cardGoal:36, name:"Right Wing: America's Hero (36 cards)", meta:"36-card tier" },
+      { id:"cs-18", mapLayer:"card-cs-18", pinType:"Ed Comics card", cardGoal:36, name:"Ed Comics Universe (36 cards)", meta:"36-card tier" }
     ]
   },
   {
@@ -1492,6 +1514,25 @@ const MAP_LAYERS = {
   jewelry: { label: "Smash 'N' Grabs / Jewelry (35)", types: ["Smash 'n' Grab"], ign: "29025,29026" },
   waink: { label: "WAiNK Locations (131)", types: ["WAiNK landmark", "WAiNK curiosity", "WAiNK sculpture", "Waink Noflusher"], ign: "29065,29066,29067,29152,29153" },
   cards3: { label: "Fastest 3 Card Sets", types: ["Backyard Wrestling card", "Delights card", "Los Santos Corkers card"], ign: "29177,29113,29167" },
+  cardsall: { label: "All 18 Collectible Card Sets (589 Pins)", types: ["Backyard Wrestling card","Delights card","Americas Next Top Hooker card","Vice City Flamingos card","Vice City Narcos card","Vice City Manatees card","Liberty City Swingers card","Liberty City Penetrators card","Liberty City Wrath card","Los Santos Corkers card","Los Santos Panic card","Los Santos Pounders card","Vice City Club De Futbol card","Jack Of Hearts card","Nine1nine card","Legends Of Ratface card","Right Wing card","Ed Comics card"], ign: "29167,29168,29169,29170,29171,29172,29173,29174,29175,29176,29177,29178,29112,29113,29114,29179,29180,29181" },
+  "card-cs-1": { label: "Backyard Wrestling Card Set (Need 12)", types: ["Backyard Wrestling card"], ign: "29177" },
+  "card-cs-2": { label: "Delights Dancers Card Set (Need 18)", types: ["Delights card"], ign: "29113" },
+  "card-cs-3": { label: "America's Next Top Hooker Card Set (Need 24)", types: ["Americas Next Top Hooker card"], ign: "29178" },
+  "card-cs-4": { label: "Vice City Flamingos Card Set (Need 24)", types: ["Vice City Flamingos card"], ign: "29168" },
+  "card-cs-5": { label: "Vice City Narcos Card Set (Need 24)", types: ["Vice City Narcos card"], ign: "29170" },
+  "card-cs-6": { label: "Vice City Manatees Card Set (Need 24)", types: ["Vice City Manatees card"], ign: "29173" },
+  "card-cs-7": { label: "Liberty City Swingers Card Set (Need 24)", types: ["Liberty City Swingers card"], ign: "29169" },
+  "card-cs-8": { label: "Liberty City Penetrators Card Set (Need 24)", types: ["Liberty City Penetrators card"], ign: "29172" },
+  "card-cs-9": { label: "Liberty City Wrath Card Set (Need 24)", types: ["Liberty City Wrath card"], ign: "29175" },
+  "card-cs-10": { label: "Los Santos Corkers Card Set (Need 24)", types: ["Los Santos Corkers card"], ign: "29167" },
+  "card-cs-11": { label: "Los Santos Panic Card Set (Need 24)", types: ["Los Santos Panic card"], ign: "29171" },
+  "card-cs-12": { label: "Los Santos Pounders Card Set (Need 24)", types: ["Los Santos Pounders card"], ign: "29174" },
+  "card-cs-13": { label: "Vice City Club De Fútbol Card Set (Need 30)", types: ["Vice City Club De Futbol card"], ign: "29176" },
+  "card-cs-14": { label: "Jack of Hearts Dancers Card Set (Need 36)", types: ["Jack Of Hearts card"], ign: "29112" },
+  "card-cs-15": { label: "Nine1Nine Dancers Card Set (Need 36)", types: ["Nine1nine card"], ign: "29114" },
+  "card-cs-16": { label: "The Legends of Ratface Card Set (Need 36)", types: ["Legends Of Ratface card"], ign: "29181" },
+  "card-cs-17": { label: "Right Wing: America's Hero Card Set (Need 36)", types: ["Right Wing card"], ign: "29179" },
+  "card-cs-18": { label: "Ed Comics Universe Card Set (Need 36)", types: ["Ed Comics card"], ign: "29180" },
   stunts: { label: "All Stunts (397)", types: ["Under the bridge", "Knife flight", "BASE jump", "Stunt jump"], ign: "29060,29059,29057,29019" },
   flamingos: { label: "Cocaine Flamingos (132)", types: ["Cocaine Flamingo"], ign: "29182" },
   underwater: { label: "Underwater Discoveries (33)", types: ["Underwater discovery"], ign: "29150" },
@@ -1565,11 +1606,27 @@ function getSubItemById(id) {
   return getSubItemsFlat().find(it => it.id === id);
 }
 
+function getPinIdsForItem(item) {
+  if (!item) return [];
+  if (item.pinIds) return item.pinIds;
+  if (item.pinType && ALL_PINS) return ALL_PINS.filter(p => p.t === item.pinType).map(p => p.id);
+  return [];
+}
+
+function getCardPinProgress(item) {
+  if (!item || !item.pinType || !ALL_PINS) return { visited: 0, total: 0 };
+  const visitedMap = state.visitedPins || {};
+  const pins = ALL_PINS.filter(p => p.t === item.pinType);
+  const visited = pins.filter(p => !!visitedMap[p.id]).length;
+  return { visited, total: pins.length };
+}
+
 function syncSubToPins(subId, checked) {
   const item = getSubItemById(subId);
-  if (!item || !item.pinIds) return;
+  const pids = getPinIdsForItem(item);
+  if (!pids.length) return;
   if (!state.visitedPins) state.visitedPins = {};
-  for (const pid of item.pinIds) {
+  for (const pid of pids) {
     if (checked) state.visitedPins[pid] = true;
     else delete state.visitedPins[pid];
   }
@@ -1577,13 +1634,19 @@ function syncSubToPins(subId, checked) {
 
 function syncPinToSubs(pinId) {
   const visitedMap = state.visitedPins || {};
+  const pinObj = ALL_PINS ? ALL_PINS.find(p => p.id === pinId) : null;
   for (const item of getSubItemsFlat()) {
-    if (!item.pinIds || !item.pinIds.includes(pinId)) continue;
-    const isDone = item.syncAny
-      ? item.pinIds.some(pid => !!visitedMap[pid])
-      : item.pinIds.every(pid => !!visitedMap[pid]);
-    if (isDone) state.sub[item.id] = true;
-    else delete state.sub[item.id];
+    if (item.pinIds && item.pinIds.includes(pinId)) {
+      const isDone = item.syncAny
+        ? item.pinIds.some(pid => !!visitedMap[pid])
+        : item.pinIds.every(pid => !!visitedMap[pid]);
+      if (isDone) state.sub[item.id] = true;
+      else delete state.sub[item.id];
+    } else if (item.pinType && pinObj && pinObj.t === item.pinType) {
+      const { visited } = getCardPinProgress(item);
+      if (visited >= (item.cardGoal || 1)) state.sub[item.id] = true;
+      else delete state.sub[item.id];
+    }
   }
 }
 
@@ -1591,15 +1654,24 @@ function reconcilePinSubSync() {
   if (!state.visitedPins) state.visitedPins = {};
   if (!state.sub) state.sub = {};
   for (const item of getSubItemsFlat()) {
-    if (!item.pinIds) continue;
-    const subDone = !!state.sub[item.id];
-    const pinDone = item.syncAny
-      ? item.pinIds.some(pid => !!state.visitedPins[pid])
-      : item.pinIds.every(pid => !!state.visitedPins[pid]);
-    if (subDone && !pinDone) {
-      for (const pid of item.pinIds) state.visitedPins[pid] = true;
-    } else if (pinDone && !subDone) {
-      state.sub[item.id] = true;
+    if (item.pinIds) {
+      const subDone = !!state.sub[item.id];
+      const pinDone = item.syncAny
+        ? item.pinIds.some(pid => !!state.visitedPins[pid])
+        : item.pinIds.every(pid => !!state.visitedPins[pid]);
+      if (subDone && !pinDone) {
+        for (const pid of item.pinIds) state.visitedPins[pid] = true;
+      } else if (pinDone && !subDone) {
+        state.sub[item.id] = true;
+      }
+    } else if (item.pinType && ALL_PINS) {
+      const pids = getPinIdsForItem(item);
+      const { visited } = getCardPinProgress(item);
+      if (state.sub[item.id] && visited < (item.cardGoal || 1)) {
+        for (const pid of pids) state.visitedPins[pid] = true;
+      } else if (!state.sub[item.id] && visited >= (item.cardGoal || 1)) {
+        state.sub[item.id] = true;
+      }
     }
   }
 }
@@ -1618,8 +1690,11 @@ async function ensurePinsLoaded() {
   }
   PINS_LOADING = false;
   if (ALL_PINS) {
+    reconcilePinSubSync();
+    updateDashboard();
     renderNextUp();
     renderFullMap();
+    renderSublists();
   }
 }
 
@@ -2378,7 +2453,9 @@ function renderSublists() {
 
 function renderSubItem(i, layer) {
   const checked = !!state.sub[i.id];
-  const hasPins = i.pinIds && i.pinIds.length;
+  const targetLayer = i.mapLayer || layer;
+  const hasPins = (i.pinIds && i.pinIds.length) || !!i.pinType;
+  const firstPid = i.pinIds && i.pinIds.length ? i.pinIds[0] : "";
   const vals = i.valuables || [];
   const valMap = state.subValuables || {};
   const valHtml = vals.length ? `
@@ -2389,15 +2466,22 @@ function renderSubItem(i, layer) {
         return `<button type="button" class="val-chip ${got ? "got" : ""}" data-sub="${i.id}" data-vidx="${idx}">${got ? "✓" : "☐"} ${escapeHtml(v)}</button>`;
       }).join("")}
     </div>` : "";
+  let cardBadge = "";
+  if (i.pinType) {
+    const { visited, total } = getCardPinProgress(i);
+    const goal = i.cardGoal || total;
+    const met = checked || visited >= goal;
+    cardBadge = `<span class="safe-pill" style="${met ? "color:var(--green);border-color:rgba(61,220,151,0.5);background:rgba(61,220,151,0.14);" : "color:var(--cyan);border-color:rgba(0,229,255,0.4);background:rgba(0,229,255,0.1);"}">${visited}/${goal} cards${total ? ` (${total} pins)` : ""}</span>`;
+  }
   return `
     <div class="sub-item ${checked ? "checked" : ""}">
       <input type="checkbox" class="sub-chk" data-id="${i.id}" ${checked ? "checked" : ""} />
       <div style="flex:1;min-width:0;">
-        <div class="sub-title">${escapeHtml(i.name)}${i.safeCode ? `<span class="safe-pill">🔐 ${escapeHtml(i.safeCode)}</span>` : ""}</div>
+        <div class="sub-title">${escapeHtml(i.name)}${i.safeCode ? `<span class="safe-pill">🔐 ${escapeHtml(i.safeCode)}</span>` : ""}${cardBadge}</div>
         <div class="sub-meta">${escapeHtml(i.meta)}</div>
         ${valHtml}
       </div>
-      ${hasPins && layer ? `<button type="button" class="pin-jump-btn" data-layer="${escapeHtml(layer)}" data-pid="${escapeHtml(i.pinIds[0])}" title="Show on Interactive Map">📍</button>` : ""}
+      ${hasPins && targetLayer ? `<button type="button" class="pin-jump-btn" data-layer="${escapeHtml(targetLayer)}" data-pid="${escapeHtml(firstPid)}" title="Open on Interactive Map">${i.pinType ? "🗺️ Map" : "📍"}</button>` : ""}
     </div>
   `;
 }
@@ -2534,7 +2618,7 @@ document.addEventListener("click", e => {
     if (layer) document.getElementById("fullMapLayer").value = layer;
     document.getElementById("fullMapSearch").value = "";
     document.getElementById("fullMapHideVisited").checked = false;
-    renderFullMap({ focusPinId: pid });
+    renderFullMap(pid ? { focusPinId: pid } : {});
     return;
   }
 });
