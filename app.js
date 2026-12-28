@@ -808,12 +808,13 @@ document.getElementById("resetBtn").addEventListener("click", () => {
   }
 });
 
-// Apply #s=... from URL hash on load (auto-merge so nothing is ever lost)
+// Apply #s=... from URL hash on load (auto-merge, then immediately clean the address bar)
 if (location.hash && location.hash.startsWith("#s=")) {
   try {
     const decoded = decodeSyncToken(location.hash);
     applyDecodedState(decoded, "merge");
     saveState(true);
+    history.replaceState(null, "", location.pathname + location.search);
     showToast("Synced progress from link!");
   } catch (e) {}
 }

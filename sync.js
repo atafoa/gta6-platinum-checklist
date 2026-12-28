@@ -28,7 +28,6 @@ let syncTimer = null;
 function saveState(skipCloud) {
   state.updatedAt = Date.now();
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
-  syncUrlHash();
   if (!skipCloud && gistCfg.token && gistCfg.gistId && gistCfg.autoSync) {
     clearTimeout(syncTimer);
     syncTimer = setTimeout(() => pushToGist(true), 1500);
@@ -129,19 +128,40 @@ async function pullFromGist(onlyIfNewer) {
 
 // Compute sub-checklist total & done
 
+function toB64Url(u8) {
+  let end = u8.length;
+  while (end > 0 && u8[end - 1] === 0) end--;
+  if (!end) return "";
+  let bin = "";
+  for (let i = 0; i < end; i++) bin += String.fromCharCode(u8[i]);
+  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+function fromB64Url(str, len) {
+  const out = new Uint8Array(len);
+  if (!str) return out;
+  const pad = str.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((str.length + 3) % 4);
+  const bin = atob(pad);
+  for (let i = 0; i < bin.length && i < len; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+
 function encodeSyncToken() {
   const tBytes = new Uint8Array(Math.ceil(TROPHIES.length / 8));
   TROPHIES.forEach((t, i) => { if (state.trophies[t.id]) tBytes[i >> 3] |= (1 << (i & 7)); });
   const subFlat = getSubItemsFlat();
   const sBytes = new Uint8Array(Math.ceil(subFlat.length / 8));
   subFlat.forEach((item, i) => { if (state.sub[item.id]) sBytes[i >> 3] |= (1 << (i & 7)); });
-  const toHex = (u8) => Array.from(u8, b => b.toString(16).padStart(2, "0")).join("").replace(/(00)+$/, "") || "0";
   const pctParts = [];
   PCT_STATS.forEach((p, idx) => {
     const v = Number(state.pct[p.id]) || 0;
-    if (v > 0) pctParts.push(`${idx.toString(36)}-${v.toString(36)}`);
+    if (v <= 0) return;
+    const isDerived = typeof SYNCED_PCT_LABELS !== "undefined" && SYNCED_PCT_LABELS[p.id] && !(state.pctManual && state.pctManual[p.id]);
+    if (isDerived) return;
+    pctParts.push(`${idx.toString(36)}-${v.toString(36)}`);
   });
-  return `1.${toHex(tBytes)}.${toHex(sBytes)}.${pctParts.join(",")}`;
+  const tail = pctParts.length ? `.${pctParts.join(",")}` : "";
+  return `2.${toB64Url(tBytes)}.${toB64Url(sBytes)}${tail}`;
 }
 
 function decodeSyncToken(raw) {
@@ -150,7 +170,8 @@ function decodeSyncToken(raw) {
   if (hashIdx >= 0) str = str.slice(hashIdx + 3);
   else if (str.startsWith("s=")) str = str.slice(2);
   const parts = str.split(".");
-  if (parts.length < 3 || parts[0] !== "1") throw new Error("Invalid sync link or code");
+  if (parts.length < 3 || (parts[0] !== "1" && parts[0] !== "2")) throw new Error("Invalid sync link or code");
+  const isV2 = parts[0] === "2";
   const fromHex = (hex, len) => {
     const out = new Uint8Array(len);
     const clean = hex === "0" ? "" : hex;
@@ -159,11 +180,13 @@ function decodeSyncToken(raw) {
     }
     return out;
   };
-  const tBytes = fromHex(parts[1], Math.ceil(TROPHIES.length / 8));
+  const tLen = Math.ceil(TROPHIES.length / 8);
+  const sLen = Math.ceil(getSubItemsFlat().length / 8);
+  const tBytes = isV2 ? fromB64Url(parts[1], tLen) : fromHex(parts[1], tLen);
   const trophies = {};
   TROPHIES.forEach((t, i) => { if ((tBytes[i >> 3] >> (i & 7)) & 1) trophies[t.id] = true; });
   const subFlat = getSubItemsFlat();
-  const sBytes = fromHex(parts[2], Math.ceil(subFlat.length / 8));
+  const sBytes = isV2 ? fromB64Url(parts[2], sLen) : fromHex(parts[2], sLen);
   const sub = {};
   subFlat.forEach((item, i) => { if ((sBytes[i >> 3] >> (i & 7)) & 1) sub[item.id] = true; });
   const pct = {};
@@ -388,7 +411,10 @@ function setQuickStatus(msg, cls) {
 
 function refreshQuickSyncUI() {
   const url = getSyncUrl();
+  const code = encodeSyncToken();
   document.getElementById("qrWrap").innerHTML = qrToSvg(url);
+  const preview = document.getElementById("shortCodePreview");
+  if (preview) preview.textContent = code;
   setQuickStatus("", "");
 }
 
@@ -415,6 +441,15 @@ function initSyncUI() {
   });
   document.getElementById("syncModal").addEventListener("click", e => {
     if (e.target.id === "syncModal") document.getElementById("syncModal").classList.remove("open");
+  });
+  document.getElementById("copySyncCodeBtn").addEventListener("click", async () => {
+    const code = encodeSyncToken();
+    try {
+      await navigator.clipboard.writeText(code);
+      setQuickStatus(`Copied compact code (${code.length} chars)! Paste it on your other device.`, "ok");
+    } catch {
+      prompt("Copy this Sync Code:", code);
+    }
   });
   document.getElementById("copySyncLinkBtn").addEventListener("click", async () => {
     const url = getSyncUrl();

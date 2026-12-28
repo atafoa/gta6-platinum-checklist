@@ -226,14 +226,16 @@
       <button id="closeSyncModal" class="mini-btn" aria-label="Close">✕</button>
     </div>
     <p style="margin:0 0 10px;font-size:0.82rem;color:var(--text-muted);">
-      Your progress is packed directly into your URL (<code>#s=...</code>) and updates automatically as you check items. Scan the QR code with your phone or copy/share the link — opening it merges your progress automatically.
+      Your address bar stays completely clean. Scan the QR code on your phone or copy the short sync code below to merge progress across devices.
     </p>
     <div class="qr-box">
       <div id="qrWrap" class="qr-white"></div>
-      <div style="font-size:0.76rem;color:var(--text-muted);text-align:center;">Point your phone camera here to open with all current progress</div>
+      <div style="font-size:0.76rem;color:var(--text-muted);text-align:center;">Point your phone camera here to sync instantly</div>
+      <div style="font-size:0.75rem;color:var(--cyan);font-family:ui-monospace,monospace;word-break:break-all;text-align:center;" id="shortCodePreview"></div>
       <div class="modal-actions" style="margin-top:4px;justify-content:center;">
-        <button id="copySyncLinkBtn" class="btn active">📋 Copy Sync Link</button>
-        <button id="shareSyncBtn" class="btn">📤 Share / AirDrop</button>
+        <button id="copySyncCodeBtn" class="btn active">📋 Copy Short Code</button>
+        <button id="copySyncLinkBtn" class="btn">🔗 Copy Link</button>
+        <button id="shareSyncBtn" class="btn">📤 Share</button>
       </div>
     </div>
     <div class="field">
