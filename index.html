@@ -279,6 +279,68 @@
   .sync-status.ok { color: var(--green); }
   .sync-status.err { color: var(--red); }
 
+  /* Next Up Optimizer */
+  .next-hero {
+    background: linear-gradient(135deg, rgba(0,229,255,0.12), rgba(255,62,157,0.14));
+    border: 1px solid rgba(0,229,255,0.5);
+    border-radius: 14px; padding: 18px 20px; margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  .next-kicker {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--cyan);
+    margin-bottom: 6px;
+  }
+  .next-title { margin: 0 0 6px; font-size: 1.35rem; font-weight: 800; }
+  .next-why {
+    background: rgba(255,184,77,0.12); border: 1px solid rgba(255,184,77,0.35);
+    border-radius: 8px; padding: 8px 11px; font-size: 0.84rem; color: #ffe2a8; margin: 10px 0;
+  }
+  .next-steps {
+    background: rgba(11,10,20,0.72); border: 1px solid var(--border);
+    border-radius: 10px; padding: 12px 14px; margin: 10px 0 14px; font-size: 0.88rem; color: #e8e4ff;
+  }
+  .next-steps strong { color: var(--cyan); }
+  .next-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--green), #17b890);
+    color: #061314; border: none; padding: 10px 16px; border-radius: 9px;
+    font-size: 0.9rem; font-weight: 800; cursor: pointer; transition: transform 0.12s ease;
+  }
+  .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.06); }
+  .queue-card {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px;
+    padding: 11px 14px; display: flex; align-items: flex-start; gap: 11px; margin-bottom: 8px;
+  }
+  .queue-card:hover { border-color: #463f7d; background: var(--bg-card-hover); }
+  .queue-num {
+    min-width: 30px; height: 30px; border-radius: 8px; background: #241f46; border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.82rem; color: var(--cyan);
+  }
+  .combo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px; margin-top: 10px; }
+  .combo-card {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 11px 13px;
+  }
+  .combo-card h4 { margin: 0 0 5px; font-size: 0.88rem; color: var(--amber); }
+  .combo-card p { margin: 0; font-size: 0.8rem; color: var(--text-muted); }
+
+  /* Quick Sync QR */
+  .qr-box {
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    background: rgba(11,10,20,0.65); border: 1px solid var(--border); border-radius: 10px;
+    padding: 12px; margin-bottom: 12px;
+  }
+  .qr-white { background: #ffffff; padding: 10px; border-radius: 8px; line-height: 0; }
+  details.adv-sync { margin-top: 12px; border-top: 1px solid var(--border); padding-top: 10px; }
+  details.adv-sync summary { cursor: pointer; font-size: 0.82rem; color: var(--text-muted); font-weight: 600; }
+  .toast {
+    position: fixed; bottom: 18px; right: 18px; z-index: 2000;
+    background: #142a2e; border: 1px solid var(--green); color: #eafff7;
+    padding: 10px 14px; border-radius: 10px; font-size: 0.84rem; font-weight: 600;
+    box-shadow: var(--shadow); display: none;
+  }
+  .toast.show { display: block; }
+
   @media (max-width: 640px) {
     .pct-card { grid-template-columns: 1fr; }
     .pct-controls { justify-content: flex-start; }
@@ -298,7 +360,7 @@
         <a class="btn" href="https://www.gtabase.com/gta-6/map/" target="_blank" rel="noopener">🗺️ GTA Base Map</a>
         <a class="btn" href="https://psnprofiles.com/guide/26440-grand-theft-auto-vi-trophy-guide" target="_blank" rel="noopener">📘 PSNProfiles</a>
         <a class="btn" href="https://www.ign.com/wikis/gta-6/Platinum_Trophy_and_Achievement_Guide" target="_blank" rel="noopener">📙 IGN Guide</a>
-        <button id="syncBtn" class="btn" title="Sync progress across devices using a private GitHub Gist">☁️ Cloud Sync</button>
+        <button id="syncBtn" class="btn active" title="Instant QR code & 1-click sync link across devices (no token needed)">⚡ Quick Sync</button>
         <button id="exportBtn" class="btn">⬇️ Export</button>
         <button id="importBtn" class="btn">⬆️ Import</button>
         <input id="importFile" type="file" accept="application/json" style="display:none" />
@@ -335,20 +397,30 @@
   </header>
 
   <nav class="tabs">
-    <button class="tab-btn active" data-tab="trophies">🏆 Trophy Roadmap (55)</button>
-    <button class="tab-btn" data-tab="pct100">📊 100% Completion Stats (35)</button>
-    <button class="tab-btn" data-tab="sublists">✅ Detailed Sub-Checklists</button>
-    <button class="tab-btn" data-tab="tips">⚡ Pro Tips &amp; Route</button>
+    <button class="tab-btn active" data-tab="next">⚡ Next Up (Fastest Route)</button>
+    <button class="tab-btn" data-tab="trophies">🏆 All Trophies (55)</button>
+    <button class="tab-btn" data-tab="pct100">📊 100% Stats (35)</button>
+    <button class="tab-btn" data-tab="sublists">✅ Sub-Checklists</button>
+    <button class="tab-btn" data-tab="tips">📖 Pro Tips</button>
   </nav>
 
+  <!-- VIEW 0: NEXT UP OPTIMIZER -->
+  <section id="view-next" class="view active">
+    <div id="nextUpContainer"></div>
+  </section>
+
   <!-- VIEW 1: TROPHIES -->
-  <section id="view-trophies" class="view active">
+  <section id="view-trophies" class="view">
     <div class="banner">
-      <span><strong>Zero Missables:</strong> Finish the main story (Stage 1) first — it covers &gt;50% of 100% Completion and unlocks the in-game 100% tracker &amp; cheats.</span>
-      <span style="color:var(--text-muted)">Progress auto-saves locally in your browser.</span>
+      <span><strong>Zero Missables:</strong> Default sort follows the fastest Platinum route (Story → Permanent Buffs → Combos → Collectibles → Passive Challenges last).</span>
+      <label class="check-line" style="margin:0;"><input type="checkbox" id="hideDoneChk" /> Hide completed</label>
     </div>
     <div class="controls">
       <input type="search" id="searchBox" placeholder="Search trophy, mission, character, or tip..." />
+      <select id="sortFilter">
+        <option value="opt">Sort: Fastest Route (1–55)</option>
+        <option value="stage">Sort: Guide Stages (1–5)</option>
+      </select>
       <select id="stageFilter">
         <option value="all">All Stages</option>
         <option value="1">Stage 1: Main Story (12)</option>
@@ -437,35 +509,59 @@
   </section>
 </div>
 
-<!-- CLOUD SYNC MODAL -->
+<!-- QUICK SYNC MODAL -->
 <div id="syncModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="syncModalTitle">
-  <div class="modal">
+  <div class="modal" style="max-height:90vh;overflow-y:auto;">
     <div class="modal-head">
-      <h3 id="syncModalTitle">☁️ Private GitHub Gist Sync</h3>
+      <h3 id="syncModalTitle">⚡ Quick Sync — No Login or Token</h3>
       <button id="closeSyncModal" class="mini-btn" aria-label="Close">✕</button>
     </div>
-    <p style="margin:0 0 12px;font-size:0.82rem;color:var(--text-muted);">
-      Sync your checklist across desktop &amp; phone via a <strong>private</strong> GitHub Gist. Your token is stored only in this browser's <code>localStorage</code> and sent only to <code>api.github.com</code>.
+    <p style="margin:0 0 10px;font-size:0.82rem;color:var(--text-muted);">
+      Your progress is packed directly into your URL (<code>#s=...</code>) and updates automatically as you check items. Scan the QR code with your phone or copy/share the link — opening it merges your progress automatically.
     </p>
-    <div class="field">
-      <label for="gistToken">GitHub Personal Access Token (<code>gist</code> scope)</label>
-      <input id="gistToken" type="password" placeholder="ghp_... or github_pat_..." autocomplete="off" />
+    <div class="qr-box">
+      <div id="qrWrap" class="qr-white"></div>
+      <div style="font-size:0.76rem;color:var(--text-muted);text-align:center;">Point your phone camera here to open with all current progress</div>
+      <div class="modal-actions" style="margin-top:4px;justify-content:center;">
+        <button id="copySyncLinkBtn" class="btn active">📋 Copy Sync Link</button>
+        <button id="shareSyncBtn" class="btn">📤 Share / AirDrop</button>
+      </div>
     </div>
     <div class="field">
-      <label for="gistId">Gist ID (leave blank on first push to create a new private Gist)</label>
-      <input id="gistId" type="text" placeholder="e.g. a1b2c3d4e5f6..." autocomplete="off" />
+      <label for="pasteSyncInput">Sync from another browser/device (paste a Sync Link or code)</label>
+      <input id="pasteSyncInput" type="text" placeholder="Paste https://.../#s=... or s=... code here" autocomplete="off" />
     </div>
-    <label class="check-line"><input id="gistAutoSync" type="checkbox" /> Auto-push changes (1.5s debounce)</label>
-    <label class="check-line"><input id="gistAutoPull" type="checkbox" /> Auto-pull newer progress on page load</label>
-    <div class="modal-actions">
-      <button id="saveSyncCfgBtn" class="btn">💾 Save</button>
-      <button id="pushGistBtn" class="btn active">⬆️ Push to Gist</button>
-      <button id="pullGistBtn" class="btn">⬇️ Pull from Gist</button>
-      <button id="clearSyncCfgBtn" class="btn danger">Clear</button>
+    <div class="modal-actions" style="margin-top:4px;">
+      <button id="mergeSyncBtn" class="btn active">🔀 Merge Progress</button>
+      <button id="replaceSyncBtn" class="btn">↺ Replace With Link</button>
     </div>
-    <div id="syncStatus" class="sync-status"></div>
+    <div id="quickSyncStatus" class="sync-status"></div>
+
+    <details class="adv-sync">
+      <summary>Advanced: Automatic Private GitHub Gist Sync (optional)</summary>
+      <div style="margin-top:10px;">
+        <div class="field">
+          <label for="gistToken">GitHub Personal Access Token (<code>gist</code> scope)</label>
+          <input id="gistToken" type="password" placeholder="ghp_... or github_pat_..." autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="gistId">Gist ID (leave blank on first push to create a private Gist)</label>
+          <input id="gistId" type="text" placeholder="e.g. a1b2c3d4e5f6..." autocomplete="off" />
+        </div>
+        <label class="check-line"><input id="gistAutoSync" type="checkbox" /> Auto-push changes (1.5s debounce)</label>
+        <label class="check-line"><input id="gistAutoPull" type="checkbox" /> Auto-pull newer progress on page load</label>
+        <div class="modal-actions">
+          <button id="saveSyncCfgBtn" class="btn">💾 Save</button>
+          <button id="pushGistBtn" class="btn">⬆️ Push</button>
+          <button id="pullGistBtn" class="btn">⬇️ Pull</button>
+          <button id="clearSyncCfgBtn" class="btn danger">Clear</button>
+        </div>
+        <div id="syncStatus" class="sync-status"></div>
+      </div>
+    </details>
   </div>
 </div>
+<div id="toast" class="toast"></div>
 
 <script>
 const STAGES = {
@@ -920,6 +1016,348 @@ const SUBLISTS = [
   }
 ];
 
+const ROUTE_META = {
+  "just-like-paradise": { optOrder: 1, est: "Story (Ch. 1)", why: "Main story is 50% of 100% Completion and unlocks the map & checklist. Scan unfamiliar cars/animals with WAiNK as you play!", combo: "Story Progression" },
+  "paradise-lost": { optOrder: 2, est: "Story (Ch. 1)", why: "Automatic Ch. 1 completion.", combo: "Story Progression" },
+  "trust": { optOrder: 3, est: "Story (Ch. 2)", why: "Unlocks Robbery / Heist mechanics.", combo: "Story Progression" },
+  "ts-ass-drug-money": { optOrder: 4, est: "Story (Ch. 2)", why: "Automatic Ch. 2 completion.", combo: "Story Progression" },
+  "break-the-bank": { optOrder: 5, est: "Story (Ch. 3)", why: "Automatic Ch. 3 heist milestone.", combo: "Story Progression" },
+  "vice-city-baby": { optOrder: 6, est: "Story (Ch. 3)", why: "Automatic Ch. 3 completion.", combo: "Story Progression" },
+  "family-matters": { optOrder: 7, est: "Story (Ch. 4)", why: "Automatic Ch. 4 milestone.", combo: "Story Progression" },
+  "dwnfall": { optOrder: 8, est: "Story (Ch. 4)", why: "Automatic Ch. 4 milestone.", combo: "Story Progression" },
+  "hi-jacked": { optOrder: 9, est: "Story (Ch. 4)", why: "Unlocks Yasmani's Bank Vault / Armored Truck tips right after!", combo: "Story Progression" },
+  "top-of-the-world-ma": { optOrder: 10, est: "Story (Ch. 4)", why: "Automatic Ch. 4 completion.", combo: "Story Progression" },
+  "snow-storm": { optOrder: 11, est: "Story (Ch. 5)", why: "Automatic Ch. 5 milestone.", combo: "Story Progression" },
+  "you-gotta-know-when-to-get-off": { optOrder: 12, est: "Story Finale (Ch. 5)", why: "Unlocks the in-game 100% Checklist (Pause → Progress → Stats → 100% Completion) so you can track exact counts!", combo: "Unlocks 100% Tracker" },
+
+  "positive-mental-attitude": { optOrder: 13, est: "~35 min", why: "DO THIS FIRST IN CLEANUP: Permanently extends your Focus bar, making Shooting Ranges (42 Golds), Gunslinger, Hunting, and Basketball Hoops way faster.", combo: "Focus Buff + 18/15 Meditations" },
+  "strangers-and-freaks": { optOrder: 14, est: "~4–5 hrs", why: "Do Dr. Merle's strand early for a permanent Stamina buff! Complete 8 of 9 strands (skip Kyle's if buggy/risky) — also knocks out most of 100 Optional Tasks.", combo: "Stamina Buff + Optional Tasks" },
+  "little-boxes": { optOrder: 15, est: "~3 min", why: "Buy all 8 garages WITH BuckMe Gold's 20% discount ($160k vs $200k) BEFORE registering cars for On the Spot.", combo: "Unlocks slots for On the Spot" },
+  "on-the-spot": { optOrder: 16, est: "~8 min", why: "Now that you own all 8 garages, WAiNK-scan 10 cheap unique cars and register them at any Pay 'N' Spray.", combo: "Pair w/ Whip It Good scans" },
+
+  "this-was-no-boat-accident": { optOrder: 17, est: "~45 min", why: "Completes 3 of 5 required Kenton Treasure Sets toward 100% Completion.", combo: "Feeds 5/7 Kenton Sets" },
+  "the-lone-rider": { optOrder: 18, est: "~1 hr", why: "Billy's questline gives armored truck & smash 'n' grab progress toward Optional Tasks.", combo: "Feeds Optional Tasks" },
+  "road-to-rehabilitation": { optOrder: 19, est: "~1 hr", why: "Lucia's Andy questline toward Optional Tasks.", combo: "Feeds Optional Tasks" },
+  "supply-and-demand": { optOrder: 20, est: "~1.5 hrs", why: "Completing Randy's Wish List naturally clears the $200,000 Vehicles Fenced 100% stat!", combo: "Clears $200k Vehicles Fenced" },
+  "spin-on-this": { optOrder: 21, est: "~1 hr", why: "Jason-only Tyrone questline — labs also feed Optional Tasks & $100k Narcotics Fenced.", combo: "Feeds Narcotics Fenced" },
+
+  "maximum-withdrawal": { optOrder: 22, est: "~35 min", why: "STACK 4 TROPHIES AT ONCE: Call your partner, buy $10k armored truck tips from Yasmani, hit 5+ Bank Vaults, and escape 4-star heat!", combo: "4-in-1: Blitz Play + Hot Together + Dime on Dollar" },
+  "a-classic-blitz-play": { optOrder: 23, est: "0–5 min", why: "Auto-unlocks when following Yasmani's armored truck into a Bank Vault and escaping.", combo: "Stacked w/ Maximum Withdrawal" },
+  "hot-together": { optOrder: 24, est: "0–5 min", why: "Auto-unlocks when escaping the 4-star Bank Vault heat alongside your partner.", combo: "Stacked w/ Maximum Withdrawal" },
+  "dime-on-the-dollar": { optOrder: 25, est: "~15 min", why: "Launder the $50k–$100k+ Marked Bills from each Bank Vault to hit $250k fast.", combo: "Stacked w/ Maximum Withdrawal" },
+  "retail-therapy": { optOrder: 26, est: "~5 min", why: "While still partnered up, hit 3 close Stick-Up drawers/safes back-to-back without losing your Wanted Level.", combo: "Partner Stack + Stick Ups" },
+
+  "lets-go-bowling": { optOrder: 27, est: "~5 min", why: "Port Gellhorn Kingpin Bowling (safe code 0300) — also clears Kolt & Associates for Pest Control!", combo: "Pest Control (Kolt) + Watch Style" },
+  "gunslinger": { optOrder: 28, est: "~3 min", why: "With max Focus from Positive Mental Attitude, hit Nova Auto Junkyard (M7) where 5 enemies sit around one table!", combo: "Pest Control (M7)" },
+  "pest-control": { optOrder: 29, est: "~45 min", why: "Clear 1 op from the remaining 7 gangs (loot ALL key valuables). Nets Luxury Watches for Discovered Styles & Narcotics.", combo: "Feeds 39/39 Gang Ops + Styles" },
+  "sneakthief": { optOrder: 30, est: "~5 min", why: "Richardson Jewelry & Diamonds rear-door Snap Gun → wall panel → DVR → sticky-note safe → leave quietly.", combo: "Feeds Jewelry Fenced" },
+  "bad-luck-i-guess": { optOrder: 31, est: "~4 min", why: "Lucia solo at Little Cuba Payday Loans; loot 3 drawers & escape on foot.", combo: "Feeds 7/7 Payday Loans" },
+
+  "in-the-beginning": { optOrder: 32, est: "~1 min", why: "Fastest 1-minute misc trophy — Apple Martini at Ocean View Rooftop Bar.", combo: "Quick Win" },
+  "capital-offense": { optOrder: 33, est: "~2 min", why: "Fast 2-minute win — Key Cloner on the blue Banshee in southern Vice City showroom & smash glass.", combo: "Quick Win" },
+  "ten-pin": { optOrder: 34, est: "~2 min", why: "Fast 2-minute win — kick 10 pedestrians in 60s on a bike along crowded Ocean Beach.", combo: "Quick Win" },
+  "catch-me-if-you-can": { optOrder: 35, est: "~3 min", why: "Quick win — climb boarding-bridge stairs at VCIA into commercial jet & take off.", combo: "Quick Win" },
+  "challenging-tank": { optOrder: 36, est: "~3 min", why: "Quick win — grab Rhino at south Mile Zero Air Station (also grab a Buzzard heli nearby for stunts!).", combo: "Near Buzzard Heli Spawn" },
+  "baited-my-tackle": { optOrder: 37, est: "~4 min", why: "Quick win — Focus for fish hotspot near Kenton's Docks, catch >0.9kg stoplight parrotfish & photo Cal.", combo: "Counts toward Master of None" },
+  "stick-fiddler": { optOrder: 38, est: "~6 min", why: "Play Bang! For Your Buck at Rusty Anchor — knocks out 1 of 4 Video Games & Master of None!", combo: "Master of None + 4/4 Video Games" },
+  "the-truth-is-out-there": { optOrder: 39, est: "~5 min", why: "Solo after 2 AM on dirt roads NW of Starlet Motel → UFO encounter.", combo: "Quick Win" },
+  "fair-game": { optOrder: 40, est: "~6 min", why: "Jason-only Unique Buck photo after Bret's 2nd Target Deck — also progresses 15/15 Bret Decks.", combo: "Feeds 15/15 Bret Decks" },
+  "personal-best": { optOrder: 41, est: "~15 min", why: "Partner gym loop: buy/eat protein bars + lift pink-heart weights + sleep ×12 to hit Strength 4 on both.", combo: "Quick Gym Grind" },
+
+  "the-goodtime-state": { optOrder: 42, est: "~15 min", why: "Fly around Leonida's outer fog — combine with Under the Bridge & Knife Flight air stunts!", combo: "Stack w/ Cunning Stunts" },
+  "cunning-stunts": { optOrder: 43, est: "~5 hrs", why: "FASTEST STUNT ROUTE: Do 202 Under the Bridges (Buzzard heli) + 40 Knife Flights + 25 Base Jumps = 267 (trophy!) + 33 easy Stunt Jumps = 300 (100%!). Skip 97 hardest ramp jumps!", combo: "Stack w/ Goodtime State + Master of None" },
+  "whip-it-good": { optOrder: 44, est: "~20 min", why: "WAiNK-scan cars, bikes, boats & planes in Ocean Beach / Capri / VCIA (100 trophy, 200 for 100%).", combo: "Discovery 100%" },
+  "master-of-none": { optOrder: 45, est: "~10 min", why: "Finish whichever of the 9 non-buggy activity types you haven't touched yet (skip Hunting if bugged).", combo: "Quick Cleanup" },
+  "earn-cash-not-kudos": { optOrder: 46, est: "~1.5 hrs", why: "Stay <1st place for ~70% of each race to beat AI rubber-banding, then pop nitrous near the finish (20 trophy / 30 for 100%).", combo: "Feeds 30/40 Races" },
+  "top-fun": { optOrder: 47, est: "~2 hrs", why: "Hold Left Stick strictly forward, steer only with Right Stick, and toggle First-Person (Touchpad). 14 locations × 3 stages = 42 for 100%.", combo: "Feeds 42/42 Drone Trials" },
+  "the-shootist": { optOrder: 48, est: "~2 hrs", why: "With max Focus, swap R1/R2 on PS5 for single-tap SMG/AR shots and reload between waves. Clears 42/42 for 100% too!", combo: "Clears 42/42 Shooting Ranges" },
+  "dont-touch-my-deck": { optOrder: 49, est: "~45m (3) / ~8h (15)", why: "FASTEST SETS: Backyard Wrestling (12) + Delights Dancers (18) + any 24-card set = 54 cards. For 100% (15/18), skip 3×36-card sets (372 cards).", combo: "Feeds 15/18 Card Sets" },
+  "you-wainker": { optOrder: 50, est: "~2.5 hrs", why: "Scan 100 of 108 locations using GTA Base interactive map (skip 8 annoying ones).", combo: "Clears 100/108 WAiNK" },
+  "treat-yo-self": { optOrder: 51, est: "~2 min", why: "Spend $100k across weapon/clothing/mod/tattoo shops (or manual-save, buy, pop trophy, reload!).", combo: "Quick Shop Spend" },
+  "one-last-thing": { optOrder: 52, est: "~1 hr mop-up", why: "WAIT UNTIL LAST: Most of the 50/70 challenges unlock passively during the rest of the grind! Skip the 10 hardest RNG ones.", combo: "Feeds 70/80 Challenges" },
+  "actions-speak-louder": { optOrder: 53, est: "~10 min mop-up", why: "Check after everything else — if under 500 Criminal Profile actions, manual save, go on a rampage, pop trophy, reload.", combo: "Passive Cleanup" },
+  "a-long-road": { optOrder: 54, est: "Remaining 100% items", why: "Open Pause → Progress → Stats → 100% Completion and finish any remaining counters in the '100% Stats' tab.", combo: "Final 100% Push" },
+  "vice-got-a-price": { optOrder: 55, est: "PLATINUM!", why: "All 54 other trophies unlocked — welcome to Leonida Legend!", combo: "Platinum" }
+};
+
+for (const t of TROPHIES) {
+  const m = ROUTE_META[t.id] || {};
+  t.optOrder = m.optOrder || 99;
+  t.est = m.est || "";
+  t.why = m.why || "";
+  t.combo = m.combo || "";
+}
+
+const COMBO_STACKS = [
+  { name: "Partner Heist 4-in-1 Stack", ids: ["maximum-withdrawal", "a-classic-blitz-play", "hot-together", "dime-on-the-dollar"],
+    desc: "Call partner → buy $10k armored truck tips from Yasmani → hit 5+ Bank Vaults → escape 4-star heat → launder Marked Bills." },
+  { name: "Illegal Ops + Misc Stack", ids: ["lets-go-bowling", "gunslinger", "pest-control"],
+    desc: "Kingpin Bowling (0300) clears Kolt & Associates; Nova Auto Junkyard 5-kill Focus clears M7; then hit 7 other gangs." },
+  { name: "Air Map + Fastest 300 Stunts", ids: ["the-goodtime-state", "cunning-stunts"],
+    desc: "Reveal remaining map fog while flying a Buzzard/plane for 202 Under the Bridges + 40 Knife Flights + 25 Base Jumps." },
+  { name: "Buffs Before Hard Skill Challenges", ids: ["positive-mental-attitude", "the-shootist", "gunslinger"],
+    desc: "Complete all Meditations first for a permanent Focus boost before tackling 42 Shooting Range golds & Gunslinger." }
+];
+
+let skipOffset = 0;
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => el.classList.remove("show"), 3200);
+}
+
+// Compact Bitmask + Non-zero Stats URL Codec (#s=1.<trophiesHex>.<subHex>.<pctPairs>)
+function encodeSyncToken() {
+  const tBytes = new Uint8Array(Math.ceil(TROPHIES.length / 8));
+  TROPHIES.forEach((t, i) => { if (state.trophies[t.id]) tBytes[i >> 3] |= (1 << (i & 7)); });
+  const subFlat = getSubItemsFlat();
+  const sBytes = new Uint8Array(Math.ceil(subFlat.length / 8));
+  subFlat.forEach((item, i) => { if (state.sub[item.id]) sBytes[i >> 3] |= (1 << (i & 7)); });
+  const toHex = (u8) => Array.from(u8, b => b.toString(16).padStart(2, "0")).join("").replace(/(00)+$/, "") || "0";
+  const pctParts = [];
+  PCT_STATS.forEach((p, idx) => {
+    const v = Number(state.pct[p.id]) || 0;
+    if (v > 0) pctParts.push(`${idx.toString(36)}-${v.toString(36)}`);
+  });
+  return `1.${toHex(tBytes)}.${toHex(sBytes)}.${pctParts.join(",")}`;
+}
+
+function decodeSyncToken(raw) {
+  let str = String(raw || "").trim();
+  const hashIdx = str.indexOf("#s=");
+  if (hashIdx >= 0) str = str.slice(hashIdx + 3);
+  else if (str.startsWith("s=")) str = str.slice(2);
+  const parts = str.split(".");
+  if (parts.length < 3 || parts[0] !== "1") throw new Error("Invalid sync link or code");
+  const fromHex = (hex, len) => {
+    const out = new Uint8Array(len);
+    const clean = hex === "0" ? "" : hex;
+    for (let i = 0; i < clean.length && (i >> 1) < len; i += 2) {
+      out[i >> 1] = parseInt(clean.slice(i, i + 2).padEnd(2, "0"), 16) || 0;
+    }
+    return out;
+  };
+  const tBytes = fromHex(parts[1], Math.ceil(TROPHIES.length / 8));
+  const trophies = {};
+  TROPHIES.forEach((t, i) => { if ((tBytes[i >> 3] >> (i & 7)) & 1) trophies[t.id] = true; });
+  const subFlat = getSubItemsFlat();
+  const sBytes = fromHex(parts[2], Math.ceil(subFlat.length / 8));
+  const sub = {};
+  subFlat.forEach((item, i) => { if ((sBytes[i >> 3] >> (i & 7)) & 1) sub[item.id] = true; });
+  const pct = {};
+  if (parts[3]) {
+    for (const pair of parts[3].split(",")) {
+      if (!pair) continue;
+      const [idx36, val36] = pair.split("-");
+      const idx = parseInt(idx36, 36);
+      const val = parseInt(val36, 36);
+      if (PCT_STATS[idx] && !Number.isNaN(val)) pct[PCT_STATS[idx].id] = Math.min(PCT_STATS[idx].total, Math.max(0, val));
+    }
+  }
+  return { trophies, sub, pct };
+}
+
+function applyDecodedState(decoded, mode) {
+  if (mode === "replace") {
+    state.trophies = { ...decoded.trophies };
+    state.sub = { ...decoded.sub };
+    state.pct = { ...decoded.pct };
+  } else {
+    for (const k of Object.keys(decoded.trophies)) if (decoded.trophies[k]) state.trophies[k] = true;
+    for (const k of Object.keys(decoded.sub)) if (decoded.sub[k]) state.sub[k] = true;
+    for (const k of Object.keys(decoded.pct)) state.pct[k] = Math.max(Number(state.pct[k]) || 0, Number(decoded.pct[k]) || 0);
+  }
+  const nonPlat = TROPHIES.filter(t => t.id !== "vice-got-a-price");
+  if (nonPlat.every(t => !!state.trophies[t.id])) state.trophies["vice-got-a-price"] = true;
+}
+
+function getSyncUrl() {
+  const token = encodeSyncToken();
+  const base = location.href.split("#")[0];
+  return `${base}#s=${token}`;
+}
+
+function syncUrlHash() {
+  try {
+    const token = encodeSyncToken();
+    history.replaceState(null, "", `#s=${token}`);
+  } catch (e) {}
+}
+
+// Verified Pure-JS QR Code SVG Generator (ISO/IEC 18004 Byte Mode, ECC L, Versions 1-15)
+function makeQR(text) {
+  const data = new TextEncoder().encode(text);
+  const SPECS = [
+    null,
+    [1,19,7,1],[2,34,10,1],[3,55,15,1],[4,80,20,1],[5,108,26,1],
+    [6,136,18,2],[7,156,20,2],[8,194,24,2],[9,232,30,2],[10,274,18,4],
+    [11,324,20,4],[12,370,24,4],[13,428,26,4],[14,461,30,4],[15,523,22,6]
+  ];
+  const ALIGN = [
+    null,[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],
+    [6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70]
+  ];
+  let spec = null;
+  for (let v = 1; v < SPECS.length; v++) {
+    const hdrBits = 4 + (v >= 10 ? 16 : 8);
+    if (hdrBits + data.length * 8 <= SPECS[v][1] * 8) { spec = SPECS[v]; break; }
+  }
+  if (!spec) return null;
+  const [ver, dataCap, ecPerBlock, numBlocks] = spec;
+  const size = ver * 4 + 17;
+  const bits = [];
+  const pushBits = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+  pushBits(0b0100, 4);
+  pushBits(data.length, ver >= 10 ? 16 : 8);
+  for (const b of data) pushBits(b, 8);
+  pushBits(0, Math.min(4, dataCap * 8 - bits.length));
+  while (bits.length % 8 !== 0) bits.push(0);
+  const dataBytes = [];
+  for (let i = 0; i < bits.length; i += 8) {
+    let byte = 0;
+    for (let j = 0; j < 8; j++) byte = (byte << 1) | bits[i + j];
+    dataBytes.push(byte);
+  }
+  const pads = [0xEC, 0x11];
+  for (let p = 0; dataBytes.length < dataCap; p++) dataBytes.push(pads[p % 2]);
+  const EXP = new Uint8Array(512), LOG = new Uint8Array(256);
+  let x = 1;
+  for (let i = 0; i < 255; i++) { EXP[i] = x; LOG[x] = i; x <<= 1; if (x & 0x100) x ^= 0x11D; }
+  for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+  const gfMul = (a, b) => (a === 0 || b === 0) ? 0 : EXP[LOG[a] + LOG[b]];
+  const rsCompute = (msg, ecLen) => {
+    let poly = [1];
+    for (let i = 0; i < ecLen; i++) {
+      const next = new Array(poly.length + 1).fill(0);
+      for (let j = 0; j < poly.length; j++) { next[j] ^= poly[j]; next[j + 1] ^= gfMul(poly[j], EXP[i]); }
+      poly = next;
+    }
+    const res = new Uint8Array(ecLen);
+    for (const b of msg) {
+      const factor = b ^ res[0];
+      res.copyWithin(0, 1);
+      res[ecLen - 1] = 0;
+      for (let j = 0; j < ecLen; j++) res[j] ^= gfMul(poly[j + 1], factor);
+    }
+    return Array.from(res);
+  };
+  const shortLen = Math.floor(dataCap / numBlocks), numLong = dataCap % numBlocks;
+  const blocks = [], ecs = [];
+  let offset = 0;
+  for (let b = 0; b < numBlocks; b++) {
+    const len = shortLen + (b >= numBlocks - numLong ? 1 : 0);
+    const blk = dataBytes.slice(offset, offset + len);
+    offset += len;
+    blocks.push(blk);
+    ecs.push(rsCompute(blk, ecPerBlock));
+  }
+  const codewords = [];
+  const maxBlkLen = shortLen + (numLong > 0 ? 1 : 0);
+  for (let i = 0; i < maxBlkLen; i++) for (const blk of blocks) if (i < blk.length) codewords.push(blk[i]);
+  for (let i = 0; i < ecPerBlock; i++) for (const ec of ecs) codewords.push(ec[i]);
+  const mod = Array.from({ length: size }, () => new Int8Array(size));
+  const isFunc = Array.from({ length: size }, () => new Uint8Array(size));
+  const setFunc = (r, c, dark) => {
+    if (r >= 0 && r < size && c >= 0 && c < size) { mod[r][c] = dark ? 2 : 1; isFunc[r][c] = 1; }
+  };
+  const drawFinder = (r, c) => {
+    for (let dy = -1; dy <= 7; dy++) for (let dx = -1; dx <= 7; dx++) {
+      const rr = r + dy, cc = c + dx;
+      if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+      const dist = Math.max(Math.abs(dy - 3), Math.abs(dx - 3));
+      setFunc(rr, cc, dist !== 2 && dist !== 4);
+    }
+  };
+  drawFinder(0, 0); drawFinder(0, size - 7); drawFinder(size - 7, 0);
+  for (let i = 8; i < size - 8; i++) { setFunc(6, i, i % 2 === 0); setFunc(i, 6, i % 2 === 0); }
+  setFunc(size - 8, 8, true);
+  const pos = ALIGN[ver];
+  for (let i = 0; i < pos.length; i++) for (let j = 0; j < pos.length; j++) {
+    if ((i === 0 && j === 0) || (i === 0 && j === pos.length - 1) || (i === pos.length - 1 && j === 0)) continue;
+    for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) {
+      setFunc(pos[i] + dy, pos[j] + dx, Math.max(Math.abs(dy), Math.abs(dx)) !== 1);
+    }
+  }
+  for (let i = 0; i <= 8; i++) if (i !== 6) { isFunc[8][i] = 1; isFunc[i][8] = 1; }
+  for (let i = 0; i < 8; i++) isFunc[8][size - 1 - i] = 1;
+  for (let i = 0; i < 7; i++) isFunc[size - 1 - i][8] = 1;
+  if (ver >= 7) {
+    let rem = ver;
+    for (let i = 0; i < 12; i++) rem = (rem << 1) ^ ((rem >>> 11) * 0x1F25);
+    const vBits = (ver << 12) | rem;
+    for (let i = 0; i < 18; i++) {
+      const dark = ((vBits >> i) & 1) === 1;
+      const a = size - 11 + (i % 3), b = Math.floor(i / 3);
+      setFunc(a, b, dark); setFunc(b, a, dark);
+    }
+  }
+  let bitIdx = 0;
+  const totalBits = codewords.length * 8;
+  for (let right = size - 1; right >= 1; right -= 2) {
+    if (right === 6) right = 5;
+    for (let vert = 0; vert < size; vert++) for (let j = 0; j < 2; j++) {
+      const c = right - j, upward = ((right + 1) & 2) === 0, r = upward ? size - 1 - vert : vert;
+      if (!isFunc[r][c]) {
+        let dark = false;
+        if (bitIdx < totalBits) { dark = ((codewords[bitIdx >> 3] >> (7 - (bitIdx & 7))) & 1) === 1; bitIdx++; }
+        mod[r][c] = dark ? 2 : 1;
+      }
+    }
+  }
+  const MASKS = [
+    (r,c)=>(r+c)%2===0, (r,c)=>r%2===0, (r,c)=>c%3===0, (r,c)=>(r+c)%3===0,
+    (r,c)=>(Math.floor(r/2)+Math.floor(c/3))%2===0, (r,c)=>((r*c)%2)+((r*c)%3)===0,
+    (r,c)=>(((r*c)%2)+((r*c)%3))%2===0, (r,c)=>(((r+c)%2)+((r*c)%3))%2===0
+  ];
+  const drawFormat = (grid, mask) => {
+    const fmtData = (1 << 3) | mask;
+    let rem = fmtData;
+    for (let i = 0; i < 10; i++) rem = (rem << 1) ^ ((rem >>> 9) * 0x537);
+    const bits15 = ((fmtData << 10) | rem) ^ 0x5412;
+    const bit = (i) => ((bits15 >> i) & 1) ? 2 : 1;
+    for (let i = 0; i <= 5; i++) grid[8][i] = bit(14 - i);
+    grid[8][7] = bit(8); grid[8][8] = bit(7); grid[7][8] = bit(6);
+    for (let i = 0; i <= 5; i++) grid[5 - i][8] = bit(5 - i);
+    for (let i = 0; i < 7; i++) grid[size - 1 - i][8] = bit(14 - i);
+    for (let i = 0; i < 8; i++) grid[8][size - 8 + i] = bit(7 - i);
+  };
+  const penalty = (grid) => {
+    let p = 0;
+    for (let r = 0; r < size; r++) {
+      let rc = 0, rv = 0;
+      for (let c = 0; c < size; c++) { if (grid[r][c] === rv) { rc++; if (rc === 5) p += 3; else if (rc > 5) p++; } else { rv = grid[r][c]; rc = 1; } }
+    }
+    for (let c = 0; c < size; c++) {
+      let rc = 0, rv = 0;
+      for (let r = 0; r < size; r++) { if (grid[r][c] === rv) { rc++; if (rc === 5) p += 3; else if (rc > 5) p++; } else { rv = grid[r][c]; rc = 1; } }
+    }
+    return p;
+  };
+  let best = null, bestPen = Infinity;
+  for (let m = 0; m < 8; m++) {
+    const g = mod.map((row, r) => row.map((v, c) => (!isFunc[r][c] && MASKS[m](r, c)) ? (v === 2 ? 1 : 2) : v));
+    drawFormat(g, m);
+    const pen = penalty(g);
+    if (pen < bestPen) { bestPen = pen; best = g; }
+  }
+  return best.map(row => row.map(v => v === 2));
+}
+
+function qrToSvg(text) {
+  const qr = makeQR(text);
+  if (!qr) return `<div style="color:#111;padding:12px;font-size:12px;">Sync link ready — use Copy Sync Link</div>`;
+  const n = qr.length;
+  let paths = "";
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+    if (qr[r][c]) paths += `M${c},${r}h1v1h-1z`;
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n} ${n}" width="180" height="180" shape-rendering="crispEdges"><rect width="${n}" height="${n}" fill="#fff"/><path d="${paths}" fill="#0b0a14"/></svg>`;
+}
+
 const STORAGE_KEY = "gta6_platinum_checklist_v1";
 const GIST_CFG_KEY = "gta6_gist_cfg_v1";
 const GIST_FILENAME = "gta6-platinum-checklist-state.json";
@@ -948,9 +1386,9 @@ let syncTimer = null;
 function saveState(skipCloud) {
   state.updatedAt = Date.now();
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  syncUrlHash();
   if (!skipCloud && gistCfg.token && gistCfg.gistId && gistCfg.autoSync) {
     clearTimeout(syncTimer);
-    setSyncBadge("☁️ Syncing...");
     syncTimer = setTimeout(() => pushToGist(true), 1500);
   }
 }
@@ -1103,20 +1541,112 @@ function escapeHtml(str) {
   return String(str).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 }
 
+function renderNextUp() {
+  const container = document.getElementById("nextUpContainer");
+  if (!container) return;
+  const remaining = TROPHIES
+    .filter(t => !state.trophies[t.id])
+    .sort((a, b) => a.optOrder - b.optOrder);
+
+  if (!remaining.length) {
+    container.innerHTML = `
+      <div class="next-hero" style="border-color:var(--green);">
+        <div class="next-kicker">🏆 100% PLATINUM COMPLETE</div>
+        <h2 class="next-title">Vice Got a Price! — You're a Leonida Legend!</h2>
+        <p style="margin:6px 0 0;color:var(--text-muted)">All 55 trophies are marked complete.</p>
+      </div>`;
+    return;
+  }
+
+  const idx = skipOffset % remaining.length;
+  const cur = remaining[idx];
+  const queue = remaining.filter((_, i) => i !== idx).slice(0, 6);
+  const activeCombos = COMBO_STACKS.filter(c => c.ids.some(id => !state.trophies[id]));
+
+  const comboSection = activeCombos.length ? `
+    <div style="margin-top:20px;">
+      <h3 style="margin:0 0 4px;font-size:1rem;color:var(--amber);">🔥 High-Speed Multi-Trophy Combos Remaining</h3>
+      <div style="font-size:0.82rem;color:var(--text-muted);margin-bottom:8px;">Do these together to save hours of travel and setup.</div>
+      <div class="combo-grid">
+        ${activeCombos.map(c => {
+          const left = c.ids.filter(id => !state.trophies[id]).map(id => TROPHIES.find(t => t.id === id)?.title).filter(Boolean);
+          return `<div class="combo-card">
+            <h4>${escapeHtml(c.name)} (${left.length}/${c.ids.length} left)</h4>
+            <p>${escapeHtml(c.desc)}</p>
+            <div style="margin-top:6px;font-size:0.76rem;color:var(--cyan);">Left: ${escapeHtml(left.join(" • "))}</div>
+          </div>`;
+        }).join("")}
+      </div>
+    </div>` : "";
+
+  container.innerHTML = `
+    <div class="next-hero">
+      <div class="next-kicker">
+        <span>⚡ NEXT RECOMMENDED TROPHY</span>
+        <span class="badge b-${cur.grade}">${cur.grade}</span>
+        <span class="badge b-tag">Route #${cur.optOrder} of 55</span>
+        ${cur.est ? `<span class="badge b-tag">⏱ ${escapeHtml(cur.est)}</span>` : ""}
+        ${cur.combo ? `<span class="badge b-hidden">${escapeHtml(cur.combo)}</span>` : ""}
+      </div>
+      <h2 class="next-title">${escapeHtml(cur.title)}</h2>
+      <div style="font-size:0.94rem;color:#dcd8f5;">${escapeHtml(cur.desc)}</div>
+      ${cur.why ? `<div class="next-why"><strong>Why tackle this now:</strong> ${escapeHtml(cur.why)}</div>` : ""}
+      <div class="next-steps">
+        <strong>What to do:</strong><br />
+        ${escapeHtml(cur.tips)}
+      </div>
+      <div class="next-actions">
+        <button id="nextMarkDoneBtn" class="btn-primary" data-id="${cur.id}">✓ Mark Done &amp; Next →</button>
+        ${remaining.length > 1 ? `<button id="nextSkipBtn" class="btn">Skip for Now → (${remaining.length} left)</button>` : ""}
+        ${skipOffset > 0 ? `<button id="nextResetSkipBtn" class="btn">↺ Back to #1</button>` : ""}
+      </div>
+    </div>
+
+    <div>
+      <div class="stage-header" style="border-left-color:var(--cyan);">
+        <div>
+          <h2>Up Next in Fastest Order</h2>
+          <div class="stage-meta">Check off any trophy you finish early and the optimizer skips right past it.</div>
+        </div>
+        <div class="stage-meta"><strong>${remaining.length}</strong> remaining</div>
+      </div>
+      ${queue.map(t => `
+        <div class="queue-card">
+          <div class="queue-num">#${t.optOrder}</div>
+          <input class="chk trophy-chk" type="checkbox" data-id="${t.id}" />
+          <div style="flex:1;min-width:0;">
+            <div class="trophy-top">
+              <span class="trophy-title">${escapeHtml(t.title)}</span>
+              <span class="badge b-${t.grade}">${t.grade}</span>
+              ${t.est ? `<span class="badge b-tag">⏱ ${escapeHtml(t.est)}</span>` : ""}
+              ${t.combo ? `<span class="badge b-hidden">${escapeHtml(t.combo)}</span>` : ""}
+            </div>
+            <div style="font-size:0.83rem;color:var(--text-muted);">${escapeHtml(t.desc)} — ${escapeHtml(t.why || t.tips)}</div>
+          </div>
+        </div>
+      `).join("")}
+    </div>
+    ${comboSection}
+  `;
+}
+
 function renderTrophies() {
   const q = document.getElementById("searchBox").value.trim().toLowerCase();
+  const sortMode = document.getElementById("sortFilter").value;
   const stg = document.getElementById("stageFilter").value;
   const grd = document.getElementById("gradeFilter").value;
   const sts = document.getElementById("statusFilter").value;
+  const hideDone = document.getElementById("hideDoneChk").checked;
 
   const filtered = TROPHIES.filter(t => {
     if (stg !== "all" && String(t.stage) !== stg) return false;
     if (grd !== "all" && t.grade !== grd) return false;
     const isDone = !!state.trophies[t.id];
+    if (hideDone && isDone) return false;
     if (sts === "done" && !isDone) return false;
     if (sts === "todo" && isDone) return false;
     if (q) {
-      const hay = `${t.title} ${t.desc} ${t.tips} ${t.tags.join(" ")}`.toLowerCase();
+      const hay = `${t.title} ${t.desc} ${t.tips} ${t.why} ${t.combo} ${t.tags.join(" ")}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -1125,6 +1655,46 @@ function renderTrophies() {
   const container = document.getElementById("trophyContainer");
   if (!filtered.length) {
     container.innerHTML = `<div class="info-card"><p style="margin:0;color:var(--text-muted)">No trophies match your current filters.</p></div>`;
+    return;
+  }
+
+  const renderCard = (t) => {
+    const done = !!state.trophies[t.id];
+    const blurClass = (state.hideSpoilers && t.hidden && !done) ? "spoiler-blur" : "";
+    const tipOpen = !!state.openTips[t.id];
+    const tagBadges = t.tags.map(tag => {
+      const cls = tag === "Buggy" ? "b-buggy" : "b-tag";
+      return `<span class="badge ${cls}">${escapeHtml(tag)}</span>`;
+    }).join("");
+    return `
+      <div class="trophy-card ${done ? "done" : ""}" data-id="${t.id}">
+        <div class="trophy-row">
+          <input class="chk trophy-chk" type="checkbox" data-id="${t.id}" ${done ? "checked" : ""} />
+          <div class="trophy-main">
+            <div class="trophy-top">
+              <span class="badge b-tag">#${t.optOrder}</span>
+              <span class="trophy-title">${escapeHtml(t.title)}</span>
+              <span class="badge b-${t.grade}">${t.grade}${(!t.hidden && t.gs) ? ` • ${t.gs}G` : ""}</span>
+              ${t.est ? `<span class="badge b-tag">⏱ ${escapeHtml(t.est)}</span>` : ""}
+              ${t.hidden ? `<span class="badge b-hidden">Hidden</span>` : ""}
+              ${tagBadges}
+              <span class="rarity">${t.rarity}</span>
+            </div>
+            <div class="trophy-desc ${blurClass}" title="${blurClass ? "Click to reveal spoiler" : ""}">${escapeHtml(t.desc)}</div>
+            <button class="tip-toggle" data-tip="${t.id}">${tipOpen ? "▾ Hide Walkthrough & Tips" : "▸ Show Walkthrough & Tips"}</button>
+            <div class="tip-body ${tipOpen ? "open" : ""} ${blurClass}" title="${blurClass ? "Click to reveal spoiler" : ""}">
+              ${t.why ? `<div style="color:var(--amber);margin-bottom:5px;"><strong>Optimal Strategy:</strong> ${escapeHtml(t.why)}</div>` : ""}
+              ${escapeHtml(t.tips)}
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  };
+
+  if (sortMode === "opt") {
+    const sorted = [...filtered].sort((a, b) => a.optOrder - b.optOrder);
+    container.innerHTML = `<div class="trophy-list">${sorted.map(renderCard).join("")}</div>`;
     return;
   }
 
@@ -1144,36 +1714,7 @@ function renderTrophies() {
           <div class="stage-meta"><strong>${doneStage} / ${allStage.length}</strong> unlocked</div>
         </div>
         <div class="trophy-list">
-          ${group.map(t => {
-            const done = !!state.trophies[t.id];
-            const blurClass = (state.hideSpoilers && t.hidden && !done) ? "spoiler-blur" : "";
-            const tipOpen = !!state.openTips[t.id];
-            const tagBadges = t.tags.map(tag => {
-              const cls = tag === "Buggy" ? "b-buggy" : "b-tag";
-              return `<span class="badge ${cls}">${escapeHtml(tag)}</span>`;
-            }).join("");
-            return `
-              <div class="trophy-card ${done ? "done" : ""}" data-id="${t.id}">
-                <div class="trophy-row">
-                  <input class="chk trophy-chk" type="checkbox" data-id="${t.id}" ${done ? "checked" : ""} />
-                  <div class="trophy-main">
-                    <div class="trophy-top">
-                      <span class="trophy-title">${escapeHtml(t.title)}</span>
-                      <span class="badge b-${t.grade}">${t.grade}${(!t.hidden && t.gs) ? ` • ${t.gs}G` : ""}</span>
-                      ${t.hidden ? `<span class="badge b-hidden">Hidden</span>` : ""}
-                      ${tagBadges}
-                      <span class="rarity">${t.rarity}</span>
-                    </div>
-                    <div class="trophy-desc ${blurClass}" title="${blurClass ? "Click to reveal spoiler" : ""}">${escapeHtml(t.desc)}</div>
-                    <button class="tip-toggle" data-tip="${t.id}">${tipOpen ? "▾ Hide Walkthrough & Tips" : "▸ Show Walkthrough & Tips"}</button>
-                    <div class="tip-body ${tipOpen ? "open" : ""} ${blurClass}" title="${blurClass ? "Click to reveal spoiler" : ""}">
-                      ${escapeHtml(t.tips)}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            `;
-          }).join("")}
+          ${group.map(renderCard).join("")}
         </div>
       </div>
     `;
@@ -1278,6 +1819,7 @@ function renderSubItem(i) {
 
 function renderAll() {
   updateDashboard();
+  renderNextUp();
   renderTrophies();
   renderPct100();
   renderSublists();
@@ -1338,6 +1880,28 @@ document.addEventListener("click", e => {
     renderPct100();
     return;
   }
+  if (e.target.id === "nextMarkDoneBtn") {
+    const id = e.target.dataset.id;
+    state.trophies[id] = true;
+    const nonPlat = TROPHIES.filter(t => t.id !== "vice-got-a-price");
+    if (nonPlat.every(t => !!state.trophies[t.id])) state.trophies["vice-got-a-price"] = true;
+    saveState();
+    updateDashboard();
+    renderNextUp();
+    renderTrophies();
+    showToast("Marked complete! Loaded next fastest trophy.");
+    return;
+  }
+  if (e.target.id === "nextSkipBtn") {
+    skipOffset++;
+    renderNextUp();
+    return;
+  }
+  if (e.target.id === "nextResetSkipBtn") {
+    skipOffset = 0;
+    renderNextUp();
+    return;
+  }
 });
 
 document.addEventListener("change", e => {
@@ -1350,6 +1914,7 @@ document.addEventListener("change", e => {
     }
     saveState();
     updateDashboard();
+    renderNextUp();
     renderTrophies();
   } else if (e.target.classList.contains("pct-input")) {
     const id = e.target.dataset.id;
@@ -1368,7 +1933,7 @@ document.addEventListener("change", e => {
   }
 });
 
-["searchBox", "stageFilter", "gradeFilter", "statusFilter"].forEach(id => {
+["searchBox", "sortFilter", "stageFilter", "gradeFilter", "statusFilter", "hideDoneChk"].forEach(id => {
   document.getElementById(id).addEventListener("input", renderTrophies);
   document.getElementById(id).addEventListener("change", renderTrophies);
 });
@@ -1430,10 +1995,35 @@ document.getElementById("resetBtn").addEventListener("click", () => {
   }
 });
 
+// Apply #s=... from URL hash on load (auto-merge so nothing is ever lost)
+if (location.hash && location.hash.startsWith("#s=")) {
+  try {
+    const decoded = decodeSyncToken(location.hash);
+    applyDecodedState(decoded, "merge");
+    saveState(true);
+    showToast("Synced progress from link!");
+  } catch (e) {}
+}
+
 renderAll();
 
-// Cloud Sync Modal Wiring
+// Quick Sync + Gist Sync Modal Wiring
+function setQuickStatus(msg, cls) {
+  const el = document.getElementById("quickSyncStatus");
+  if (!el) return;
+  el.textContent = msg;
+  el.className = "sync-status" + (cls ? " " + cls : "");
+}
+
+function refreshQuickSyncUI() {
+  const url = getSyncUrl();
+  document.getElementById("qrWrap").innerHTML = qrToSvg(url);
+  setQuickStatus("", "");
+}
+
 function openSyncModal() {
+  refreshQuickSyncUI();
+  document.getElementById("pasteSyncInput").value = "";
   document.getElementById("gistToken").value = gistCfg.token || "";
   document.getElementById("gistId").value = gistCfg.gistId || "";
   document.getElementById("gistAutoSync").checked = gistCfg.autoSync !== false;
@@ -1454,10 +2044,48 @@ document.getElementById("closeSyncModal").addEventListener("click", () => {
 document.getElementById("syncModal").addEventListener("click", e => {
   if (e.target.id === "syncModal") document.getElementById("syncModal").classList.remove("open");
 });
+document.getElementById("copySyncLinkBtn").addEventListener("click", async () => {
+  const url = getSyncUrl();
+  try {
+    await navigator.clipboard.writeText(url);
+    setQuickStatus("Copied Sync Link! Open it on your phone or another browser.", "ok");
+  } catch {
+    prompt("Copy this Sync Link:", url);
+  }
+});
+document.getElementById("shareSyncBtn").addEventListener("click", async () => {
+  const url = getSyncUrl();
+  if (navigator.share) {
+    try { await navigator.share({ title: "GTA VI Checklist Progress", url }); return; } catch {}
+  }
+  try {
+    await navigator.clipboard.writeText(url);
+    setQuickStatus("Share sheet unavailable here — Sync Link copied to clipboard!", "ok");
+  } catch { prompt("Copy this Sync Link:", url); }
+});
+document.getElementById("mergeSyncBtn").addEventListener("click", () => {
+  try {
+    const decoded = decodeSyncToken(document.getElementById("pasteSyncInput").value);
+    applyDecodedState(decoded, "merge");
+    saveState();
+    renderAll();
+    refreshQuickSyncUI();
+    setQuickStatus("Merged progress! All trophies from both devices are kept.", "ok");
+  } catch (err) { setQuickStatus(err.message, "err"); }
+});
+document.getElementById("replaceSyncBtn").addEventListener("click", () => {
+  try {
+    const decoded = decodeSyncToken(document.getElementById("pasteSyncInput").value);
+    applyDecodedState(decoded, "replace");
+    saveState();
+    renderAll();
+    refreshQuickSyncUI();
+    setQuickStatus("Replaced local progress with pasted link.", "ok");
+  } catch (err) { setQuickStatus(err.message, "err"); }
+});
 document.getElementById("saveSyncCfgBtn").addEventListener("click", () => {
   readSyncInputs();
-  setSyncBadge(gistCfg.token && gistCfg.gistId ? "☁️ Synced" : "☁️ Cloud Sync");
-  setSyncStatus("Settings saved locally in this browser.", "ok");
+  setSyncStatus("Gist settings saved locally in this browser.", "ok");
 });
 document.getElementById("pushGistBtn").addEventListener("click", () => {
   readSyncInputs();
@@ -1471,12 +2099,10 @@ document.getElementById("clearSyncCfgBtn").addEventListener("click", () => {
   gistCfg = { token: "", gistId: "", autoSync: true, autoPull: true };
   saveGistCfg();
   openSyncModal();
-  setSyncBadge("☁️ Cloud Sync");
   setSyncStatus("Cleared token and Gist ID from this browser.", "");
 });
-if (gistCfg.token && gistCfg.gistId) {
-  setSyncBadge("☁️ Synced");
-  if (gistCfg.autoPull !== false) pullFromGist(true);
+if (gistCfg.token && gistCfg.gistId && gistCfg.autoPull !== false) {
+  pullFromGist(true);
 }
 </script>
 </body>
