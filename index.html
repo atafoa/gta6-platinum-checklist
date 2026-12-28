@@ -400,6 +400,22 @@
     border-radius: 6px; padding: 2px 6px; font-size: 0.72rem; font-weight: 700; cursor: pointer; flex-shrink: 0;
   }
   .pin-jump-btn:hover { background: rgba(0,229,255,0.25); }
+  .safe-pill {
+    display: inline-block; font-size: 0.7rem; font-weight: 700; padding: 1px 6px; border-radius: 5px;
+    background: rgba(255,184,77,0.14); border: 1px solid rgba(255,184,77,0.4); color: var(--amber);
+    margin-left: 5px; vertical-align: middle;
+  }
+  .val-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+  .val-chip {
+    display: inline-flex; align-items: center; gap: 4px; font-size: 0.72rem;
+    padding: 2px 7px; border-radius: 6px; cursor: pointer;
+    background: rgba(255,255,255,0.04); border: 1px solid var(--border); color: #ddd9f7;
+  }
+  .val-chip:hover { border-color: var(--cyan); }
+  .val-chip.got {
+    background: rgba(61,220,151,0.14); border-color: rgba(61,220,151,0.45);
+    color: var(--green); text-decoration: line-through;
+  }
   @media (max-width: 820px) {
     .map-split { grid-template-columns: 1fr; }
     .map-stage { height: 340px; }
@@ -908,62 +924,62 @@ const SUBLISTS = [
     mapLayer:"gangs",
     groups:[
       { gang:"Kingfishers (3)", items:[
-        { id:"op-kf-1", pinIds:["gang-operation-002"], name:"Sunrise RV Park", meta:"Pelican Valley • High Security • 2x Safe, Kingfishers Akulus Revolver" },
-        { id:"op-kf-2", pinIds:["gang-operation-003"], name:"Manatee Hotel", meta:"Grassrivers • High Security • Kingfishers Laird 350 Sniper, Safe" },
-        { id:"op-kf-3", pinIds:["gang-operation-001"], name:"Fishing Shacks", meta:"Grassrivers • High Security • Kingfishers W-22 Small Game Rifle" }
+        { id:"op-kf-1", pinIds:["gang-operation-002"], safeCode:"6769 (Sticky OK)", name:"Sunrise RV Park", meta:"Pelican Valley • High Security • Bait shop dock safe: 6769; park office safe: Break Open", valuables:["Dock Safe (Code: 6769)","Office Safe (Break Open)","Kingfishers Akulus Revolver"] },
+        { id:"op-kf-2", pinIds:["gang-operation-003"], safeCode:"Break Open", name:"Manatee Hotel", meta:"Grassrivers • High Security • Guest room past gap on side table", valuables:["Guest Safe (Break Open)","Kingfishers Laird 350 Sniper"] },
+        { id:"op-kf-3", pinIds:["gang-operation-001"], safeCode:"No Safe", name:"Fishing Shacks", meta:"Grassrivers (Wetman Bay) • High Security", valuables:["Kingfishers W-22 Small Game Rifle"] }
       ]},
       { gang:"Kolt & Associates (5)", items:[
-        { id:"op-ka-1", pinIds:["gang-operation-007"], name:"Brooks Boatworks", meta:"Port Gellhorn • High • 2x Safe, Vapid Smuggler Caracara, Clunker 556 AR" },
-        { id:"op-ka-2", pinIds:["gang-operation-004"], name:"Kingpin Bowling (Let's Go Bowling)", meta:"Port Gellhorn • High • Safe (0300), Gutterball Moreland 850 Shotgun, Crowex Octane 'Orca' Watch" },
-        { id:"op-ka-3", pinIds:["gang-operation-006"], name:"La Cascara Motel", meta:"Port Gellhorn • High • Vapid Firebug Dominator, Scrapper VF5C SMG, Safe" },
-        { id:"op-ka-4", pinIds:["gang-operation-008"], name:"Stash House", meta:"Port Gellhorn • Medium • Kolt & Associates 556 AR, Safe" },
-        { id:"op-ka-5", pinIds:["gang-operation-005"], name:"June Warehouse", meta:"Port Gellhorn • High • Kolt & Associates Vatra SMG, Safe, Vapid Truth & Justice Caracara" }
+        { id:"op-ka-1", pinIds:["gang-operation-007"], safeCode:"6823 (Sticky OK)", name:"Brooks Boatworks", meta:"Port Gellhorn • High • Pool table warehouse safe: 6823; waterfront office: Break Open", valuables:["Warehouse Safe (6823)","Office Safe (Break Open)","Vapid Smuggler Caracara","Clunker 556 AR"] },
+        { id:"op-ka-2", pinIds:["gang-operation-004"], safeCode:"0300", name:"Kingpin Bowling (Let's Go Bowling)", meta:"Port Gellhorn • High • Storage door → left back office safe: 0300", valuables:["Office Safe (Code: 0300)","Gutterball Moreland 850 Shotgun","Crowex Octane 'Orca' Watch"] },
+        { id:"op-ka-3", pinIds:["gang-operation-006"], safeCode:"6969", name:"La Cascara Motel", meta:"Port Gellhorn • High • Top floor lieutenant's room past wire-mesh gate", valuables:["Lt. Room Safe (Code: 6969)","Vapid Firebug Dominator","Scrapper VF5C SMG"] },
+        { id:"op-ka-4", pinIds:["gang-operation-008"], safeCode:"Break Open", name:"Stash House", meta:"Port Gellhorn • Medium • Next to kitchen (holds 6823 note for Brooks Boatworks)", valuables:["Kitchen Safe (Break Open)","Kolt & Associates 556 AR"] },
+        { id:"op-ka-5", pinIds:["gang-operation-005"], safeCode:"Break Open", name:"June Warehouse", meta:"Port Gellhorn • High • Main garage back wall next to SMG case", valuables:["Garage Safe (Break Open)","Kolt & Associates Vatra SMG","Vapid Truth & Justice Caracara"] }
       ]},
       { gang:"M7 (2)", items:[
-        { id:"op-m7-1", pinIds:["gang-operation-009"], name:"Nova Auto Junkyard (Best for Gunslinger)", meta:"Hamlet • High • Marabunta Grande KZ-59 AR, Safe, Albany Teniente Manana" },
-        { id:"op-m7-2", pinIds:["gang-operation-010"], name:"Weed Grow", meta:"East Lummox County • High • 2x Safe, Marabunta Grande Type 9 SMG, Albany Verdant Buccaneer" }
+        { id:"op-m7-1", pinIds:["gang-operation-009"], safeCode:"7777", name:"Nova Auto Junkyard (Best for Gunslinger)", meta:"Hamlet • High • South office next to garage (code on wall)", valuables:["Garage Safe (Code: 7777)","Marabunta Grande KZ-59 AR","Albany Teniente Manana"] },
+        { id:"op-m7-2", pinIds:["gang-operation-010"], safeCode:"Break Open (x2)", name:"Weed Grow", meta:"East Lummox County • High • South warehouse office + RV behind excavator", valuables:["Warehouse Safe (Break Open)","RV Safe (Break Open)","Marabunta Grande Type 9 SMG","Albany Verdant Buccaneer"] }
       ]},
       { gang:"La Polilla Negra (2)", items:[
-        { id:"op-lp-1", pinIds:["gang-operation-011"], name:"Palmer Fishing Warehouse", meta:"Bobcat Key • High • La Polilla Negra KZ-59 AR, Crowex Octaine 'Elite' Watch, Safe" },
-        { id:"op-lp-2", pinIds:["gang-operation-042"], name:"Watson Bay Safehouse", meta:"Watson Bay • High • La Polilla Negra VF-G1 AR, Safe, B&G Ark Royal Quantum Watch, Canis Black Moth Kamacho" }
+        { id:"op-lp-1", pinIds:["gang-operation-011"], safeCode:"1886 (or 1887)", name:"Palmer Fishing Warehouse", meta:"Bobcat Key • High • Upstairs lounge corner (try 1886, or check PC)", valuables:["Upstairs Safe (1886 / 1887)","La Polilla Negra KZ-59 AR","Crowex Octane 'Elite' Watch"] },
+        { id:"op-lp-2", pinIds:["gang-operation-042"], safeCode:"1819", name:"Watson Bay Safehouse", meta:"Watson Bay • High • Upstairs kitchen beneath microwave", valuables:["Kitchen Safe (Code: 1819)","La Polilla Negra VF-G1 AR","B&G Ark Royal Quantum Watch","Canis Black Moth Kamacho"] }
       ]},
       { gang:"Final Chapter (4)", items:[
-        { id:"op-fc-1", pinIds:["gang-operation-034"], name:"Hog Stars Garage", meta:"Ambrosia • High • Final Chapter Shortstraw Shotgun, Safe, Bravado Devil's Rope" },
-        { id:"op-fc-2", pinIds:["gang-operation-014"], name:"Irons Building Supply", meta:"Ambrosia • High • Safe, Final Chapter KVGA-12 Shotgun" },
-        { id:"op-fc-3", pinIds:["gang-operation-012"], name:"Farm Fix Meth Lab", meta:"Belville • High • Safe, Throttler Vero Shotgun, Western Searing Zombie Bobber" },
-        { id:"op-fc-4", pinIds:["gang-operation-013"], name:"Biker Hideout", meta:"Belville • High • LCC Monarch Avarus, Ride Free H&L .38 Revolver, Safe" }
+        { id:"op-fc-1", pinIds:["gang-operation-034"], safeCode:"Break Open", name:"Hog Stars Garage", meta:"Ambrosia • High • Office beside shotgun display, under Sprunk fridge shelf", valuables:["Office Safe (Break Open)","Final Chapter Shortstraw Shotgun","Bravado Devil's Rope"] },
+        { id:"op-fc-2", pinIds:["gang-operation-014"], safeCode:"Break Open", name:"Irons Building Supply", meta:"Ambrosia • High • 2nd floor office desk", valuables:["2F Desk Safe (Break Open)","Final Chapter KVGA-12 Shotgun"] },
+        { id:"op-fc-3", pinIds:["gang-operation-012"], safeCode:"2121", name:"Farm Fix Meth Lab", meta:"Belville (McKittrick Farm) • High • Upstairs office corner", valuables:["Upstairs Safe (Code: 2121)","Throttler Vero Shotgun","Western Searing Zombie Bobber"] },
+        { id:"op-fc-4", pinIds:["gang-operation-013"], safeCode:"1982", name:"Biker Hideout", meta:"Belville (The Thirsty Wolf) • High • Back room beyond pool table", valuables:["Back Room Safe (Code: 1982)","LCC Monarch Avarus","Ride Free H&L .38 Revolver"] }
       ]},
       { gang:"San4San (5)", items:[
-        { id:"op-s4-1", pinIds:["gang-operation-016"], name:"La Perle Trap House", meta:"La Perle • High • Pegassi Charred Toros, Chromium W-10 SMG" },
-        { id:"op-s4-2", pinIds:["gang-operation-018"], name:"Janjak's Garage", meta:"La Perle • High • Declasse Pink Gin Tulip, Safe, San4San KZ-59 AR" },
-        { id:"op-s4-3", pinIds:["gang-operation-015"], name:"Sound4Sound Studio", meta:"Stockyard • High • Safe, San4San K17 Pistol, Buckingham Bourbon Windsor" },
-        { id:"op-s4-4", pinIds:["gang-operation-019"], name:"Parlor Apartments", meta:"Rockridge • High • Safe, San4San Gorse 425 Shotgun" },
-        { id:"op-s4-5", pinIds:["gang-operation-017"], name:"Illegal Sneaker Trade", meta:"La Perle • Low • Safe" }
+        { id:"op-s4-1", pinIds:["gang-operation-016"], safeCode:"No Safe", name:"La Perle Trap House", meta:"La Perle • High", valuables:["Pegassi Charred Toros","Chromium W-10 SMG"] },
+        { id:"op-s4-2", pinIds:["gang-operation-018"], safeCode:"4444", name:"Janjak's Garage", meta:"La Perle • High • Back office tall safe (note on fridge)", valuables:["Office Safe (Code: 4444)","Declasse Pink Gin Tulip","San4San KZ-59 AR"] },
+        { id:"op-s4-3", pinIds:["gang-operation-015"], safeCode:"Break Open", name:"Sound4Sound Studio", meta:"Stockyard • High • Audio control room table", valuables:["Control Room Safe (Break Open)","San4San K17 Pistol","Buckingham Bourbon Windsor"] },
+        { id:"op-s4-4", pinIds:["gang-operation-019"], safeCode:"Break Open", name:"Parlor Apartments", meta:"Rockridge • High • Back living room, right of TV", valuables:["Living Room Safe (Break Open)","San4San Gorse 425 Shotgun"] },
+        { id:"op-s4-5", pinIds:["gang-operation-017"], safeCode:"Break Open → 4124", name:"Illegal Sneaker Trade (Drip Drops)", meta:"La Perle • Low • Break Open staff safe for note 4124 → upstairs alley safe", valuables:["Staff Safe (Break Open → 4124)","Alley Apt Safe (Code: 4124)"] }
       ]},
       { gang:"PTT Youngin$ (3 — 1 Ultimate Edition Optional)", items:[
-        { id:"op-pt-1", pinIds:["gang-operation-020"], name:"Kamar Devon Community Center", meta:"Southside • High • Novak Laurent Argonaut Watch, PTT Youngin$ K17 Pistol" },
-        { id:"op-pt-2", pinIds:["gang-operation-021"], name:"Southside Trap House", meta:"Southside • Medium • B&G Ark Royal Ashore Watch" },
-        { id:"op-pt-3", pinIds:["gang-operation-039"], name:"Illegal Goods Store* (Ultimate Edition)", meta:"Southside • High • Maibatsu Tropical Manchez, Eris Fresh DSG9 SMG, Safe (can replace 1 other op)" }
+        { id:"op-pt-1", pinIds:["gang-operation-020"], safeCode:"No Safe", name:"Kamar Devon Community Center", meta:"Southside • High", valuables:["Novak Laurent Argonaut Watch","PTT Youngin$ K17 Pistol"] },
+        { id:"op-pt-2", pinIds:["gang-operation-021"], safeCode:"No Safe", name:"Southside Trap House", meta:"Southside • Medium", valuables:["B&G Ark Royal Ashore Watch"] },
+        { id:"op-pt-3", pinIds:["gang-operation-039"], safeCode:"Break Open", name:"Illegal Goods Store* (Ultimate Edition)", meta:"Southside (Krystal Inc.) • High • Back-office window table via roof hatch", valuables:["Office Safe (Break Open)","Eris Fresh DSG9 SMG","Maibatsu Tropical Manchez"] }
       ]},
       { gang:"The Guardia Brothers (3)", items:[
-        { id:"op-gb-1", pinIds:["gang-operation-022"], name:"Saber Shipping Yard", meta:"Little Cuba • High • Dundreary Cherry Bomb Chino, Safe, The Guardian ES9 Pistol" },
-        { id:"op-gb-2", pinIds:["gang-operation-024"], name:"Saber Shipping Facility", meta:"Balsero • High • Safe, B&G Ark Royal Ashore Watch, Guardia Brothers VF5 SMG" },
-        { id:"op-gb-3", pinIds:["gang-operation-023"], name:"Casa Guardia", meta:"Little Cuba • High • Guardia Brothers FRA AR, Safe, Crowex Ambassador Watch, Benefactor Nightlight Schafter" }
+        { id:"op-gb-1", pinIds:["gang-operation-022"], safeCode:"8046 (Sticky OK)", name:"Saber Shipping Yard", meta:"Little Cuba • High • Wood-paneled waterfront office", valuables:["Yard Office Safe (Code: 8046)","Dundreary Cherry Bomb Chino","The Guardian ES9 Pistol"] },
+        { id:"op-gb-2", pinIds:["gang-operation-024"], safeCode:"1122", name:"Saber Shipping Facility", meta:"Balsero • High • Yellow lift to roof → upstairs room off stairwell", valuables:["Upstairs Safe (1122 if shut)","B&G Ark Royal Ashore Watch","Guardia Brothers VF5 SMG"] },
+        { id:"op-gb-3", pinIds:["gang-operation-023"], safeCode:"1965 (Sticky OK)", name:"Casa Guardia", meta:"Little Cuba • High • Upstairs by windows near Cuban flag", valuables:["Upstairs Safe (Code: 1965)","Crowex Ambassador Watch","Guardia Brothers FRA AR","Benefactor Nightlight Schafter"] }
       ]},
       { gang:"Criminals (13)", items:[
-        { id:"op-cr-1", pinIds:["gang-operation-026"], name:"Slator Towing Inc", meta:"Salton • High • Imponte Bloodbath Phoenix, Safe" },
-        { id:"op-cr-2", pinIds:["gang-operation-036"], name:"Vespucci Mansion", meta:"Vespucci Island • High • 2x Safe, Kingpin Heathen AR, Royal Ruby Emerus" },
-        { id:"op-cr-3", pinIds:["gang-operation-038"], name:"Industrial Weed Grow", meta:"North Mariana County • High • Vapid Cultivator Sandking, Safe, Chronic Vatra SMG" },
-        { id:"op-cr-4", pinIds:["gang-operation-028"], name:"Leonida Carrier Warehouse", meta:"Balsero • High • Canis Gunrunner Kamacho, Crowex Octane 'Midas' Watch, Safe, GRX 556 AR" },
-        { id:"op-cr-5", pinIds:["gang-operation-031"], name:"Backroom Weed Front", meta:"Port Gellhorn • Low • Safe" },
-        { id:"op-cr-6", pinIds:["gang-operation-030"], name:"Gas Station Meth Front", meta:"Emerald Springs • Low • Safe" },
-        { id:"op-cr-7", pinIds:["gang-operation-027"], name:"Chatfield Storage & Logistics", meta:"Waxman Island • High • Progen Purple Drank Emerus, Quarter Mile ES9 Pistol, Safe" },
-        { id:"op-cr-8", pinIds:["gang-operation-041"], name:"Mill Station Radar Base", meta:"Grassrivers • High • Safe, Hostile Super400 Shotgun" },
-        { id:"op-cr-9", pinIds:["gang-operation-025"], name:"Exotic Animals Front", meta:"Key Lento • Medium • Safe" },
-        { id:"op-cr-10", pinIds:["gang-operation-032"], name:"Carter Mining Boathouse", meta:"Bonanza • High • Safe" },
-        { id:"op-cr-11", pinIds:["gang-operation-033"], name:"Walker Farm", meta:"Frogswater • High • Safe" },
-        { id:"op-cr-12", pinIds:["gang-operation-029"], name:"Cigar Import Front", meta:"La Perle • Low • Safe" },
-        { id:"op-cr-13", pinIds:["gang-operation-037"], name:"Ocean Beach Lab", meta:"Ocean Beach • Medium • Zodiac Nipper .38 Pistol, Safe" }
+        { id:"op-cr-1", pinIds:["gang-operation-026"], safeCode:"Hold Interact", name:"Slator Towing Inc", meta:"Salton • High • Climb unwired wall by gate → yard office safe", valuables:["Yard Office Safe (Hold Interact)","Imponte Bloodbath Phoenix"] },
+        { id:"op-cr-2", pinIds:["gang-operation-036"], safeCode:"Break Open (x2)", name:"Vespucci Mansion", meta:"Vespucci Island • High • Upstairs staircase → right → 2 safes in armory", valuables:["Armory Safe 1 (Break Open)","Armory Safe 2 (Break Open)","Kingpin Heathen AR","Royal Ruby Emerus"] },
+        { id:"op-cr-3", pinIds:["gang-operation-038"], safeCode:"Break Open", name:"Industrial Weed Grow", meta:"North Mariana County • High • Upper walkway to west office", valuables:["West Office Safe (Break Open)","Chronic Vatra SMG","Vapid Cultivator Sandking"] },
+        { id:"op-cr-4", pinIds:["gang-operation-028"], safeCode:"9256", name:"Leonida Carrier Warehouse", meta:"Balsero • High • Climb to roof → drop hatch → back office", valuables:["Back Office Safe (Code: 9256)","Crowex Octane 'Midas' Watch","GRX 556 AR","Canis Gunrunner Kamacho"] },
+        { id:"op-cr-5", pinIds:["gang-operation-031"], safeCode:"Break Open", name:"Backroom Weed Front (Pearl House)", meta:"Port Gellhorn • Low • White rear service door → left side of grow room", valuables:["Grow Room Safe (Break Open)"] },
+        { id:"op-cr-6", pinIds:["gang-operation-030"], safeCode:"Break Open", name:"Gas Station Meth Front (247 Gas)", meta:"Emerald Springs • Low • Service entrance → stockroom filing cabinet", valuables:["Stockroom Safe (Break Open)"] },
+        { id:"op-cr-7", pinIds:["gang-operation-027"], safeCode:"5800 (Sticky OK)", name:"Chatfield Storage & Logistics", meta:"Waxman Island • High • Exterior stairs to upstairs site office", valuables:["Site Office Safe (Code: 5800)","Quarter Mile ES9 Pistol","Progen Purple Drank Emerus"] },
+        { id:"op-cr-8", pinIds:["gang-operation-041"], safeCode:"Break Open", name:"Mill Station Radar Base", meta:"Grassrivers • High • Double doors by weapons shelf → right office", valuables:["Office Safe (Break Open)","Hostile Super400 Shotgun"] },
+        { id:"op-cr-9", pinIds:["gang-operation-025"], safeCode:"Safecrack", name:"Exotic Animals Front (Three Sheets)", meta:"Key Lento • Medium • Staff door behind counter → back room", valuables:["Back-Room Safe (Safecrack)"] },
+        { id:"op-cr-10", pinIds:["gang-operation-032"], safeCode:"Save-Specific Note", name:"Carter Mining Boathouse", meta:"Bonanza • High • Left as you enter; read note on nearby worktable for code", valuables:["Entrance Safe (Worktable Note Code)"] },
+        { id:"op-cr-11", pinIds:["gang-operation-033"], safeCode:"Break Open", name:"Walker Farm", meta:"Frogswater • High • North awning → beside security monitors", valuables:["Monitor Safe (Break Open)"] },
+        { id:"op-cr-12", pinIds:["gang-operation-029"], safeCode:"Door 1426 → Break", name:"Cigar Import Front (Palmis Liquor)", meta:"La Perle • Low • Keypad 1426 on back-room door → Break Open safe", valuables:["Back-Room Safe (Door 1426 + Break Open)"] },
+        { id:"op-cr-13", pinIds:["gang-operation-037"], safeCode:"Break Open", name:"Ocean Beach Lab", meta:"Ocean Beach • Medium • Alley beside salon → past weapon case to back room", valuables:["Back-Room Safe (Break Open)","Zodiac Nipper .38 Pistol"] }
       ]}
     ]
   },
@@ -2363,15 +2379,26 @@ function renderSublists() {
 function renderSubItem(i, layer) {
   const checked = !!state.sub[i.id];
   const hasPins = i.pinIds && i.pinIds.length;
+  const vals = i.valuables || [];
+  const valMap = state.subValuables || {};
+  const valHtml = vals.length ? `
+    <div class="val-chips">
+      ${vals.map((v, idx) => {
+        const vk = `${i.id}:${idx}`;
+        const got = checked || !!valMap[vk];
+        return `<button type="button" class="val-chip ${got ? "got" : ""}" data-sub="${i.id}" data-vidx="${idx}">${got ? "✓" : "☐"} ${escapeHtml(v)}</button>`;
+      }).join("")}
+    </div>` : "";
   return `
-    <label class="sub-item ${checked ? "checked" : ""}">
+    <div class="sub-item ${checked ? "checked" : ""}">
       <input type="checkbox" class="sub-chk" data-id="${i.id}" ${checked ? "checked" : ""} />
       <div style="flex:1;min-width:0;">
-        <div class="sub-title">${escapeHtml(i.name)}</div>
+        <div class="sub-title">${escapeHtml(i.name)}${i.safeCode ? `<span class="safe-pill">🔐 ${escapeHtml(i.safeCode)}</span>` : ""}</div>
         <div class="sub-meta">${escapeHtml(i.meta)}</div>
+        ${valHtml}
       </div>
       ${hasPins && layer ? `<button type="button" class="pin-jump-btn" data-layer="${escapeHtml(layer)}" data-pid="${escapeHtml(i.pinIds[0])}" title="Show on Interactive Map">📍</button>` : ""}
-    </label>
+    </div>
   `;
 }
 
@@ -2470,6 +2497,33 @@ document.addEventListener("click", e => {
     renderNextUp();
     return;
   }
+  const valBtn = e.target.closest(".val-chip");
+  if (valBtn) {
+    e.preventDefault();
+    const subId = valBtn.dataset.sub;
+    const vidx = Number(valBtn.dataset.vidx);
+    const item = getSubItemById(subId);
+    if (!item || !item.valuables) return;
+    if (!state.subValuables) state.subValuables = {};
+    const vk = `${subId}:${vidx}`;
+    // If parent was already checked and user unchecks one valuable, split remaining checked
+    if (state.sub[subId] && !state.subValuables[vk]) {
+      item.valuables.forEach((_, idx) => { state.subValuables[`${subId}:${idx}`] = idx !== vidx; });
+      state.sub[subId] = false;
+      syncSubToPins(subId, false);
+    } else {
+      state.subValuables[vk] = !state.subValuables[vk];
+      const allGot = item.valuables.every((_, idx) => !!state.subValuables[`${subId}:${idx}`]);
+      state.sub[subId] = allGot;
+      syncSubToPins(subId, allGot);
+    }
+    saveState();
+    updateDashboard();
+    renderSublists();
+    renderNextUp();
+    renderFullMap();
+    return;
+  }
   const jumpBtn = e.target.closest(".pin-jump-btn");
   if (jumpBtn) {
     e.preventDefault();
@@ -2509,6 +2563,11 @@ document.addEventListener("change", e => {
   } else if (e.target.classList.contains("sub-chk")) {
     const id = e.target.dataset.id;
     state.sub[id] = e.target.checked;
+    const item = getSubItemById(id);
+    if (item && item.valuables) {
+      if (!state.subValuables) state.subValuables = {};
+      item.valuables.forEach((_, idx) => { state.subValuables[`${id}:${idx}`] = e.target.checked; });
+    }
     syncSubToPins(id, e.target.checked);
     saveState();
     updateDashboard();
