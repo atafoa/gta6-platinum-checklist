@@ -310,12 +310,28 @@
     min-width: 30px; height: 30px; border-radius: 8px; background: #241f46; border: 1px solid var(--border);
     display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.82rem; color: var(--cyan);
   }
-  .combo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px; margin-top: 10px; }
+  .combo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px; margin-top: 10px; }
   .combo-card {
-    background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 11px 13px;
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px;
+    transition: border-color 0.15s ease;
   }
-  .combo-card h4 { margin: 0 0 5px; font-size: 0.88rem; color: var(--amber); }
+  .combo-card:hover { border-color: #463f7d; }
+  .combo-card.open { grid-column: 1 / -1; border-color: rgba(255,184,77,0.55); background: rgba(27,23,52,0.92); }
+  .combo-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; cursor: pointer; }
+  .combo-card h4 { margin: 0 0 5px; font-size: 0.9rem; color: var(--amber); }
   .combo-card p { margin: 0; font-size: 0.8rem; color: var(--text-muted); }
+  .combo-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .combo-pill {
+    background: rgba(0,229,255,0.1); border: 1px solid rgba(0,229,255,0.38); color: var(--cyan);
+    border-radius: 999px; padding: 3px 9px; font-size: 0.75rem; font-weight: 600; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 4px; transition: all 0.12s ease;
+  }
+  .combo-pill:hover { background: rgba(0,229,255,0.24); border-color: var(--cyan); color: #fff; }
+  .combo-drawer { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); display: grid; gap: 8px; }
+  .combo-step {
+    background: rgba(11,10,20,0.72); border: 1px solid var(--border); border-radius: 8px;
+    padding: 9px 11px; display: flex; align-items: flex-start; gap: 10px; font-size: 0.82rem;
+  }
 
   /* Quick Sync QR */
   .qr-box {

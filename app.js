@@ -208,6 +208,8 @@ function getOrderedRemaining() {
   return rem.sort((a, b) => a.optOrder - b.optOrder);
 }
 
+let openCombos = {};
+
 function renderNextUp() {
   const container = document.getElementById("nextUpContainer");
   if (!container) return;
@@ -228,19 +230,46 @@ function renderNextUp() {
   const cur = remaining[idx];
   const queue = remaining.filter((_, i) => i !== idx).slice(0, 6);
   const quickLeft = remaining.filter(t => t.quickWin).length;
-  const activeCombos = COMBO_STACKS.filter(c => c.ids.some(id => !state.trophies[id]));
+  const activeCombos = COMBO_STACKS.map((c, cIdx) => ({ ...c, cIdx })).filter(c => c.ids.some(id => !state.trophies[id]));
 
   const comboSection = activeCombos.length ? `
     <div style="margin-top:20px;">
       <h3 style="margin:0 0 4px;font-size:1rem;color:var(--amber);">🔥 High-Speed Multi-Trophy Combos Remaining</h3>
-      <div style="font-size:0.82rem;color:var(--text-muted);margin-bottom:8px;">Do these together to save hours of travel and setup.</div>
+      <div style="font-size:0.82rem;color:var(--text-muted);margin-bottom:8px;">Click any combo card to expand all steps &amp; checkboxes, or click a trophy pill to load it into Next Up + Map.</div>
       <div class="combo-grid">
         ${activeCombos.map(c => {
-          const left = c.ids.filter(id => !state.trophies[id]).map(id => TROPHIES.find(t => t.id === id)?.title).filter(Boolean);
-          return `<div class="combo-card">
-            <h4>${escapeHtml(c.name)} (${left.length}/${c.ids.length} left)</h4>
-            <p>${escapeHtml(c.desc)}</p>
-            <div style="margin-top:6px;font-size:0.76rem;color:var(--cyan);">Left: ${escapeHtml(left.join(" • "))}</div>
+          const leftTrophies = c.ids.filter(id => !state.trophies[id]).map(id => TROPHIES.find(t => t.id === id)).filter(Boolean);
+          const isOpen = !!openCombos[c.cIdx];
+          return `<div class="combo-card ${isOpen ? "open" : ""}">
+            <div class="combo-head" data-combo-toggle="${c.cIdx}">
+              <div>
+                <h4>${escapeHtml(c.name)} (${leftTrophies.length}/${c.ids.length} left)</h4>
+                <p>${escapeHtml(c.desc)}</p>
+              </div>
+              <button type="button" class="mini-btn" data-combo-toggle="${c.cIdx}">${isOpen ? "▾ Hide Steps" : "▸ See What's Left"}</button>
+            </div>
+            <div class="combo-pills">
+              ${leftTrophies.map(t => `<button type="button" class="combo-pill" data-focus-trophy="${t.id}" title="Load ${escapeHtml(t.title)} into Next Up">${escapeHtml(t.title)}${t.est ? ` (${escapeHtml(t.est)})` : ""} ↗</button>`).join("")}
+            </div>
+            ${isOpen ? `
+              <div class="combo-drawer">
+                ${leftTrophies.map(t => `
+                  <div class="combo-step">
+                    <input class="chk trophy-chk" type="checkbox" data-id="${t.id}" />
+                    <div style="flex:1;min-width:0;">
+                      <div class="trophy-top">
+                        <span class="trophy-title">${escapeHtml(t.title)}</span>
+                        <span class="badge b-${t.grade}">${t.grade}</span>
+                        ${t.est ? `<span class="badge b-tag">⏱ ${escapeHtml(t.est)}</span>` : ""}
+                      </div>
+                      <div style="color:#dcd8f5;margin-bottom:4px;"><strong>${escapeHtml(t.desc)}</strong></div>
+                      <div style="color:var(--text-muted);">${escapeHtml(t.tips)}</div>
+                    </div>
+                    <button type="button" class="mini-btn" data-focus-trophy="${t.id}">⚡ Focus</button>
+                  </div>
+                `).join("")}
+              </div>
+            ` : ""}
           </div>`;
         }).join("")}
       </div>
@@ -301,6 +330,7 @@ function renderNextUp() {
             </div>
             <div style="font-size:0.83rem;color:var(--text-muted);">${escapeHtml(t.desc)} — ${escapeHtml(t.why || t.tips)}</div>
           </div>
+          <button type="button" class="mini-btn" data-focus-trophy="${t.id}" title="Jump to this trophy now">⚡ Focus</button>
         </div>
       `).join("")}
     </div>
@@ -645,6 +675,25 @@ document.addEventListener("click", e => {
   }
   if (e.target.id === "nextSkipBtn") {
     skipOffset++;
+    renderNextUp();
+    return;
+  }
+  const focusTrophyBtn = e.target.closest("[data-focus-trophy]");
+  if (focusTrophyBtn) {
+    const tid = focusTrophyBtn.dataset.focusTrophy;
+    const rem = getOrderedRemaining();
+    const pos = rem.findIndex(t => t.id === tid);
+    if (pos >= 0) {
+      skipOffset = pos;
+      renderNextUp();
+      document.querySelector(".next-hero")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    return;
+  }
+  const comboToggle = e.target.closest("[data-combo-toggle]");
+  if (comboToggle) {
+    const cIdx = Number(comboToggle.dataset.comboToggle);
+    openCombos[cIdx] = !openCombos[cIdx];
     renderNextUp();
     return;
   }
