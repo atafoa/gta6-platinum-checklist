@@ -13,6 +13,7 @@ function getPinsForSpec(spec) {
     const matchType = spec.types && spec.types.includes(p.t);
     const matchName = spec.names && spec.names.includes(p.n);
     if (!matchType && !matchName) return false;
+    if (spec.ids && !spec.ids.includes(p.id)) return false;
     if (spec.nameIncludes && !p.n.toLowerCase().includes(spec.nameIncludes)) return false;
     if (spec.nameExcludes && p.n.toLowerCase().includes(spec.nameExcludes)) return false;
     if (spec.descIncludes && !p.d.toLowerCase().includes(spec.descIncludes)) return false;

@@ -93,10 +93,17 @@ function computeDerivedPct(statId) {
     case "underwater": return visitedPinCount(p => p.t === "Underwater discovery");
     case "flamingos": return visitedPinCount(p => p.t === "Cocaine Flamingo");
     case "stunts": return visitedPinCount(p => ["Under the bridge","Knife flight","BASE jump","Stunt jump"].includes(p.t));
-    case "payday-loans": return visitedPinCount(p => p.t === "Payday loan");
+    case "payday-loans": return Math.min(7, secCount("payday"));
     case "smash-n-grabs": return visitedPinCount(p => p.t === "Smash 'n' Grab");
-    case "bank-jobs": return visitedPinCount(p => p.t === "Bank");
-    case "vaults-hit": return visitedPinCount(p => p.t === "Bank" && p.n.toLowerCase().includes("big bank"));
+    case "bank-jobs": return Math.min(22, secCount("banks"));
+    case "vaults-hit": return Math.min(8, [1,2,3,4,5,6,7,8].filter(n => !!state.sub[`bn-big-${n}`]).length);
+    case "kenton-sets": return Math.min(7, secCount("kenton"));
+    case "playlists": return Math.min(2, secCount("playlists"));
+    case "video-games": return Math.min(4, secCount("videogames"));
+    case "pool": return Math.min(7, secCount("pool"));
+    case "minigolf": return Math.min(3, secCount("minigolf"));
+    case "race-challenges": return Math.min(13, secCount("racechallenges"));
+    case "races-won": return Math.min(40, secCount("races"));
     case "bret-decks": return Math.min(15, secCount("bret"));
     default: return null;
   }

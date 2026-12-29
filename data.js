@@ -479,6 +479,186 @@ const SUBLISTS = [
         { id:"bt-15", pinIds:["hunting-063"], name:"Deck 15: Snapmatic White Fox (Unique)", meta:"~$18,250 + Bret's Rebel Truck • Near How Dairy / N. Emerald Springs — carry to Bret", valuables:["Unique White Fox (N. Emerald Springs)"] }
       ]}
     ]
+  },
+  {
+    id:"banks",
+    title:"22 Bank Jobs & 8 Big Bank Vaults — Maximum Withdrawal & 100% Completion",
+    mapLayer:"allbanks",
+    groups:[
+      { gang:"8 Big Banks with Vaults (Need 5 for Trophy, 8 for 100%)", items:[
+        { id:"bn-big-1", pinIds:["bank-020"], mapLayer:"bigbanks", name:"Fleeca - Tequesta (Big Bank)", meta:"Tequesta • Follow armored truck (or $10k Yasmani tip) + bring partner" },
+        { id:"bn-big-2", pinIds:["bank-019"], mapLayer:"bigbanks", name:"Fleeca - VCIA (Big Bank)", meta:"VCIA • Vault + cash drawers & safe" },
+        { id:"bn-big-3", pinIds:["bank-022"], mapLayer:"bigbanks", name:"Fleeca - Downtown (Big Bank)", meta:"Downtown • Vault + cash drawers & safe" },
+        { id:"bn-big-4", pinIds:["bank-021"], mapLayer:"bigbanks", name:"Lombank - Downtown (Big Bank)", meta:"Downtown • Vault + cash drawers & safe (~$135k–$205k payout)" },
+        { id:"bn-big-5", pinIds:["bank-002"], mapLayer:"bigbanks", name:"Fleeca - Ocean Beach (Big Bank)", meta:"Ocean Beach • Vault + cash drawers & safe" },
+        { id:"bn-big-6", pinIds:["bank-023"], mapLayer:"bigbanks", name:"Lombank - Ocean Beach (Big Bank 1)", meta:"Ocean Beach • Vault + cash drawers & safe" },
+        { id:"bn-big-7", pinIds:["bank-024"], mapLayer:"bigbanks", name:"Lombank - Ocean Beach (Big Bank 2)", meta:"Ocean Beach • Vault + cash drawers & safe" },
+        { id:"bn-big-8", pinIds:["bank-025"], mapLayer:"bigbanks", name:"Shorefront - Ocean Beach (Big Bank)", meta:"Ocean Beach • Vault + cash drawers & safe" }
+      ]},
+      { gang:"14 Regular Banks (Need all 22/22 for 100% Bank Jobs)", items:[
+        { id:"bn-reg-1", pinIds:["bank-001"], name:"Fleeca - Washington Beach", meta:"Vice Beach • Cash drawers & safe" },
+        { id:"bn-reg-2", pinIds:["bank-006"], name:"Fleeca - Key Lento", meta:"Key Lento • Cash drawers & safe (Code: 1747)" },
+        { id:"bn-reg-3", pinIds:["bank-007"], name:"Shorefront - Watson Bay", meta:"Watson Bay • Cash drawers & safe" },
+        { id:"bn-reg-4", pinIds:["bank-008"], name:"Gibson Brothers Bank", meta:"Capri • Cash drawers & safe" },
+        { id:"bn-reg-5", pinIds:["bank-009"], name:"Lombank - Peacock Bay", meta:"Vice City • Cash drawers & safe" },
+        { id:"bn-reg-6", pinIds:["bank-010"], name:"Fleeca - Peacock Bay", meta:"Vice City • Cash drawers & safe" },
+        { id:"bn-reg-7", pinIds:["bank-011"], name:"Shorefront - Downtown", meta:"Downtown • Cash drawers & safe" },
+        { id:"bn-reg-8", pinIds:["bank-012"], name:"Shorefront - Rockridge", meta:"Rockridge • Cash drawers & safe" },
+        { id:"bn-reg-9", pinIds:["bank-013"], name:"Lombank - Bayside", meta:"Bayside • Cash drawers & safe" },
+        { id:"bn-reg-10", pinIds:["bank-014"], name:"Lombank - Ocean Beach", meta:"Ocean Beach • Cash drawers & safe" },
+        { id:"bn-reg-11", pinIds:["bank-015"], name:"Fleeca - Ocean Beach", meta:"Ocean Beach • Cash drawers & safe" },
+        { id:"bn-reg-12", pinIds:["bank-016"], name:"Shorefront - Ocean Beach", meta:"Ocean Beach • Cash drawers & safe" },
+        { id:"bn-reg-13", pinIds:["bank-017"], name:"Druthers State Bank", meta:"Belville • Cash drawers & safe" },
+        { id:"bn-reg-14", pinIds:["bank-018"], name:"Shorefront - Ambrosia", meta:"Ambrosia • Cash drawers & safe" }
+      ]}
+    ]
+  },
+  {
+    id:"payday",
+    title:"7 Payday Loan Jobs — Bad Luck, I Guess & 100% Completion (7/7)",
+    mapLayer:"payday",
+    items:[
+      { id:"pd-1", pinIds:["payday-loan-004"], name:"Payday Loans Store - Little Cuba", meta:"Vice City • Use Lucia SOLO & escape ON FOOT for 'Bad Luck, I Guess'!" },
+      { id:"pd-2", pinIds:["payday-loan-001"], name:"Quick Buck - Hamlet", meta:"Hamlet • Loot cash drawer & safe" },
+      { id:"pd-3", pinIds:["payday-loan-002"], name:"Payline Loans 247", meta:"Hamlet • Loot cash drawer & safe" },
+      { id:"pd-4", pinIds:["payday-loan-003"], name:"Payday Loans Store - Southside", meta:"Vice City • Loot cash drawer & safe" },
+      { id:"pd-5", pinIds:["payday-loan-005"], name:"Payday Loans Store - Rockridge", meta:"Vice City • Loot cash drawer & safe" },
+      { id:"pd-6", pinIds:["payday-loan-006"], name:"Quick Buck - La Perle", meta:"Vice City • Loot cash drawer & safe" },
+      { id:"pd-7", pinIds:["payday-loan-007"], name:"Cash Flow", meta:"Port Gellhorn • Loot cash drawer & safe" }
+    ]
+  },
+  {
+    id:"kenton",
+    title:"7 Kenton Treasure Sets (Shipwrecks) — Need 3 for Quest, 5 for 100%",
+    mapLayer:"kenton",
+    items:[
+      { id:"kt-1", pinIds:["shipwreck-001"], name:"Nuestra Señora de la Ética Laxa", meta:"Scuba + Metal Detector • Tutorial doesn't count; clear any 5 of these 7 sets" },
+      { id:"kt-2", pinIds:["shipwreck-002"], name:"Nuestra Señora de la Noche", meta:"7 treasures on wreck • Bring scuba gear" },
+      { id:"kt-3", pinIds:["shipwreck-003"], name:"Bobcat Dive Site", meta:"6 treasures on wreck • Bring scuba gear" },
+      { id:"kt-4", pinIds:["shipwreck-004"], name:"Urca de Cinco Torres", meta:"6 treasures on wreck • Bring scuba gear" },
+      { id:"kt-5", pinIds:["shipwreck-005"], name:"Nuestra Señora Lujuriosa", meta:"Shipwreck treasure set • Bring scuba gear" },
+      { id:"kt-6", pinIds:["shipwreck-006"], name:"Urca de Santa Sierra", meta:"Shipwreck treasure set • Bring scuba gear" },
+      { id:"kt-7", pinIds:["shipwreck-007"], name:"Belpoint Strait", meta:"6 treasures on wreck • Bring scuba gear" }
+    ]
+  },
+  {
+    id:"playlists",
+    title:"2 Unique Playlists — 100% Completion (2/2)",
+    mapLayer:"playlists",
+    items:[
+      { id:"pl-1", pinIds:["playlist-004","playlist-003","playlist-002","playlist-001"], name:"The Sniper of La Perle (On Demand)", meta:"WAiNK-scan 4 posters across La Perle / Crosstown", valuables:["Poster 1","Poster 2","Poster 3","Poster 4"] },
+      { id:"pl-2", pinIds:["playlist-007","playlist-005","playlist-006"], syncAny:true, name:"The Vault (Radio Station)", meta:"WAiNK-scan poster inside The Vault nightclub in Vice City" }
+    ]
+  },
+  {
+    id:"videogames",
+    title:"4 Video Games Played — Stick Fiddler & 100% Completion (4/4)",
+    mapLayer:"arcade",
+    items:[
+      { id:"vg-1", pinIds:["arcade-001"], syncAny:true, name:"Bang! For Your Buck (Arcade)", meta:"Fastest game to beat for 'Stick Fiddler' — guaranteed at The Rusty Anchor" },
+      { id:"vg-2", name:"Tenebrae Lux (JoyStation TV)", meta:"Play on safehouse TV (likely played with Cal in Ch. 1)" },
+      { id:"vg-3", pinIds:["arcade-004"], syncAny:true, name:"Street Trash III: De-Zombifier (JoyStation / Arcade)", meta:"Play on safehouse TV or arcade cabinet (only need to play, not beat)" },
+      { id:"vg-4", name:"Time Jackers: Rewind (JoyStation TV)", meta:"Play on safehouse TV (only need to play, not beat)" }
+    ]
+  },
+  {
+    id:"pool",
+    title:"7 Pool Opponents — 100% Completion (Need 5/7, Cash Only)",
+    mapLayer:"pool",
+    items:[
+      { id:"po-1", pinIds:["pool-015"], name:"Rusty Anchor Opponent", meta:"Key Lento • Bring cash (BuckMe won't work)" },
+      { id:"po-2", pinIds:["pool-002"], name:"Jacob's Tavern Opponent", meta:"Bring cash & defeat opponent" },
+      { id:"po-3", pinIds:["pool-004"], name:"The Thirsty Wolf Opponent", meta:"Ambrosia • Bring cash & defeat opponent" },
+      { id:"po-4", pinIds:["pool-005"], name:"Delights Opponent", meta:"Port Gellhorn • Bring cash & defeat opponent" },
+      { id:"po-5", pinIds:["pool-006"], name:"Kowaachobee Opponent", meta:"Buckskin Swamp • Bring cash & defeat opponent" },
+      { id:"po-6", pinIds:["pool-008"], name:"Zotico's Opponent", meta:"Vice City • Bring cash & defeat opponent" },
+      { id:"po-7", pinIds:["pool-014"], name:"Skeeter's Bar Opponent", meta:"Hamlet • Bring cash & defeat opponent" }
+    ]
+  },
+  {
+    id:"minigolf",
+    title:"3 Mini Golf Locations — 100% Completion (Need 2/3, 9-Hole OK)",
+    mapLayer:"minigolf",
+    items:[
+      { id:"mg-1", pinIds:["mini-golf-001"], name:"Dino Golf Challenge", meta:"Ambrosia • No receptionist — pick up a club & finish 9 holes" },
+      { id:"mg-2", pinIds:["mini-golf-002"], name:"Frontier Adventure Golf", meta:"Waning Sands • Finish a 9-hole game (score doesn't matter)" },
+      { id:"mg-3", pinIds:["mini-golf-003"], name:"King Gator Adventure Golf", meta:"Finish a 9-hole game (score doesn't matter)" }
+    ]
+  },
+  {
+    id:"racechallenges",
+    title:"13 Race Challenges — 100% Gold Medals (Need 10/13)",
+    mapLayer:"racechallenges",
+    items:[
+      { id:"rc-1", pinIds:["race-001"], name:"Mount Kalaga - Cycling Trial", meta:"Mt. Kalaga • Gold Medal" },
+      { id:"rc-2", pinIds:["race-008"], name:"Waning Sands - Motocross Stunt Run", meta:"Waning Sands • Gold Medal" },
+      { id:"rc-3", pinIds:["race-009"], name:"Thrillbilly Mud Club - Oval Trial", meta:"Gold Medal" },
+      { id:"rc-4", pinIds:["race-010"], name:"Thrillbilly Mud Club - Drag Trial", meta:"Gold Medal" },
+      { id:"rc-5", pinIds:["race-013"], name:"Thrillbilly Mud Club - Swamp Run Trial", meta:"Gold Medal" },
+      { id:"rc-6", pinIds:["race-014"], name:"Thrillbilly Mud Club - Air Time Stunt Run", meta:"Gold Medal" },
+      { id:"rc-7", pinIds:["race-015"], name:"Thrillbilly Mud Club - Hill Climb Trial", meta:"Gold Medal" },
+      { id:"rc-8", pinIds:["race-025"], name:"Thrillbilly Mud Club - Dirt Track Trial", meta:"Ambrosia • Gold Medal" },
+      { id:"rc-9", pinIds:["race-024"], name:"Ambrosia Raceway - Raceway Trial", meta:"Ambrosia • Gold Medal" },
+      { id:"rc-10", pinIds:["race-026"], name:"Gellhorn Raceway - Dragway Trial", meta:"Port Gellhorn • Gold Medal" },
+      { id:"rc-11", pinIds:["race-036"], name:"Gellhorn Raceway - Raceway Trial", meta:"Port Gellhorn • Gold Medal" },
+      { id:"rc-12", pinIds:["race-050"], name:"Hamlet - BMX Stunt Run", meta:"Hamlet • Gold Medal" },
+      { id:"rc-13", pinIds:["race-051"], name:"Boone Speedway - Speedway Trial", meta:"Hamlet • Gold Medal" }
+    ]
+  },
+  {
+    id:"races",
+    title:"40 Unique Races — Earn Cash, Not Kudos (20) & 100% Completion (30)",
+    mapLayer:"races",
+    groups:[
+      { gang:"Hit 'N' Run VC (9 Tarmac Races — Recommended)", items:[
+        { id:"ra-1", pinIds:["race-039"], name:"Hit 'N' Run VC - Little Cuba Run", meta:"Vice City • Hold back ~70%, then nitrous!" },
+        { id:"ra-2", pinIds:["race-040"], name:"Hit 'N' Run VC - Mural Tour", meta:"Vice City • Tarmac" },
+        { id:"ra-3", pinIds:["race-041"], name:"Hit 'N' Run VC - Beach Blast", meta:"Vice Beach • Tarmac" },
+        { id:"ra-4", pinIds:["race-042"], name:"Hit 'N' Run VC - Rialto Run", meta:"Vice Beach • Tarmac" },
+        { id:"ra-5", pinIds:["race-043"], name:"Hit 'N' Run VC - Airport Run", meta:"Vice City • Tarmac" },
+        { id:"ra-6", pinIds:["race-044"], name:"Hit 'N' Run VC - Freeway Run", meta:"Vice City • Tarmac" },
+        { id:"ra-7", pinIds:["race-045"], name:"Hit 'N' Run VC - Shoreline", meta:"Vice City • Tarmac" },
+        { id:"ra-8", pinIds:["race-046"], name:"Hit 'N' Run VC - The Tunnel", meta:"Gloriana Key • Tarmac" },
+        { id:"ra-9", pinIds:["race-047"], name:"Hit 'N' Run VC - Port Cruise", meta:"Gloriana Key • Tarmac" }
+      ]},
+      { gang:"Gellhorn Raceway (11 Tarmac Races — Recommended)", items:[
+        { id:"ra-10", pinIds:["race-027"], name:"Gellhorn Raceway - Long Loop", meta:"Port Gellhorn • Tarmac" },
+        { id:"ra-11", pinIds:["race-028"], name:"Gellhorn Raceway - Intermediate Loop CCW", meta:"Port Gellhorn • Tarmac" },
+        { id:"ra-12", pinIds:["race-029"], name:"Gellhorn Raceway - Short Loop", meta:"Port Gellhorn • Tarmac" },
+        { id:"ra-13", pinIds:["race-030"], name:"Gellhorn Raceway - Basic Loop", meta:"Port Gellhorn • Tarmac" },
+        { id:"ra-14", pinIds:["race-032"], name:"Gellhorn Raceway - Full Loop CCW", meta:"Port Gellhorn • Tarmac" },
+        { id:"ra-15", pinIds:["race-033"], name:"Gellhorn Raceway - Long Loop CCW", meta:"Port Gellhorn • Tarmac" },
+        { id:"ra-16", pinIds:["race-034"], name:"Gellhorn Raceway - Short Loop CCW", meta:"Port Gellhorn • Tarmac" },
+        { id:"ra-17", pinIds:["race-035"], name:"Gellhorn Raceway - Full Loop", meta:"Port Gellhorn • Tarmac" },
+        { id:"ra-18", pinIds:["race-037"], name:"Gellhorn Raceway - Intermediate Loop", meta:"Port Gellhorn • Tarmac" },
+        { id:"ra-19", pinIds:["race-038"], name:"Gellhorn Raceway - Basic Loop CCW", meta:"Port Gellhorn • Tarmac" },
+        { id:"ra-20", pinIds:["race-055"], name:"Gellhorn Raceway - Rallycross Loop", meta:"Port Gellhorn" }
+      ]},
+      { gang:"Thrillbilly Mud Club (8 Races)", items:[
+        { id:"ra-21", pinIds:["race-011"], name:"Thrillbilly Mud Club - Skid Loop", meta:"Off-road" },
+        { id:"ra-22", pinIds:["race-012"], name:"Thrillbilly Mud Club - Figure 8 Blitz", meta:"Off-road" },
+        { id:"ra-23", pinIds:["race-018"], name:"Thrillbilly Mud Club - Big Mud", meta:"Off-road" },
+        { id:"ra-24", pinIds:["race-019"], name:"Thrillbilly Mud Club - Hog Hustle", meta:"Off-road" },
+        { id:"ra-25", pinIds:["race-020"], name:"Thrillbilly Mud Club - Muck Scramble", meta:"Off-road" },
+        { id:"ra-26", pinIds:["race-021"], name:"Thrillbilly Mud Club - Dirt Slam", meta:"Off-road" },
+        { id:"ra-27", pinIds:["race-022"], name:"Thrillbilly Mud Club - Sludge Rush", meta:"Off-road" },
+        { id:"ra-28", pinIds:["race-023"], name:"Thrillbilly Mud Club - Trash Dash", meta:"Off-road" }
+      ]},
+      { gang:"Animal Crackers, Ambrosia & Boone Speedway (12 Races)", items:[
+        { id:"ra-29", pinIds:["race-002"], name:"Animal Crackers - Mountainside", meta:"Off-road" },
+        { id:"ra-30", pinIds:["race-003"], name:"Animal Crackers - Strip Mine", meta:"Off-road" },
+        { id:"ra-31", pinIds:["race-004"], name:"Animal Crackers - Red Canyon Run", meta:"Off-road" },
+        { id:"ra-32", pinIds:["race-005"], name:"Animal Crackers - Farm Tour", meta:"Off-road" },
+        { id:"ra-33", pinIds:["race-006"], name:"Animal Crackers - Log Jam", meta:"Off-road" },
+        { id:"ra-34", pinIds:["race-007"], name:"Animal Crackers - Golf Tour", meta:"Off-road" },
+        { id:"ra-35", pinIds:["race-048"], name:"Animal Crackers - Wetlands Circuit", meta:"Off-road" },
+        { id:"ra-36", pinIds:["race-049"], name:"Animal Crackers - Landfill", meta:"Off-road" },
+        { id:"ra-37", pinIds:["race-016"], name:"Ambrosia Raceway - Oval", meta:"Ambrosia" },
+        { id:"ra-38", pinIds:["race-017"], name:"Ambrosia Raceway - Figure 8", meta:"Ambrosia" },
+        { id:"ra-39", pinIds:["race-052"], name:"Boone Speedway - Oval", meta:"Hamlet" },
+        { id:"ra-40", pinIds:["race-053"], name:"Boone Speedway - Figure 8", meta:"Hamlet" }
+      ]}
+    ]
   }
 ];
 
@@ -607,6 +787,12 @@ const MAP_LAYERS = {
   kenton: { label: "Shipwrecks & Kenton Treasures", types: ["Shipwreck", "Treasure"], ign: "29148,29149" },
   kittylabs: { label: "Kitty Litter Labs (20)", types: ["Kitty Litter Lab"], ign: "29216" },
   bret: { label: "Bret's 15 Target Decks (Jason Only)", types: ["Target deck"], ign: "" },
+  playlists: { label: "Unique Playlists (7 Posters)", types: ["Unique playlist"], ign: "29143" },
+  arcade: { label: "Arcade Cabinets (31)", types: ["Arcade"], ign: "29028" },
+  pool: { label: "Pool Opponents (7)", types: ["Pool"], nameIncludes: "opponent", ign: "29061" },
+  minigolf: { label: "Mini Golf Courses (3)", types: ["Mini golf"], ign: "29015" },
+  racechallenges: { label: "Race Challenges (13 Trials)", types: ["Race"], ids: ["race-001","race-008","race-009","race-010","race-013","race-014","race-015","race-024","race-025","race-026","race-036","race-050","race-051"], ign: "29085" },
+  races: { label: "Unique Vehicle Races (40)", types: ["Race"], ids: ["race-002","race-003","race-004","race-005","race-006","race-007","race-011","race-012","race-016","race-017","race-018","race-019","race-020","race-021","race-022","race-023","race-027","race-028","race-029","race-030","race-032","race-033","race-034","race-035","race-037","race-038","race-039","race-040","race-041","race-042","race-043","race-044","race-045","race-046","race-047","race-048","race-049","race-052","race-053","race-055"], ign: "29088,29091,29086,29087,29089,29090" },
   gyms: { label: "Gyms (25)", types: ["Gym"], ign: "29030" },
   strangers: { label: "Strangers & Freaks Starts", types: ["Side Mission"], ign: "" }
 };
@@ -640,7 +826,7 @@ const TROPHY_MAP = {
   "top-fun": { layer: "drones", title: "All 14 Top Fun Drone Locations (42 Races)" },
   "dont-touch-my-deck": { layer: "cards3", title: "Fastest 3 Collectible Card Sets (54 Cards Needed)" },
   "you-wainker": { layer: "waink", title: "WAiNK Scannable Locations (Need 100)" },
-  "earn-cash-not-kudos": { custom: { types: ["Race"], ign: "29088,29091,29086,29087,29089,29090" }, title: "Vehicle Races Across Leonida (Need 20 / 30)" },
+  "earn-cash-not-kudos": { layer: "races", title: "All 40 Unique Vehicle Races (Need 20 for Trophy, 30 for 100%)" },
   "master-of-none": { custom: { types: ["Shooting range", "Drone race", "Mini golf", "Pool", "Arcade", "Fishing spot", "BASE jump"], ign: "27125" }, title: "Activity Locations (Pick 9 of 10 Types)" }
 };
 
@@ -669,10 +855,17 @@ const SYNCED_PCT_LABELS = {
   "underwater": "Synced w/ Map pins",
   "flamingos": "Synced w/ Map pins",
   "stunts": "Synced w/ Map pins",
-  "payday-loans": "Synced w/ Map pins",
+  "payday-loans": "Synced w/ Sub-Checklists & Map",
   "smash-n-grabs": "Synced w/ Map pins",
-  "bank-jobs": "Synced w/ Map pins",
-  "vaults-hit": "Synced w/ Map pins",
+  "bank-jobs": "Synced w/ Sub-Checklists & Map",
+  "vaults-hit": "Synced w/ Sub-Checklists & Map",
+  "kenton-sets": "Synced w/ Sub-Checklists & Map",
+  "playlists": "Synced w/ Sub-Checklists & Map",
+  "video-games": "Synced w/ Sub-Checklists",
+  "pool": "Synced w/ Sub-Checklists & Map",
+  "minigolf": "Synced w/ Sub-Checklists & Map",
+  "race-challenges": "Synced w/ Sub-Checklists & Map",
+  "races-won": "Synced w/ Sub-Checklists & Map",
   "bret-decks": "Synced w/ Sub-Checklists & Map"
 };
 
