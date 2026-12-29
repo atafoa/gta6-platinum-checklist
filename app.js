@@ -97,7 +97,7 @@ function computeDerivedPct(statId) {
     case "smash-n-grabs": return visitedPinCount(p => p.t === "Smash 'n' Grab");
     case "bank-jobs": return visitedPinCount(p => p.t === "Bank");
     case "vaults-hit": return visitedPinCount(p => p.t === "Bank" && p.n.toLowerCase().includes("big bank"));
-    case "bret-decks": return visitedPinCount(p => p.t === "Target deck");
+    case "bret-decks": return Math.min(15, secCount("bret"));
     default: return null;
   }
 }

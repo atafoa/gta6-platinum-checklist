@@ -20,6 +20,8 @@ function getPinsForSpec(spec) {
   });
   if (layerKey === "meditation") {
     list.sort((a, b) => MEDITATION_PIN_ORDER.indexOf(a.id) - MEDITATION_PIN_ORDER.indexOf(b.id));
+  } else if (layerKey === "bret") {
+    list.sort((a, b) => BRET_PIN_ORDER.indexOf(a.id) - BRET_PIN_ORDER.indexOf(b.id));
   } else if (spec.names) {
     list.sort((a, b) => (spec.names.includes(b.n) ? 1 : 0) - (spec.names.includes(a.n) ? 1 : 0));
   }

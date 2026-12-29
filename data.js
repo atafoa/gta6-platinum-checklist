@@ -453,6 +453,32 @@ const SUBLISTS = [
       { id:"md-9", pinIds:["meditation-006"], name:"Water Wheel Meditation (Lawton Co. Paper Mill, S. Moreau)", meta:"Low brick wall across water from ruined wheel — Jason + Lucia (17/18)" },
       { id:"md-10", pinIds:["meditation-010"], name:"Ascent Meditation (Summit of Mount Kalaga)", meta:"Appears only after all 8 world spots done by both; meditate together (18/18)" }
     ]
+  },
+  {
+    id:"bret",
+    title:"Bret's 15 Target Decks — 100% Completion & Fair Game (Jason Only, ~$94,460)",
+    mapLayer:"bret",
+    groups:[
+      { gang:"Standard Animal Decks 1–12 (~$44,460 + Weapons & Hunting Outfit)", items:[
+        { id:"bt-1", pinIds:["target-deck-001"], name:"Deck 1: Adrenal Glands and Venison", meta:"~$885 + Wortham W-22 Rifle • Deliver to Bret's processing room", valuables:["Whitetail Doe","Whitetail Buck"] },
+        { id:"bt-2", pinIds:["target-deck-002"], name:"Deck 2: Hog Endocrine Glands", meta:"~$2,350 • Spotted Skunk spawns at night", valuables:["Leonida Wild White Tom","Eastern Spotted Skunk (Night)","Wild Boar"] },
+        { id:"bt-3", pinIds:["target-deck-003"], name:"Deck 3: Cane Toad Venom Glands", meta:"~$920 • Use Wortham W-22 for Pristine", valuables:["Cane Toad","Nutria","Nile Monitor"] },
+        { id:"bt-4", pinIds:["target-deck-004"], name:"Deck 4: Rattlesnake Venom & Armadillo Shell", meta:"~$3,100 + Killtelligence Hunting Outfit (slower animal detection)", valuables:["Golden Fox","Eastern Diamondback Rattlesnake","Nine-Banded Armadillo"] },
+        { id:"bt-5", pinIds:["target-deck-005"], name:"Deck 5: Black Fur and Predator Glands", meta:"~$7,250 • Highest-paying standard deck", valuables:["Northern Black Coyote","Black Fox","Leonida Black Panther"] },
+        { id:"bt-6", pinIds:["target-deck-006"], name:"Deck 6: Crocodile Meat & Cottonmouth Glands", meta:"~$1,100 • Photograph large Crocodile for Bret's crew", valuables:["American Crocodile","Leonida Cottonmouth","Marsh Rabbit"] },
+        { id:"bt-7", pinIds:["target-deck-007"], name:"Deck 7: White Fur and Feathers", meta:"~$3,755 • Albino Raccoon spawns at night", valuables:["Northern Albino Raccoon (Night)","Canada Goose","North American White River Otter"] },
+        { id:"bt-8", pinIds:["target-deck-008"], name:"Deck 8: Boar Meat and Bear Meat", meta:"~$3,500 • Opossum at night; SM-69/Tactical Rifle on Bear", valuables:["Gloriana Opossum (Night)","Spotted Wild Boar","American Black Bear"] },
+        { id:"bt-9", pinIds:["target-deck-009"], name:"Deck 9: Turtle Shells and Iguana Genes", meta:"~$5,100 + Shrewsberry SMS-01 + Killtelligence Shirt", valuables:["Gulf Coast Box Turtle","Blue Axanthic Iguana","Leonida Black Bobcat"] },
+        { id:"bt-10", pinIds:["target-deck-010"], name:"Deck 10: Musk Glands and Gator Skin", meta:"~$5,600 • Photograph large Albino Alligator", valuables:["Round-Tailed Muskrat","Albino American Alligator","Mosaic Mottled Duck"] },
+        { id:"bt-11", pinIds:["target-deck-011"], name:"Deck 11: Iguana Glands and Turtle Meat", meta:"~$4,000 • Use W-22 on Iguana & Turtle, SM-69 on Buck", valuables:["Super Red Iguana","Softshell Turtle","Piebald Whitetail Buck"] },
+        { id:"bt-12", pinIds:["target-deck-012"], name:"Deck 12: Rare Pelts and Rarer Glands", meta:"~$6,900 • Unlocks Unique Animal Decks 13–15 after delivery", valuables:["Northern Silver Coyote","Soot-Spotted Cottontail Rabbit","Albino Spectacled Caiman"] }
+      ]},
+      { gang:"Unique Animal Decks 13–15 ($50,000 + Fair Game Trophy + Bret's Rebel Truck)", items:[
+        { id:"bt-13", pinIds:["hunting-091"], name:"Deck 13: Snapmatic Panther (Unique)", meta:"~$15,000 • Middle of Belpoint Island (W. of Capri) — photo for Bret's team", valuables:["Unique Panther (Belpoint Island)"] },
+        { id:"bt-14", pinIds:["hunting-062"], name:"Deck 14: Snapmatic Coyote (Unique)", meta:"~$16,750 • Fields north of Belville — carry carcass to Bret", valuables:["Unique Coyote (N. of Belville)"] },
+        { id:"bt-15", pinIds:["hunting-063"], name:"Deck 15: Snapmatic White Fox (Unique)", meta:"~$18,250 + Bret's Rebel Truck • Near How Dairy / N. Emerald Springs — carry to Bret", valuables:["Unique White Fox (N. Emerald Springs)"] }
+      ]}
+    ]
   }
 ];
 
@@ -580,6 +606,7 @@ const MAP_LAYERS = {
   underwater: { label: "Underwater Discoveries (33)", types: ["Underwater discovery"], ign: "29150" },
   kenton: { label: "Shipwrecks & Kenton Treasures", types: ["Shipwreck", "Treasure"], ign: "29148,29149" },
   kittylabs: { label: "Kitty Litter Labs (20)", types: ["Kitty Litter Lab"], ign: "29216" },
+  bret: { label: "Bret's 15 Target Decks (Jason Only)", types: ["Target deck"], ign: "" },
   gyms: { label: "Gyms (25)", types: ["Gym"], ign: "29030" },
   strangers: { label: "Strangers & Freaks Starts", types: ["Side Mission"], ign: "" }
 };
@@ -606,7 +633,7 @@ const TROPHY_MAP = {
   "the-truth-is-out-there": { custom: { names: ["UFO Event: Suspicious Car", "Starlet Motel"] }, title: "UFO Encounter NW of Starlet Motel (Solo after 2 AM)" },
   "stick-fiddler": { custom: { names: ["The Rusty Anchor"], types: ["Arcade"], ign: "29028" }, title: "The Rusty Anchor & Arcade Machines" },
   "baited-my-tackle": { custom: { names: ["Kenton"], types: ["Fishing spot"], ign: "29099" }, title: "Kenton's Docks & Fishing Hotspots" },
-  "fair-game": { custom: { types: ["Target deck"] }, title: "Bret's Target Decks (Jason Only)" },
+  "fair-game": { layer: "bret", title: "Bret's 15 Target Decks (Jason Only — Decks 13–15 are Unique Animals)" },
   "personal-best": { layer: "gyms", title: "All Gyms Across Leonida" },
   "cunning-stunts": { layer: "stunts", title: "All 397 Stunts (202 Bridges + 40 Knife + 25 Base + 130 Jumps)" },
   "the-shootist": { layer: "ranges", title: "Rodgers Ranch & Griffin Shooting Ranges (42 Challenges)" },
@@ -621,6 +648,13 @@ const MEDITATION_PIN_ORDER = [
   "meditation-002", "meditation-011", "meditation-003", "meditation-004",
   "meditation-001", "meditation-009", "meditation-005", "meditation-008",
   "meditation-007", "meditation-006", "meditation-010"
+];
+
+const BRET_PIN_ORDER = [
+  "target-deck-001", "target-deck-002", "target-deck-003", "target-deck-004",
+  "target-deck-005", "target-deck-006", "target-deck-007", "target-deck-008",
+  "target-deck-009", "target-deck-010", "target-deck-011", "target-deck-012",
+  "hunting-091", "hunting-062", "hunting-063"
 ];
 
 
@@ -639,6 +673,6 @@ const SYNCED_PCT_LABELS = {
   "smash-n-grabs": "Synced w/ Map pins",
   "bank-jobs": "Synced w/ Map pins",
   "vaults-hit": "Synced w/ Map pins",
-  "bret-decks": "Synced w/ Map pins"
+  "bret-decks": "Synced w/ Sub-Checklists & Map"
 };
 
