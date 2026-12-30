@@ -555,7 +555,7 @@ const SUBLISTS = [
     title:"4 Video Games Played — Stick Fiddler & 100% Completion (4/4)",
     mapLayer:"arcade",
     items:[
-      { id:"vg-1", pinIds:["arcade-001"], syncAny:true, name:"Bang! For Your Buck (Arcade)", meta:"Fastest game to beat for 'Stick Fiddler' — guaranteed at The Rusty Anchor" },
+      { id:"vg-1", pinIds:["arcade-030"], syncAny:true, name:"Bang! For Your Buck (Arcade)", meta:"Fastest game to beat for 'Stick Fiddler' — guaranteed at The Rusty Anchor (Key Lento)" },
       { id:"vg-2", name:"Tenebrae Lux (JoyStation TV)", meta:"Play on safehouse TV (likely played with Cal in Ch. 1)" },
       { id:"vg-3", pinIds:["arcade-004"], syncAny:true, name:"Street Trash III: De-Zombifier (JoyStation / Arcade)", meta:"Play on safehouse TV or arcade cabinet (only need to play, not beat)" },
       { id:"vg-4", name:"Time Jackers: Rewind (JoyStation TV)", meta:"Play on safehouse TV (only need to play, not beat)" }
@@ -568,7 +568,7 @@ const SUBLISTS = [
     items:[
       { id:"po-1", pinIds:["pool-015"], name:"Rusty Anchor Opponent", meta:"Key Lento • Bring cash (BuckMe won't work)" },
       { id:"po-2", pinIds:["pool-002"], name:"Jacob's Tavern Opponent", meta:"Bring cash & defeat opponent" },
-      { id:"po-3", pinIds:["pool-004"], name:"The Thirsty Wolf Opponent", meta:"Ambrosia • Bring cash & defeat opponent" },
+      { id:"po-3", pinIds:["pool-004"], name:"The Thirsty Wolf Opponent", meta:"Belville • Bring cash & defeat opponent" },
       { id:"po-4", pinIds:["pool-005"], name:"Delights Opponent", meta:"Port Gellhorn • Bring cash & defeat opponent" },
       { id:"po-5", pinIds:["pool-006"], name:"Kowaachobee Opponent", meta:"Buckskin Swamp • Bring cash & defeat opponent" },
       { id:"po-6", pinIds:["pool-008"], name:"Zotico's Opponent", meta:"Vice City • Bring cash & defeat opponent" },
@@ -621,7 +621,7 @@ const SUBLISTS = [
         { id:"ra-8", pinIds:["race-046"], name:"Hit 'N' Run VC - The Tunnel", meta:"Gloriana Key • Tarmac" },
         { id:"ra-9", pinIds:["race-047"], name:"Hit 'N' Run VC - Port Cruise", meta:"Gloriana Key • Tarmac" }
       ]},
-      { gang:"Gellhorn Raceway (11 Tarmac Races — Recommended)", items:[
+      { gang:"Gellhorn Raceway (11 Races — Recommended)", items:[
         { id:"ra-10", pinIds:["race-027"], name:"Gellhorn Raceway - Long Loop", meta:"Port Gellhorn • Tarmac" },
         { id:"ra-11", pinIds:["race-028"], name:"Gellhorn Raceway - Intermediate Loop CCW", meta:"Port Gellhorn • Tarmac" },
         { id:"ra-12", pinIds:["race-029"], name:"Gellhorn Raceway - Short Loop", meta:"Port Gellhorn • Tarmac" },
@@ -756,13 +756,13 @@ const MAP_LAYERS = {
   bigbanks: { label: "Big Banks / Vaults (8)", types: ["Bank"], nameIncludes: "big bank", ign: "29023" },
   allbanks: { label: "All Banks (22)", types: ["Bank"], ign: "29022,29023" },
   drones: { label: "Top Fun Drone Races (42)", types: ["Drone race"], ign: "29142" },
-  ranges: { label: "Shooting Ranges (15)", types: ["Shooting range"], ign: "29017" },
+  ranges: { label: "Shooting Ranges (12 Medal Courses)", types: ["Shooting range"], ids: ["shooting-range-001","shooting-range-002","shooting-range-003","shooting-range-005","shooting-range-006","shooting-range-007","shooting-range-008","shooting-range-009","shooting-range-010","shooting-range-011","shooting-range-012","shooting-range-013"], ign: "29017" },
   garages: { label: "Purchasable Garages", types: ["Garage"], nameExcludes: "paradise garage", ign: "29062" },
   payday: { label: "Payday Loans (7)", types: ["Payday loan"], ign: "29024" },
   jewelry: { label: "Smash 'N' Grabs / Jewelry (35)", types: ["Smash 'n' Grab"], ign: "29025,29026" },
-  waink: { label: "WAiNK Locations (119)", types: ["WAiNK landmark", "WAiNK curiosity", "WAiNK sculpture", "Waink Noflusher"], ign: "29065,29066,29067,29152,29153" },
+  waink: { label: "WAiNK Locations (108)", types: ["WAiNK landmark", "WAiNK curiosity", "WAiNK sculpture", "Waink Noflusher"], ign: "29065,29066,29067,29152,29153" },
   cards3: { label: "Fastest 3 Card Sets (54 Fixed Cards)", types: ["Backyard Wrestling card", "Delights card", "Los Santos Corkers card"], ign: "29177,29113,29167" },
-  cardsall: { label: "All 18 Collectible Card Sets (519 Pins)", types: ["Backyard Wrestling card","Delights card","Americas Next Top Hooker card","Vice City Flamingos card","Vice City Narcos card","Vice City Manatees card","Liberty City Swingers card","Liberty City Penetrators card","Liberty City Wrath card","Los Santos Corkers card","Los Santos Panic card","Los Santos Pounders card","Vice City Club De Futbol card","Jack Of Hearts card","Nine1nine card","Legends Of Ratface card","Right Wing card","Ed Comics card"], ign: "29167,29168,29169,29170,29171,29172,29173,29174,29175,29176,29177,29178,29112,29113,29114,29179,29180,29181" },
+  cardsall: { label: "All 18 Collectible Card Sets (488 Pins)", types: ["Backyard Wrestling card","Delights card","Americas Next Top Hooker card","Vice City Flamingos card","Vice City Narcos card","Vice City Manatees card","Liberty City Swingers card","Liberty City Penetrators card","Liberty City Wrath card","Los Santos Corkers card","Los Santos Panic card","Los Santos Pounders card","Vice City Club De Futbol card","Jack Of Hearts card","Nine1nine card","Legends Of Ratface card","Right Wing card","Ed Comics card"], ign: "29167,29168,29169,29170,29171,29172,29173,29174,29175,29176,29177,29178,29112,29113,29114,29179,29180,29181" },
   "card-cs-1": { label: "Backyard Wrestling Card Set (Need 12)", types: ["Backyard Wrestling card"], ign: "29177" },
   "card-cs-2": { label: "Delights Dancers Card Set (Need 18)", types: ["Delights card"], ign: "29113" },
   "card-cs-3": { label: "America's Next Top Hooker Card Set (Need 24)", types: ["Americas Next Top Hooker card"], ign: "29178" },
@@ -793,7 +793,7 @@ const MAP_LAYERS = {
   minigolf: { label: "Mini Golf Courses (3)", types: ["Mini golf"], ign: "29015" },
   racechallenges: { label: "Race Challenges (13 Trials)", types: ["Race"], ids: ["race-001","race-008","race-009","race-010","race-013","race-014","race-015","race-024","race-025","race-026","race-036","race-050","race-051"], ign: "29085" },
   races: { label: "Unique Vehicle Races (40)", types: ["Race"], ids: ["race-002","race-003","race-004","race-005","race-006","race-007","race-011","race-012","race-016","race-017","race-018","race-019","race-020","race-021","race-022","race-023","race-027","race-028","race-029","race-030","race-032","race-033","race-034","race-035","race-037","race-038","race-039","race-040","race-041","race-042","race-043","race-044","race-045","race-046","race-047","race-048","race-049","race-052","race-053","race-055"], ign: "29088,29091,29086,29087,29089,29090" },
-  gyms: { label: "Gyms (25)", types: ["Gym"], ign: "29030" },
+  gyms: { label: "Public Gyms (9)", types: ["Gym"], ids: ["gym-001","gym-002","gym-004","gym-005","gym-006","gym-007","gym-008","gym-009","gym-010"], ign: "29030" },
   strangers: { label: "Strangers & Freaks Starts", types: ["Side Mission"], ign: "" }
 };
 
@@ -802,7 +802,7 @@ const TROPHY_MAP = {
   "little-boxes": { layer: "garages", title: "Garage Properties on Leonida Map" },
   "on-the-spot": { custom: { types: ["Garage"], ign: "29029,29062" }, title: "Garages & Pay 'N' Sprays" },
   "this-was-no-boat-accident": { layer: "kenton", title: "Shipwrecks & Kenton Treasure Sets" },
-  "spin-on-this": { layer: "kittylabs", title: "All 20 Kitty Litter Labs (Jason Only)" },
+  "spin-on-this": { layer: "kittylabs", title: "Kitty Litter Labs (20 optional locations — Jason Only)" },
   "strangers-and-freaks": { layer: "strangers", title: "Strangers & Freaks Starting Locations" },
   "maximum-withdrawal": { layer: "bigbanks", title: "All 8 Big Bank Vaults" },
   "a-classic-blitz-play": { layer: "bigbanks", title: "Big Banks (Armored Truck Destinations)" },

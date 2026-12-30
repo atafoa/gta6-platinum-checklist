@@ -36,6 +36,10 @@ function syncSubToPins(subId, checked) {
   const pids = getPinIdsForItem(item);
   if (!pids.length) return;
   if (!state.visitedPins) state.visitedPins = {};
+  if (checked && item.syncAny) {
+    if (!pids.some(pid => !!state.visitedPins[pid])) state.visitedPins[pids[0]] = true;
+    return;
+  }
   for (const pid of pids) {
     if (checked) state.visitedPins[pid] = true;
     else delete state.visitedPins[pid];
